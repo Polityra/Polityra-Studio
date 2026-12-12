@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Accordion } from "@/components/marketing/accordion";
-import { Container, PageIntro, PageShell } from "@/components/marketing/primitives";
+import { Container, PageIntro } from "@/components/marketing/primitives";
 import { pageMetadata, publicPages } from "@/lib/seo";
 
 export const metadata = pageMetadata(publicPages.faq);
@@ -34,7 +34,7 @@ const faqs = [
 
 export default function FAQPage() {
   return (
-    <PageShell>
+    <>
       <PageIntro
         eyebrow="FAQ"
         title="Clear answers for an evolving project."
@@ -70,6 +70,6 @@ export default function FAQPage() {
           </div>
         </div>
       </Container>
-    </PageShell>
+    </>
   );
 }

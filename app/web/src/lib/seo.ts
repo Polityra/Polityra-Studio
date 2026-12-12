@@ -4,6 +4,28 @@ export const siteUrl = new URL(
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.studio.polityra.org",
 );
 
+/**
+ * Search keywords for the whole site. Leads with the brand and its
+ * positioning ("Lovable alternative") so search engines can match the
+ * queries people actually use.
+ */
+export const siteKeywords = [
+  "Polityra",
+  "Polityra Studio",
+  "Lovable alternative",
+  "open source Lovable alternative",
+  "open source AI website builder",
+  "AI website builder",
+  "AI app builder",
+  "open source website builder",
+  "website builder with source code",
+  "own your website code",
+  "Next.js website builder",
+  "Apache 2.0 website builder",
+  "vibe coding tool",
+  "AI-powered website creation",
+] as const;
+
 const socialImage = {
   url: "/images/polityra-studio-banner.png",
   width: 3428,
@@ -14,7 +36,7 @@ const socialImage = {
 export const publicPages = {
   home: {
     path: "/",
-    title: "Open-source website builder",
+    title: "Open-source AI website builder — Lovable alternative",
     description:
       "Build and refine websites with Polityra Studio, an open-source, AI-assisted website builder maintained by the Polityra organization.",
   },
@@ -74,6 +96,7 @@ export function pageMetadata(page: (typeof publicPages)[keyof typeof publicPages
   return {
     title: page.title,
     description: page.description,
+    keywords: [...siteKeywords],
     alternates: { canonical: page.path },
     openGraph: {
       type: "website",

@@ -6,7 +6,6 @@ import {
   Container,
   Eyebrow,
   PageIntro,
-  PageShell,
 } from "@/components/marketing/primitives";
 import { pageMetadata, publicPages } from "@/lib/seo";
 
@@ -58,7 +57,7 @@ function Block({
 
 export default function FeaturesPage() {
   return (
-    <PageShell>
+    <>
       <PageIntro
         eyebrow="Features"
         title="A website builder, built in the open."
@@ -171,6 +170,6 @@ export default function FeaturesPage() {
           </div>
         </Container>
       </section>
-    </PageShell>
+    </>
   );
 }

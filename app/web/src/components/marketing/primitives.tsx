@@ -1,18 +1,5 @@
 import type { ReactNode } from "react";
-import { Navbar } from "@/components/navigation/universal/navbar";
-import { Footer } from "@/components/navigation/universal/footer";
 import { cn } from "@/lib/utils/cn";
-
-/** Navbar + footer frame shared by every marketing page. */
-export function PageShell({ children }: { children: ReactNode }) {
-  return (
-    <div className="flex min-h-screen flex-col bg-canvas text-ink">
-      <Navbar />
-      <main className="flex-1">{children}</main>
-      <Footer />
-    </div>
-  );
-}
 
 export function Container({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={cn("mx-auto w-full max-w-6xl px-5 sm:px-8", className)}>{children}</div>;

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Container, PageIntro, PageShell } from "@/components/marketing/primitives";
+import { Container, PageIntro } from "@/components/marketing/primitives";
 import { pageMetadata, publicPages } from "@/lib/seo";
 
 export const metadata = pageMetadata(publicPages.pricing);
@@ -25,7 +25,7 @@ const compare = [
 
 export default function PricingPage() {
   return (
-    <PageShell>
+    <>
       <PageIntro
         eyebrow="Pricing"
         title="No invented plans. Just an open project."
@@ -77,6 +77,6 @@ export default function PricingPage() {
           <Link href="/faq" className="font-medium text-cobalt hover:underline">Read the FAQ</Link>.
         </p>
       </Container>
-    </PageShell>
+    </>
   );
 }

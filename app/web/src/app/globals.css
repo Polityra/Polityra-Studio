@@ -40,16 +40,12 @@
   --shadow-panel: 0 1px 2px rgb(21 24 39 / 0.04), 0 8px 24px -12px rgb(21 24 39 / 0.12);
 
   --animate-fade-up: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-drift: drift 22s ease-in-out infinite alternate;
 
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: none; }
   }
-  @keyframes drift {
-    from { transform: translate3d(-1.5%, 0, 0) scale(1); }
-    to { transform: translate3d(1.5%, -1%, 0) scale(1.04); }
-  }
+
 }
 
 :root {
@@ -89,28 +85,108 @@ body {
   color: var(--color-ink);
 }
 
-/* Hero atmosphere: cobalt glow rising from the lower middle, lime and violet
-   light at the corners, fading into the canvas with no visible edge. */
-.hero-atmosphere {
-  background:
-    radial-gradient(ellipse 80% 62% at 50% 72%, rgb(79 94 255 / 0.9) 0%, rgb(79 94 255 / 0.4) 42%, transparent 78%),
-    radial-gradient(ellipse 55% 42% at 12% 92%, rgb(215 243 106 / 0.85) 0%, transparent 72%),
-    radial-gradient(ellipse 55% 42% at 90% 92%, rgb(123 108 255 / 0.55) 0%, transparent 72%),
-    var(--color-canvas);
+
+/* Compact hero prompt */
+.hero-prompt textarea {
+  height: 36px !important;
+  min-height: 36px !important;
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+  field-sizing: fixed;
+  resize: none;
 }
 
+
+/* Hero atmosphere: cobalt glow rising from the lower middle, lime and violet
+   light at the corners, fading into the canvas with no visible edge. */
+/* Animated hero atmosphere */
+.hero-atmosphere {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+  background: var(--color-canvas);
+}
+
+.hero-atmosphere::before,
+.hero-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  will-change: transform;
+}
+
+/* Main glow: orange core, pink middle, blue outer edge */
+.hero-atmosphere::before {
+  background: radial-gradient(
+    ellipse 55% 56% at 50% 88%,
+    rgb(255 112 48) 0%,
+    rgb(255 64 150) 30%,
+    rgb(150 90 255) 50%,
+    rgb(65 105 255 / 0.9) 68%,
+    rgb(120 170 255 / 0.4) 85%,
+    transparent 100%
+  );
+  filter: blur(40px);
+  animation: hero-wave-one 7s ease-in-out infinite alternate;
+}
+
+/* Flowing colour blobs on top */
+.hero-atmosphere::after {
+  background:
+    radial-gradient(ellipse 24% 22% at 28% 70%, rgb(255 55 165 / 0.85), transparent 100%),
+    radial-gradient(ellipse 26% 24% at 72% 64%, rgb(60 100 255 / 0.85), transparent 100%),
+    radial-gradient(ellipse 30% 18% at 52% 82%, rgb(255 135 40 / 0.85), transparent 100%);
+  filter: blur(50px);
+  animation: hero-wave-two 9s ease-in-out infinite alternate;
+}
+
+@keyframes hero-wave-one {
+  0% {
+    transform: translate3d(-8%, 4%, 0) rotate(-6deg) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -5%, 0) rotate(4deg) scale(1.15);
+  }
+  100% {
+    transform: translate3d(8%, 2%, 0) rotate(-3deg) scale(1.05);
+  }
+}
+
+@keyframes hero-wave-two {
+  0% {
+    transform: translate3d(16%, -4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-6%, 8%, 0) scale(1.2);
+  }
+  100% {
+    transform: translate3d(-16%, -6%, 0) scale(0.95);
+  }
+}
+
+/* Dark hero atmosphere */
 .hero-atmosphere-dark {
   background:
-    radial-gradient(ellipse 70% 70% at 50% 100%, rgb(79 94 255 / 0.7) 0%, rgb(79 94 255 / 0.2) 50%, transparent 78%),
-    radial-gradient(ellipse 45% 40% at 12% 100%, rgb(215 243 106 / 0.35) 0%, transparent 70%),
+    radial-gradient(
+      ellipse 70% 70% at 50% 100%,
+      rgb(79 94 255 / 0.7) 0%,
+      rgb(79 94 255 / 0.2) 50%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 45% 40% at 12% 100%,
+      rgb(215 243 106 / 0.35),
+      transparent 70%
+    ),
     var(--color-night);
 }
 
+/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  .hero-atmosphere::before,
+  .hero-atmosphere::after {
+    animation: none !important;
   }
 }

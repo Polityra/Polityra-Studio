@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Container, Eyebrow, PageShell } from "./primitives";
+import { Container, Eyebrow } from "./primitives";
 
 export interface LegalSection {
   title: string;
@@ -25,7 +25,7 @@ export function LegalDocument({
   footerLink: { href: string; label: string };
 }) {
   return (
-    <PageShell>
+    <>
       <Container className="pb-24 pt-16 sm:pt-24">
         <div className="grid gap-12 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-20">
           <aside className="hidden lg:block">
@@ -77,6 +77,6 @@ export function LegalDocument({
           </article>
         </div>
       </Container>
-    </PageShell>
+    </>
   );
 }

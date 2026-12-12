@@ -1,10 +1,5 @@
 <div align="center">
 
-<p align="center">
-  <img src="./images/polityra-studio-banner.png" alt="Polityra Studio: Open content. Full control. Better websites." width="100%">
-</p>
-
-<br />
 
 **An open-source, AI-powered website builder: describe an idea, get an editable website, refine it with AI, and export the source code.**
 

@@ -16,13 +16,14 @@ import {
   HelpCircle,
   Shield,
   Users,
-  ChevronRight,
+  ChevronDown,
+  Zap,
   Loader2,
+  Plus,
 } from "lucide-react";
 import { useState } from "react";
 
 import { Logo } from "@/components/brand/logo";
-import { Button } from "@/components/ui/button";
 import { Avatar } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils/cn";
 
@@ -96,7 +97,7 @@ function NavIcon({
   return (
     <IconComponent
       aria-hidden="true"
-      className={cn("h-[17px] w-[17px] shrink-0", className)}
+      className={cn("h-4 w-4 shrink-0", className)}
     />
   );
 }
@@ -189,23 +190,62 @@ export function SidebarNav({
       )}
     >
       {/* Brand */}
+      <div className="shrink-0 px-5 pb-1 pt-4">
+        <Logo href="/" markClassName="h-6 w-6" />
+      </div>
+
+      {/* Workspace switcher */}
       <Link
-        href="/"
-        aria-label="Polityra Studio home"
-        onClick={onNavigate}
-        className="group flex h-[65px] shrink-0 items-center gap-3 border-b border-line px-5 transition-colors hover:bg-canvas"
+        href={profileHref ?? "/billing"}
+        aria-label="Open account"
+        onClick={(event) => {
+          onNavigate?.();
+          if (!profileHref) event.preventDefault();
+        }}
+        className="mx-3 mt-3 flex shrink-0 items-center gap-2.5 rounded-xl border border-line bg-canvas px-3 py-2.5 transition-colors hover:border-line-strong"
       >
-        <Logo href={null} />
-        <ChevronRight className="ml-auto h-4 w-4 text-muted/50 transition-colors group-hover:text-muted" />
+        <Avatar src={null} alt={resolvedUser?.name ?? "Account"} />
+
+        <div className="min-w-0 flex-1">
+          {resolvedUser ? (
+            <>
+              <p className="truncate text-[13px] font-medium text-ink">
+                {resolvedUser.name}
+              </p>
+              <p className="mt-px truncate text-[11px] text-muted">
+                {resolvedUser.email}
+              </p>
+            </>
+          ) : (
+            <div aria-hidden="true">
+              <div className="h-[13px] w-24 animate-pulse rounded bg-line" />
+              <div className="mt-1.5 h-[10px] w-32 animate-pulse rounded bg-line" />
+            </div>
+          )}
+        </div>
+
+        <ChevronDown className="h-4 w-4 shrink-0 text-muted/60" aria-hidden="true" />
       </Link>
+
+      {/* Quick action */}
+      <div className="mx-3 mt-3 shrink-0">
+        <Link
+          href="/projects/new"
+          onClick={onNavigate}
+          className="flex h-9 w-full items-center justify-center gap-2 rounded-xl bg-cobalt text-[13px] font-medium text-white transition-colors hover:bg-cobalt-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
+        >
+          <Plus className="h-4 w-4" aria-hidden="true" />
+          New project
+        </Link>
+      </div>
 
       {/* Navigation */}
       <nav
         aria-label="Main navigation"
-        className="flex-1 space-y-1 overflow-y-auto px-3 py-5"
+        className="mt-4 flex-1 space-y-0.5 overflow-y-auto px-3 pb-4"
       >
-        <p className="mb-3 px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted/70">
-          Workspace
+        <p className="px-3 pb-1.5 pt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted/60">
+          Menu
         </p>
 
         {items.map((item) => {
@@ -220,101 +260,65 @@ export function SidebarNav({
               onClick={onNavigate}
               aria-current={isActive ? "page" : undefined}
               className={cn(
-                "group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-medium transition-colors duration-150",
+                "flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium transition-colors duration-150",
                 isActive
-                  ? "bg-cobalt-50 text-cobalt-700"
+                  ? "bg-ink/[0.06] text-ink"
                   : "text-muted hover:bg-ink/[0.04] hover:text-ink",
               )}
             >
-              {isActive && (
-                <span className="absolute bottom-2 left-0 top-2 w-[2px] rounded-r-full bg-cobalt" />
-              )}
-
-              <NavIcon
-                Icon={IconComponent}
-                className={cn(
-                  "transition-colors",
-                  isActive ? "text-cobalt" : "text-muted/70 group-hover:text-ink",
-                )}
-              />
+              <NavIcon Icon={IconComponent} />
 
               <span className="min-w-0 flex-1 truncate">
                 {item.label}
               </span>
-
-              {isActive && (
-                <span className="h-1.5 w-1.5 rounded-full bg-cobalt" />
-              )}
             </Link>
           );
         })}
       </nav>
 
-      {/* Account */}
-      <div className="shrink-0 border-t border-line p-3">
+      {/* Account footer */}
+      <div className="shrink-0 px-3 pb-3">
         {logoutError && (
           <div
             role="alert"
-            className="mb-3 rounded-xl bg-danger-soft px-3 py-2.5 text-xs leading-5 text-danger"
+            className="mb-2 rounded-xl bg-danger-soft px-3 py-2.5 text-xs leading-5 text-danger"
           >
             {logoutError}
           </div>
         )}
 
         <Link
-          href={profileHref ?? "#"}
-          aria-label="Open profile"
+          href="/billing"
+          onClick={onNavigate}
           className="mb-2 flex items-center gap-3 rounded-xl border border-line bg-canvas p-3 transition-colors hover:border-line-strong"
-          onClick={(event) => {
-            onNavigate?.();
-            if (!profileHref) event.preventDefault();
-          }}
         >
-          <div className="relative shrink-0">
-            <Avatar src={null} alt={resolvedUser?.name ?? "Account"} />
-            <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-canvas bg-ok" />
+          <div className="min-w-0 flex-1">
+            <p className="text-[13px] font-semibold text-ink">Upgrade to plan</p>
+            <p className="mt-0.5 text-[11px] text-muted">Unlock more features</p>
           </div>
 
-          {/* Fixed-height block so nothing shifts when the user loads */}
-          <div className="min-w-0 flex-1">
-            {resolvedUser ? (
-              <>
-                <p className="truncate text-[13px] font-medium text-ink">
-                  {resolvedUser.name}
-                </p>
-                <p className="mt-0.5 truncate text-[11px] text-muted">
-                  {resolvedUser.email}
-                </p>
-              </>
-            ) : (
-              <div aria-hidden="true">
-                <div className="h-[13px] w-24 animate-pulse rounded bg-line" />
-                <div className="mt-1.5 h-[11px] w-32 animate-pulse rounded bg-line" />
-              </div>
-            )}
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cobalt-50 text-cobalt">
+            <Zap className="h-4 w-4" aria-hidden="true" />
           </div>
         </Link>
 
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          className="h-9 w-full justify-start gap-2.5 rounded-xl px-3 text-xs font-medium text-muted transition-colors hover:bg-danger-soft hover:text-danger"
-          onClick={handleLogout}
-          disabled={loggingOut}
-        >
-          {loggingOut ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <LogOut className="h-4 w-4" />
-          )}
+        <div className="flex items-center justify-between rounded-xl px-1 py-1">
+          <Avatar src={null} alt={resolvedUser?.name ?? "Account"} />
 
-          {loggingOut ? "Signing out..." : "Sign out"}
-        </Button>
-
-        <p className="px-3 pb-1 pt-3 text-[10px] text-muted/60">
-          Polityra Studio
-        </p>
+          <button
+            type="button"
+            aria-label={loggingOut ? "Signing out..." : "Sign out"}
+            onClick={handleLogout}
+            disabled={loggingOut}
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-danger-soft hover:text-danger disabled:opacity-50"
+          >
+            {loggingOut ? (
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <LogOut className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
     </aside>
   );

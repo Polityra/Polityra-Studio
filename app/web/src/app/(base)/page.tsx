@@ -16,10 +16,10 @@ import { Button } from "@/components/ui/button";
 import { PromptComposer } from "@/components/marketing/prompt-composer";
 import {
   Container,
-  PageShell,
   SectionHeading,
 } from "@/components/marketing/primitives";
 import { pageMetadata, publicPages, siteUrl } from "@/lib/seo";
+import { TypingPlaceholder } from "@/components/marketing/typing-placeholder";
 
 export const metadata = pageMetadata(publicPages.home);
 
@@ -27,6 +27,9 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "Polityra Studio",
+  alternateName: "Polityra",
+  keywords:
+    "Polityra, Polityra Studio, Lovable alternative, open source website builder, AI website builder, AI app builder",
   url: siteUrl.toString(),
   description: publicPages.home.description,
   publisher: { "@type": "Organization", name: "Polityra", url: "https://github.com/Polityra" },
@@ -34,7 +37,7 @@ const structuredData = {
 
 export default function Home() {
   return (
-    <PageShell>
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
@@ -46,18 +49,23 @@ export default function Home() {
       <Workflow />
       <Ownership />
       <FinalCta />
-    </PageShell>
+    </>
   );
 }
 
 function Hero() {
   return (
     <section className="relative -mt-16 isolate overflow-hidden">
-      <div aria-hidden="true" className="hero-atmosphere animate-drift absolute -inset-x-[5%] inset-y-0 -z-10" />
+      <div
+        aria-hidden="true"
+        className="hero-atmosphere absolute -inset-x-[5%] inset-y-0 -z-10"
+      />
+
       <div
         aria-hidden="true"
         className="absolute inset-x-0 bottom-0 -z-10 h-1/5 bg-gradient-to-b from-transparent to-canvas"
       />
+
       <Container className="flex min-h-[760px] flex-col items-center pb-56 pt-44 text-center sm:min-h-[920px] sm:pt-52">
         <h1 className="animate-fade-up max-w-3xl text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.04em] text-ink sm:text-[4.5rem]">
           Build something extraordinary.
@@ -65,8 +73,9 @@ function Hero() {
         <p className="animate-fade-up mt-5 max-w-xl text-base leading-7 text-ink/70 sm:text-lg [animation-delay:80ms]">
           Turn your ideas into complete websites and applications. Create, edit and export real code with AI.
         </p>
-        <div className="animate-fade-up mt-10 w-full max-w-[720px] [animation-delay:160ms]">
+        <div className="hero-prompt animate-fade-up mt-10 w-full max-w-[720px] [animation-delay:160ms]">
           <PromptComposer id="hero-composer" />
+          <TypingPlaceholder targetId="hero-composer" />
         </div>
       </Container>
     </section>

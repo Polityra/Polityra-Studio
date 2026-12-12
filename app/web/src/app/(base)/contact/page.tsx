@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, GitBranch, ShieldAlert } from "lucide-react";
-import { Container, PageIntro, PageShell } from "@/components/marketing/primitives";
+import { Container, PageIntro } from "@/components/marketing/primitives";
 import { pageMetadata, publicPages } from "@/lib/seo";
 
 export const metadata = pageMetadata(publicPages.contact);
@@ -15,7 +15,7 @@ const channels = [
 
 export default function ContactPage() {
   return (
-    <PageShell>
+    <>
       <PageIntro
         eyebrow="Contact"
         title="Talk to the people building it."
@@ -47,6 +47,6 @@ export default function ContactPage() {
         </ul>
         <p className="mt-8 text-sm text-muted">Please never include passwords, API keys or other secrets in public discussions.</p>
       </Container>
-    </PageShell>
+    </>
   );
 }

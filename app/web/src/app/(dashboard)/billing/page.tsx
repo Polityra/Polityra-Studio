@@ -35,7 +35,7 @@ export default function BillingPage() {
 
       {/* Plan selector */}
       <div className="mb-8">
-        <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-muted">Current plan</h3>
+        <h3 className="mb-4 text-sm font-semibold tracking-tight text-ink">Current plan</h3>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {PLANS.map((plan) => (
             <Card key={plan.name} className={plan.highlighted ? "border-cobalt/40 shadow-panel" : "shadow-panel"}>
@@ -66,7 +66,7 @@ export default function BillingPage() {
 
       {/* Payment history */}
       <div>
-        <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-muted">Payment history</h3>
+        <h3 className="mb-4 text-sm font-semibold tracking-tight text-ink">Payment history</h3>
         <Card className="overflow-hidden shadow-panel">
           <CardContent className="p-0">
             <table className="w-full text-sm">

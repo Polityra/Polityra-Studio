@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Container, Eyebrow, PageShell } from "@/components/marketing/primitives";
+import { Container, Eyebrow } from "@/components/marketing/primitives";
 import { pageMetadata, publicPages } from "@/lib/seo";
 
 export const metadata = pageMetadata(publicPages.about);
@@ -14,7 +14,7 @@ const principles = [
 
 export default function AboutPage() {
   return (
-    <PageShell>
+    <>
       <section className="border-b border-line">
         <Container className="pb-20 pt-16 sm:pb-28 sm:pt-24">
           <Eyebrow>About Polityra Studio</Eyebrow>
@@ -74,6 +74,6 @@ export default function AboutPage() {
           </Button>
         </div>
       </Container>
-    </PageShell>
+    </>
   );
 }

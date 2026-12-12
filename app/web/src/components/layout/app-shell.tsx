@@ -15,6 +15,8 @@ export type { NavItem } from "./sidebar-nav";
 interface AppShellProps {
   sidebarItems: NavItemType[];
   user?: SidebarUser | null;
+  /** Skip the content container so the page can own the full viewport. */
+  fullBleed?: boolean;
   children: React.ReactNode;
 }
 
@@ -29,7 +31,7 @@ function getPageTitle(items: NavItemType[], pathname: string) {
   return match?.label ?? "Workspace";
 }
 
-export function AppShell({ sidebarItems, user, children }: AppShellProps) {
+export function AppShell({ sidebarItems, user, fullBleed = false, children }: AppShellProps) {
   const pathname = usePathname();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
@@ -84,7 +86,7 @@ export function AppShell({ sidebarItems, user, children }: AppShellProps) {
 
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
         {/* Top bar: menu button on mobile, page title everywhere */}
-        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-3 border-b border-line bg-canvas/85 px-4 backdrop-blur-xl sm:px-6 lg:h-[65px] lg:px-8">
+        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-3 border-b border-line bg-canvas/85 px-4 backdrop-blur-xl sm:px-6 lg:hidden">
           <Button
             type="button"
             variant="ghost"
@@ -107,11 +109,15 @@ export function AppShell({ sidebarItems, user, children }: AppShellProps) {
           </div>
         </header>
 
-        <main className="flex-1">
-          <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-            {children}
-          </div>
-        </main>
+        {fullBleed ? (
+          <main className="flex min-h-screen min-w-0 flex-1 flex-col">{children}</main>
+        ) : (
+          <main className="flex-1">
+            <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+              {children}
+            </div>
+          </main>
+        )}
       </div>
     </div>
   );

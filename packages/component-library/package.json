@@ -6,8 +6,8 @@
   "license": "Apache-2.0",
   "private": true,
   "description": "Shared component library: component registry, page-document schema/validation, AI catalog, Tailwind HTML renderer and editor bridge.",
-  "main": "src/index.js",
-  "types": "src/index.d.ts",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "files": ["src"],
   "scripts": {
     "build": "tsc -p tsconfig.json",

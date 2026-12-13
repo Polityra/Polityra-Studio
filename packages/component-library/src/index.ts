@@ -1,4 +1,4 @@
-export type * from "./types";
+export * from "./types";
 export { f, defineComponent } from "./fields";
 export { registry, getComponent, listComponents, defaultProps, normalizeProps, describeComponents } from "./registry";
 export {

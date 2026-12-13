@@ -1,2 +1,4 @@
 node_modules/
 .turbo/
+packages/component-library/src/**/*.js
+packages/component-library/src/**/*.d.ts

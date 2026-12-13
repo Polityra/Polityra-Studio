@@ -1,5 +1,8 @@
 <div align="center">
 
+<p align="center">
+  <img src="./images/banner.png" alt="Polityra Studio" width="100%">
+</p>
 
 **An open-source, AI-powered website builder: describe an idea, get an editable website, refine it with AI, and export the source code.**
 
@@ -21,11 +24,11 @@ Polityra Studio combines a Next.js web app, an Express API, a shared component l
 
 ## Part of Polityra
 
-Polityra Studio is owned and maintained by the **[Polityra](https://github.com/Polityra) organization**, the same organization that owns **Open Polityra**, our open-source AI platform for data-driven geopolitical and strategic analysis.
+Polityra Studio is owned and maintained by the **[Polityra](https://github.com/Polityra) organization**, the same organization that owns **Polityra Atlas**, our open-source AI platform for data-driven geopolitical and strategic analysis.
 
 | Project | What it is |
 | --- | --- |
-| **Open Polityra** | Open-source platform for strategic analysis, forecasting and research across economics, geopolitics, security and resilience. |
+| **Polityra Atlas** | Open-source platform for strategic analysis, forecasting and research across economics, geopolitics, security and resilience. |
 | **Polityra Studio** (this repository) | Open-source AI website builder and CMS for creating, editing, previewing and publishing websites. |
 
 Both projects share the same visual identity and the same principles: open knowledge, transparent methods and tools people can own and inspect.
@@ -196,5 +199,5 @@ other included materials may have separate terms; see
 ---
 
 <p align="center">
-  <sub>Polityra Studio is part of the <a href="https://github.com/Polityra">Polityra</a> organization, the home of Open Polityra.</sub>
+  <sub>Polityra Studio is part of the <a href="https://github.com/Polityra">Polityra</a> organization, the home of Polityra Atlas.</sub>
 </p>

@@ -46,13 +46,17 @@ router.post("/signup", authLimiter, async (req: Request, res: Response, next: Ne
 
     // Hash password and insert user
     const hash = await bcrypt.hash(password, 12);
-    const result = await getPool().query(
+    // query() resolves to a [result, fields] tuple — destructure before reading insertId.
+    const [result] = await getPool().query(
       "INSERT INTO users (email, password_hash, display_name, role, status) VALUES (?, ?, ?, 'customer', 'active')",
       [normalizedEmail, hash, displayName.slice(0, 120)]
     );
 
     // Start session
-    const userId = (result as any).insertId;
+    const userId = Number((result as any).insertId);
+    if (!userId) {
+      return res.status(500).json({ error: { code: "INTERNAL_ERROR", message: "Could not create the account.", requestId: (req as any).requestId } });
+    }
     (req as any).session.userId = userId;
     await recordAuditLog({
       actorUserId: userId,

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils/cn";
-
+import Image from "next/image";
 /**
  * The Polityra symbol: a lime compass star behind a cobalt block.
  * Geometry is taken from the brand mark (1080px artboard, cropped to the glyph).
@@ -15,18 +15,7 @@ export function PolityraMark({
   body?: string;
 }) {
   return (
-    <svg
-      viewBox="276 276 528 528"
-      className={cn("h-8 w-8 shrink-0", className)}
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        fill={star}
-        d="M540 284 L600 540 L540 797 L480 540 Z M284 540 L540 480 L797 540 L540 600 Z"
-      />
-      <path fill={body} d="M378 418 L540 398 L702 418 L702 661 L540 682 L378 661 Z" />
-    </svg>
+    <Image src={"/images/symbol.png"} alt="Polityra" width={30} height={30}/>
   );
 }
 

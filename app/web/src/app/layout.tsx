@@ -41,7 +41,7 @@ export const metadata: Metadata = {
       "An open-source Lovable alternative: build real, editable websites with AI and own the source code.",
     images: [
       {
-        url: "/images/polityra-studio-banner.png",
+        url: "/images/banner.png",
         width: 3428,
         height: 946,
         alt: "Polityra Studio",

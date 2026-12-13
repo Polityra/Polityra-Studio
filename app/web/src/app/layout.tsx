@@ -28,9 +28,9 @@ export const metadata: Metadata = {
   publisher: "Polityra",
   category: "technology",
   icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    shortcut: "/icon.svg",
-    apple: "/icon.svg",
+    icon: [{ url: "/logo.png", type: "image/svg+xml" }],
+    shortcut: "/logo.png",
+    apple: "/logo.png",
   },
   openGraph: {
     type: "website",

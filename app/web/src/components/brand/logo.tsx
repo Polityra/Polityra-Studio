@@ -15,14 +15,8 @@ export function PolityraMark({
   body?: string;
 }) {
   return (
-    <Image
-      src="/logo.png"
-      alt="Polityra"
-      width={32}
-      height={32}
-      className={className}
-      priority
-    />);
+    <Image src="/logo.png" alt="Polityra" width={32} height={32} className={className} priority unoptimized />
+  );
 }
 
 export function Logo({

@@ -6,7 +6,7 @@ import Image from "next/image";
  * Geometry is taken from the brand mark (1080px artboard, cropped to the glyph).
  */
 export function PolityraMark({
-  className,
+  className = "h-8 w-8",
   star = "#d7f36a",
   body = "#4f5eff",
 }: {
@@ -15,7 +15,7 @@ export function PolityraMark({
   body?: string;
 }) {
   return (
-    <Image src={"/images/symbol.png"} alt="Polityra" width={30} height={30}/>
+      <Image src={"/images/symbol.png"} alt="Polityra" width={20} height={20}/>
   );
 }
 

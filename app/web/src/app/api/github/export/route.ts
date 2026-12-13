@@ -143,7 +143,7 @@ export async function POST(req: NextRequest) {
       {
         method: "POST",
         body: JSON.stringify({
-          message: `Export ${projectSlug} from CMS (version ${versionNumber})`,
+          message: `Export ${projectSlug} from Polityra Studio (version ${versionNumber})`,
           tree: tree.sha,
           ...(parentSha ? { parents: [parentSha] } : {}),
         }),

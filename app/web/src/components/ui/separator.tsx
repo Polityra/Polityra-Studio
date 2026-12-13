@@ -10,14 +10,14 @@ function Separator({ orientation = "horizontal", className }: SeparatorProps) {
   if (orientation === "horizontal") {
     return (
       <SeparatorPrimitive.Root
-        className={cn("h-px w-full bg-zinc-200 dark:bg-zinc-800", className)}
+        className={cn("h-px w-full bg-line", className)}
         decorative
       />
     );
   }
   return (
     <SeparatorPrimitive.Root
-      className={cn("w-px h-full bg-zinc-200 dark:bg-zinc-800", className)}
+      className={cn("w-px h-full bg-line", className)}
       decorative
     />
   );

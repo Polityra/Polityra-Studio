@@ -17,7 +17,7 @@ function DropdownMenuContent({ className, sideOffset = 4, ...props }: React.Comp
       <DropdownMenuPrimitive.Content
         sideOffset={sideOffset}
         className={cn(
-          "z-50 min-w-[8rem] overflow-hidden rounded-lg border border-zinc-200 bg-white p-1 shadow-sm dark:border-zinc-800 dark:bg-zinc-950",
+          "z-50 min-w-[8rem] overflow-hidden rounded-lg border border-line bg-surface p-1 shadow-panel",
           "data-[state=open]:animate-in data-[state=closed]:animate-out animate-in fade-in-0 animate-in slide-in-from-bottom-2",
           className,
         )}
@@ -32,7 +32,7 @@ function DropdownMenuItem({ className, inset, ...props }: React.ComponentProps<t
     <DropdownMenuPrimitive.Item
       className={cn(
         "relative flex cursor-default select-none items-center gap-2 rounded-md px-3 py-2 text-sm outline-none transition-colors",
-        "focus:bg-zinc-100 focus:text-zinc-900 data-[highlighted]:bg-zinc-100 data-[highlighted]:text-zinc-900 dark:focus:bg-zinc-800 dark:data-[highlighted]:bg-zinc-800",
+        "focus:bg-ink/[0.05] focus:text-ink data-[highlighted]:bg-ink/[0.05] data-[highlighted]:text-ink",
         "disabled:pointer-events-none disabled:opacity-50",
         inset && "pl-8",
         className,
@@ -43,16 +43,16 @@ function DropdownMenuItem({ className, inset, ...props }: React.ComponentProps<t
 }
 
 function DropdownMenuLabel({ className, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Label>) {
-  return <DropdownMenuPrimitive.Label className={cn("px-3 py-2 text-sm font-semibold text-zinc-900 dark:text-zinc-50", className)} {...props} />;
+  return <DropdownMenuPrimitive.Label className={cn("px-3 py-2 text-sm font-semibold text-ink", className)} {...props} />;
 }
 
 function DropdownMenuSeparator({ className, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Separator>) {
-  return <DropdownMenuPrimitive.Separator className={cn("-mx-1 my-1 h-px bg-zinc-200 dark:bg-zinc-800", className)} {...props} />;
+  return <DropdownMenuPrimitive.Separator className={cn("-mx-1 my-1 h-px bg-line", className)} {...props} />;
 }
 
 function DropdownMenuCheckboxItem({ checked, onCheckedChange, children, ...props }: { checked?: boolean; onCheckedChange?: (v: boolean) => void } & React.ComponentProps<typeof DropdownMenuPrimitive.CheckboxItem>) {
   return (
-    <DropdownMenuPrimitive.CheckboxItem checked={checked} onCheckedChange={onCheckedChange} className="relative flex cursor-default select-none items-center gap-2 rounded px-3 py-2 text-sm outline-none transition-colors focus:bg-zinc-100 data-[highlighted]:bg-zinc-100 dark:focus:bg-zinc-800 dark:data-[highlighted]:bg-zinc-800 disabled:pointer-events-none disabled:opacity-50" {...props}>
+    <DropdownMenuPrimitive.CheckboxItem checked={checked} onCheckedChange={onCheckedChange} className="relative flex cursor-default select-none items-center gap-2 rounded px-3 py-2 text-sm outline-none transition-colors focus:bg-ink/[0.05] data-[highlighted]:bg-ink/[0.05] disabled:pointer-events-none disabled:opacity-50" {...props}>
       <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
         {checked && <Check className="h-4 w-4" />}
       </span>
@@ -74,15 +74,19 @@ function DropdownMenuSub({ children, ...props }: React.ComponentProps<typeof Dro
 }
 
 const DropdownMenuSubTrigger = React.forwardRef<HTMLDivElement, React.ComponentProps<typeof DropdownMenuPrimitive.SubTrigger>>(({ className, children, ...props }, ref) => (
-  <DropdownMenuPrimitive.SubTrigger ref={ref} className={cn("flex cursor-default select-none items-center rounded px-2 py-1.5 text-sm outline-none focus:bg-zinc-100 data-[state=open]:bg-zinc-100 dark:focus:bg-zinc-800 dark:data-[state=open]:bg-zinc-800", className)} {...props}>
+  <DropdownMenuPrimitive.SubTrigger ref={ref} className={cn("flex cursor-default select-none items-center rounded px-2 py-1.5 text-sm outline-none focus:bg-ink/[0.05] data-[state=open]:bg-ink/[0.05]", className)} {...props}>
     {children}
     <ChevronRight className="ml-auto h-4 w-4" />
   </DropdownMenuPrimitive.SubTrigger>
 ));
 
+DropdownMenuSubTrigger.displayName = "DropdownMenuSubTrigger";
+
 const DropdownMenuSubContent = React.forwardRef<HTMLDivElement, React.ComponentProps<typeof DropdownMenuPrimitive.SubContent>>(({ className, ...props }, ref) => (
-  <DropdownMenuPrimitive.SubContent ref={ref} className={cn("z-50 min-w-[8rem] overflow-hidden rounded-lg border border-zinc-200 bg-white p-1 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 data-[state=open]:animate-in animate-in fade-in-0 slide-in-from-left-1", className)} {...props} />
+  <DropdownMenuPrimitive.SubContent ref={ref} className={cn("z-50 min-w-[8rem] overflow-hidden rounded-lg border border-line bg-surface p-1 shadow-panel data-[state=open]:animate-in animate-in fade-in-0 slide-in-from-left-1", className)} {...props} />
 ));
+
+DropdownMenuSubContent.displayName = "DropdownMenuSubContent";
 
 export {
   DropdownMenu,

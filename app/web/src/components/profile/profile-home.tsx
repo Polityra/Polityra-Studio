@@ -115,11 +115,11 @@ export function ProfileHome({ role }: { role: ProfileRole }) {
       />
 
       {error ? (
-        <div role="alert" className="rounded-xl border border-red-500/20 bg-red-500/[0.06] p-5 text-sm text-red-600 dark:text-red-300">
+        <div role="alert" className="rounded-xl bg-danger-soft p-5 text-sm text-danger">
           {error}
         </div>
       ) : !account ? (
-        <div className="flex items-center gap-2 py-12 text-sm text-zinc-500">
+        <div className="flex items-center gap-2 py-12 text-sm text-muted">
           <Loader2 className="h-4 w-4 animate-spin" />
           Loading your profile...
         </div>
@@ -128,7 +128,7 @@ export function ProfileHome({ role }: { role: ProfileRole }) {
           <Card className="mb-6">
             <CardHeader>
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-800">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cobalt-50 text-cobalt">
                   <UserRound className="h-5 w-5" />
                 </div>
                 <div>
@@ -142,9 +142,9 @@ export function ProfileHome({ role }: { role: ProfileRole }) {
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {profileLinks[role].map(({ title, description, href, icon: Icon }) => (
               <Link key={href} href={href} className="group block">
-                <Card className="h-full transition-colors hover:border-zinc-400 dark:hover:border-zinc-600">
+                <Card className="h-full shadow-panel transition-colors hover:border-cobalt/40">
                   <CardHeader>
-                    <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800">
+                    <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-cobalt-50 text-cobalt">
                       <Icon className="h-5 w-5" />
                     </div>
                     <CardTitle className="text-base">{title}</CardTitle>

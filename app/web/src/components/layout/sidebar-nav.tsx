@@ -2,7 +2,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
@@ -17,12 +16,14 @@ import {
   HelpCircle,
   Shield,
   Users,
-  ChevronRight,
+  ChevronDown,
+  Zap,
   Loader2,
+  Plus,
 } from "lucide-react";
 import { useState } from "react";
 
-import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/brand/logo";
 import { Avatar } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils/cn";
 
@@ -96,7 +97,7 @@ function NavIcon({
   return (
     <IconComponent
       aria-hidden="true"
-      className={cn("h-[17px] w-[17px] shrink-0", className)}
+      className={cn("h-4 w-4 shrink-0", className)}
     />
   );
 }
@@ -184,35 +185,67 @@ export function SidebarNav({
   return (
     <aside
       className={cn(
-        "fixed inset-y-0 left-0 z-50 flex h-screen w-64 shrink-0 flex-col overflow-hidden border-r border-white/[0.07] bg-[#090a0c] text-zinc-100 transition-transform duration-200 lg:sticky lg:top-0 lg:translate-x-0",
+        "fixed inset-y-0 left-0 z-50 flex h-screen w-64 shrink-0 flex-col overflow-hidden border-r border-line bg-surface text-ink transition-transform duration-200 lg:sticky lg:top-0 lg:translate-x-0",
         mobileOpen ? "translate-x-0" : "-translate-x-full",
       )}
     >
       {/* Brand */}
+      <div className="shrink-0 px-5 pb-1 pt-4">
+        <Logo href="/" markClassName="h-6 w-6" />
+      </div>
+
+      {/* Workspace switcher */}
       <Link
-        href="/"
-        aria-label="Polityra CMS home"
-        onClick={onNavigate}
-        className="group flex h-[65px] shrink-0 items-center gap-3 border-b border-white/[0.07] px-5 transition-colors hover:bg-white/[0.02]"
+        href={profileHref ?? "/billing"}
+        aria-label="Open account"
+        onClick={(event) => {
+          onNavigate?.();
+          if (!profileHref) event.preventDefault();
+        }}
+        className="mx-3 mt-3 flex shrink-0 items-center gap-2.5 rounded-xl border border-line bg-canvas px-3 py-2.5 transition-colors hover:border-line-strong"
       >
-        <Image
-          src="/images/polityra-cms-logo-dark.png"
-          alt="Polityra CMS"
-          width={1040}
-          height={312}
-          priority
-          className="h-7 w-auto"
-        />
-        <ChevronRight className="ml-auto h-4 w-4 text-zinc-600 transition-colors group-hover:text-zinc-300" />
+        <Avatar src={null} alt={resolvedUser?.name ?? "Account"} />
+
+        <div className="min-w-0 flex-1">
+          {resolvedUser ? (
+            <>
+              <p className="truncate text-[13px] font-medium text-ink">
+                {resolvedUser.name}
+              </p>
+              <p className="mt-px truncate text-[11px] text-muted">
+                {resolvedUser.email}
+              </p>
+            </>
+          ) : (
+            <div aria-hidden="true">
+              <div className="h-[13px] w-24 animate-pulse rounded bg-line" />
+              <div className="mt-1.5 h-[10px] w-32 animate-pulse rounded bg-line" />
+            </div>
+          )}
+        </div>
+
+        <ChevronDown className="h-4 w-4 shrink-0 text-muted/60" aria-hidden="true" />
       </Link>
+
+      {/* Quick action */}
+      <div className="mx-3 mt-3 shrink-0">
+        <Link
+          href="/projects/new"
+          onClick={onNavigate}
+          className="flex h-9 w-full items-center justify-center gap-2 rounded-xl bg-cobalt text-[13px] font-medium text-white transition-colors hover:bg-cobalt-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
+        >
+          <Plus className="h-4 w-4" aria-hidden="true" />
+          New project
+        </Link>
+      </div>
 
       {/* Navigation */}
       <nav
         aria-label="Main navigation"
-        className="flex-1 space-y-1 overflow-y-auto px-3 py-5"
+        className="mt-4 flex-1 space-y-0.5 overflow-y-auto px-3 pb-4"
       >
-        <p className="mb-3 px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-600">
-          Workspace
+        <p className="px-3 pb-1.5 pt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted/60">
+          Menu
         </p>
 
         {items.map((item) => {
@@ -227,103 +260,65 @@ export function SidebarNav({
               onClick={onNavigate}
               aria-current={isActive ? "page" : undefined}
               className={cn(
-                "group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-medium transition-colors duration-150",
+                "flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium transition-colors duration-150",
                 isActive
-                  ? "border border-white/[0.08] bg-white/[0.06] text-white"
-                  : "border border-transparent text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100",
+                  ? "bg-ink/[0.06] text-ink"
+                  : "text-muted hover:bg-ink/[0.04] hover:text-ink",
               )}
             >
-              {isActive && (
-                <span className="absolute bottom-2 left-0 top-2 w-[2px] rounded-r-full bg-indigo-300" />
-              )}
-
-              <NavIcon
-                Icon={IconComponent}
-                className={cn(
-                  "transition-colors",
-                  isActive
-                    ? "text-indigo-200"
-                    : "text-zinc-500 group-hover:text-zinc-200",
-                )}
-              />
+              <NavIcon Icon={IconComponent} />
 
               <span className="min-w-0 flex-1 truncate">
                 {item.label}
               </span>
-
-              {isActive && (
-                <span className="h-1.5 w-1.5 rounded-full bg-indigo-300" />
-              )}
             </Link>
           );
         })}
       </nav>
 
-      {/* Account */}
-      <div className="shrink-0 border-t border-white/[0.07] p-3">
+      {/* Account footer */}
+      <div className="shrink-0 px-3 pb-3">
         {logoutError && (
           <div
             role="alert"
-            className="mb-3 rounded-xl border border-red-500/20 bg-red-500/[0.06] px-3 py-2.5 text-xs leading-5 text-red-300"
+            className="mb-2 rounded-xl bg-danger-soft px-3 py-2.5 text-xs leading-5 text-danger"
           >
             {logoutError}
           </div>
         )}
 
         <Link
-          href={profileHref ?? "#"}
-          aria-label="Open profile"
-          className="mb-2 flex items-center gap-3 rounded-lg border border-white/[0.07] bg-white/[0.025] p-3 transition-colors hover:bg-white/[0.05]"
-          onClick={(event) => {
-            onNavigate?.();
-            if (!profileHref) event.preventDefault();
-          }}
+          href="/billing"
+          onClick={onNavigate}
+          className="mb-2 flex items-center gap-3 rounded-xl border border-line bg-canvas p-3 transition-colors hover:border-line-strong"
         >
-          <div className="relative shrink-0">
-            <Avatar src={null} alt={resolvedUser?.name ?? "Account"} />
-            <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#0d0e12] bg-emerald-400" />
+          <div className="min-w-0 flex-1">
+            <p className="text-[13px] font-semibold text-ink">Upgrade to plan</p>
+            <p className="mt-0.5 text-[11px] text-muted">Unlock more features</p>
           </div>
 
-          {/* Fixed-height block so nothing shifts when the user loads */}
-          <div className="min-w-0 flex-1">
-            {resolvedUser ? (
-              <>
-                <p className="truncate text-[13px] font-medium text-zinc-200">
-                  {resolvedUser.name}
-                </p>
-                <p className="mt-0.5 truncate text-[11px] text-zinc-500">
-                  {resolvedUser.email}
-                </p>
-              </>
-            ) : (
-              <div aria-hidden="true">
-                <div className="h-[13px] w-24 animate-pulse rounded bg-white/[0.08]" />
-                <div className="mt-1.5 h-[11px] w-32 animate-pulse rounded bg-white/[0.05]" />
-              </div>
-            )}
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cobalt-50 text-cobalt">
+            <Zap className="h-4 w-4" aria-hidden="true" />
           </div>
         </Link>
 
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          className="h-9 w-full justify-start gap-2.5 rounded-xl px-3 text-xs font-medium text-zinc-500 transition-colors hover:bg-red-500/[0.07] hover:text-red-300"
-          onClick={handleLogout}
-          disabled={loggingOut}
-        >
-          {loggingOut ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <LogOut className="h-4 w-4" />
-          )}
+        <div className="flex items-center justify-between rounded-xl px-1 py-1">
+          <Avatar src={null} alt={resolvedUser?.name ?? "Account"} />
 
-          {loggingOut ? "Signing out..." : "Sign out"}
-        </Button>
-
-        <p className="px-3 pb-1 pt-3 text-[10px] text-zinc-700">
-          Polityra CMS
-        </p>
+          <button
+            type="button"
+            aria-label={loggingOut ? "Signing out..." : "Sign out"}
+            onClick={handleLogout}
+            disabled={loggingOut}
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-danger-soft hover:text-danger disabled:opacity-50"
+          >
+            {loggingOut ? (
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <LogOut className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
     </aside>
   );

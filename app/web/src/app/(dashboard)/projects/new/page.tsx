@@ -71,7 +71,7 @@ interface SubdomainAvailability {
 }
 
 const fieldClassName =
-  "border-white/[0.09] bg-[#090a0c] text-zinc-100 placeholder:text-zinc-600 shadow-none transition-colors focus-visible:border-indigo-300/40 focus-visible:ring-2 focus-visible:ring-indigo-300/10 disabled:opacity-50";
+  "h-11";
 
 export default function NewProjectPage() {
   const [name, setName] = useState("");
@@ -204,27 +204,27 @@ export default function NewProjectPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#090a0c] text-zinc-100">
-      <header className="flex h-[65px] shrink-0 items-center justify-between border-b border-white/[0.07] bg-[#090a0c] px-4 sm:px-6 lg:px-8">
+    <div className="flex min-h-screen flex-col bg-canvas text-ink">
+      <header className="flex h-[65px] shrink-0 items-center justify-between border-b border-line bg-surface px-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-3">
           <Button
             type="button"
             variant="ghost"
             size="sm"
             onClick={() => router.back()}
-            className="h-9 gap-2 rounded-xl px-3 text-xs font-medium text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-100"
+            className="h-9 gap-2 rounded-xl px-3 text-xs font-medium text-muted hover:text-ink"
           >
             <ArrowLeft className="h-4 w-4" />
             <span className="hidden sm:inline">Back</span>
           </Button>
 
-          <div className="h-5 w-px bg-white/[0.09]" />
+          <div className="h-5 w-px bg-line" />
 
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-canvas">
             <Image
               src="/images/open-polityra-mark.png"
-              alt="Polityra CMS"
+              alt="Polityra Studio"
               width={1040}
               height={312}
               priority
@@ -232,15 +232,15 @@ export default function NewProjectPage() {
             />
             </div>
 
-            <div className="text-sm font-semibold tracking-tight text-zinc-100">
-              Polityra <span className="font-medium text-zinc-500">CMS</span>
+            <div className="text-sm font-semibold tracking-tight text-ink">
+              Polityra <span className="font-medium text-muted">Studio</span>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 border-l border-white/[0.08] pl-3">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          <span className="text-[10px] font-medium text-zinc-500">
+        <div className="flex items-center gap-2 border-l border-line pl-3">
+          <span className="h-1.5 w-1.5 rounded-full bg-ok" />
+          <span className="text-[10px] font-medium text-muted">
             Project workspace
           </span>
         </div>
@@ -249,31 +249,31 @@ export default function NewProjectPage() {
       <main className="relative z-10 flex flex-1 items-start justify-center px-4 py-10 sm:px-6 sm:py-14 lg:items-center lg:py-16">
         <div className="w-full max-w-[580px]">
           <div className="mb-7">
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-indigo-200">
+            <p className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-cobalt">
               New project
             </p>
-            <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+            <h1 className="text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl">
               Start with a clear brief.
             </h1>
 
-            <p className="mt-3 max-w-lg text-sm leading-6 text-zinc-400">
+            <p className="mt-3 max-w-lg text-sm leading-6 text-muted">
               Describe the site you want. Polityra will create a starting
               point you can preview and refine.
             </p>
           </div>
 
-          <Card className="overflow-hidden rounded-xl border-white/[0.08] bg-[#0d0e12] shadow-none">
-            <CardHeader className="border-b border-white/[0.06] px-5 py-5 sm:px-7">
+          <Card className="overflow-hidden rounded-2xl border-line bg-surface shadow-panel">
+            <CardHeader className="border-b border-line px-5 py-5 sm:px-7">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.035]">
-                  <Globe className="h-4 w-4 text-zinc-400" />
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-cobalt-50">
+                  <Globe className="h-4 w-4 text-cobalt" />
                 </div>
 
                 <div>
-                  <CardTitle className="text-sm font-semibold text-zinc-100">
+                  <CardTitle className="text-sm font-semibold text-ink">
                     Project details
                   </CardTitle>
-                  <CardDescription className="mt-1 text-xs text-zinc-500">
+                  <CardDescription className="mt-1 text-xs text-muted">
                     Set the basics for this website.
                   </CardDescription>
                 </div>
@@ -284,15 +284,15 @@ export default function NewProjectPage() {
               {error && (
                 <div
                   role="alert"
-                  className="mb-6 flex items-start gap-3 rounded-xl border border-red-400/20 bg-red-400/[0.06] p-3.5"
+                  className="mb-6 flex items-start gap-3 rounded-xl bg-danger-soft p-3.5"
                 >
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" />
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-danger" />
 
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-medium text-red-200">
+                    <p className="text-xs font-medium text-danger">
                       Unable to create project
                     </p>
-                    <p className="mt-1 break-words text-xs leading-5 text-red-300/80">
+                    <p className="mt-1 break-words text-xs leading-5 text-danger">
                       {error}
                     </p>
                   </div>
@@ -311,12 +311,12 @@ export default function NewProjectPage() {
                   <div className="flex items-center justify-between gap-3">
                     <label
                       htmlFor="name"
-                      className="text-xs font-medium text-zinc-300"
+                      className="text-xs font-medium text-ink/80"
                     >
                       Project name
                     </label>
 
-                    <span className="text-[10px] text-zinc-600">
+                    <span className="text-[10px] text-muted">
                       Required
                     </span>
                   </div>
@@ -331,7 +331,7 @@ export default function NewProjectPage() {
                     className={cn("h-11 rounded-xl px-3.5 text-[13px]", fieldClassName)}
                   />
 
-                  <p className="text-[11px] leading-5 text-zinc-600">
+                  <p className="text-[11px] leading-5 text-muted">
                     Choose a name that helps you identify this project.
                   </p>
                   {availability?.name === name.trim() && (
@@ -340,11 +340,11 @@ export default function NewProjectPage() {
                       className={cn(
                         "break-all text-[11px] leading-5",
                         availability.status === "available" &&
-                          "text-emerald-400",
-                        availability.status === "taken" && "text-amber-300",
+                          "text-ok",
+                        availability.status === "taken" && "text-warn",
                         (availability.status === "checking" ||
                           availability.status === "error") &&
-                          "text-zinc-500",
+                          "text-muted",
                       )}
                     >
                       {availability.status === "checking" &&
@@ -364,12 +364,12 @@ export default function NewProjectPage() {
                   <div className="flex items-center justify-between gap-3">
                     <label
                       htmlFor="prompt"
-                      className="text-xs font-medium text-zinc-300"
+                      className="text-xs font-medium text-ink/80"
                     >
                       Describe your website
                     </label>
 
-                    <span className="text-[10px] text-zinc-600">
+                    <span className="text-[10px] text-muted">
                       Required
                     </span>
                   </div>
@@ -388,9 +388,9 @@ export default function NewProjectPage() {
                     )}
                   />
 
-                  <div className="flex items-start gap-2 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-2.5">
-                    <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-300/80" />
-                    <p className="text-[11px] leading-5 text-zinc-500">
+                  <div className="flex items-start gap-2 rounded-lg border border-line bg-canvas px-3 py-2.5">
+                    <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cobalt" />
+                    <p className="text-[11px] leading-5 text-muted">
                       Include your website&apos;s purpose, preferred style,
                       sections, and important features for better results.
                     </p>
@@ -399,20 +399,20 @@ export default function NewProjectPage() {
 
                 {/* Configuration divider */}
                 <div className="flex items-center gap-3 pt-1">
-                  <div className="h-px flex-1 bg-white/[0.06]" />
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-600">
+                  <div className="h-px flex-1 bg-line" />
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
                     Configuration
                   </span>
-                  <div className="h-px flex-1 bg-white/[0.06]" />
+                  <div className="h-px flex-1 bg-line" />
                 </div>
 
                 {/* Framework */}
                 <div className="space-y-2.5">
                   <label
                     htmlFor="framework"
-                    className="flex items-center gap-2 text-xs font-medium text-zinc-300"
+                    className="flex items-center gap-2 text-xs font-medium text-ink/80"
                   >
-                    <Code2 className="h-3.5 w-3.5 text-zinc-500" />
+                    <Code2 className="h-3.5 w-3.5 text-muted" />
                     Framework
                   </label>
 
@@ -423,7 +423,7 @@ export default function NewProjectPage() {
                     onValueChange={setFramework}
                   />
 
-                  <p className="text-[11px] leading-5 text-zinc-600">
+                  <p className="text-[11px] leading-5 text-muted">
                     Select the technology you want to use.
                   </p>
                 </div>
@@ -432,11 +432,11 @@ export default function NewProjectPage() {
                 <div className="space-y-2.5">
                   <label
                     htmlFor="businessType"
-                    className="flex items-center gap-2 text-xs font-medium text-zinc-300"
+                    className="flex items-center gap-2 text-xs font-medium text-ink/80"
                   >
-                    <BriefcaseBusiness className="h-3.5 w-3.5 text-zinc-500" />
+                    <BriefcaseBusiness className="h-3.5 w-3.5 text-muted" />
                     Website category
-                    <span className="font-normal text-zinc-600">
+                    <span className="font-normal text-muted">
                       (Optional)
                     </span>
                   </label>
@@ -449,17 +449,17 @@ export default function NewProjectPage() {
                     placeholder="Choose a category"
                   />
 
-                  <p className="text-[11px] leading-5 text-zinc-600">
+                  <p className="text-[11px] leading-5 text-muted">
                     Helps tailor the generated website to your use case.
                   </p>
                 </div>
 
                 {/* Submit */}
-                <div className="border-t border-white/[0.06] pt-5">
+                <div className="border-t border-line pt-5">
                   <Button
                     type="submit"
                     size="lg"
-                    className="h-11 w-full gap-2 rounded-lg border border-white/10 bg-white text-[13px] font-medium text-zinc-950 shadow-none transition-colors hover:border-white/20 hover:bg-zinc-200 disabled:border-white/[0.06] disabled:bg-white/[0.04] disabled:text-zinc-600"
+                    className="h-11 w-full gap-2 rounded-lg bg-cobalt text-[13px] font-medium text-white transition-colors hover:bg-cobalt-600 active:bg-cobalt-700 disabled:opacity-50"
                     disabled={generating}
                   >
                     {generating ? (
@@ -476,8 +476,8 @@ export default function NewProjectPage() {
                   </Button>
 
                   <div className="mt-3 flex items-center justify-center gap-2">
-                    <CheckCircle2 className="h-3 w-3 text-zinc-600" />
-                    <p className="text-center text-[10px] text-zinc-600">
+                    <CheckCircle2 className="h-3 w-3 text-muted" />
+                    <p className="text-center text-[10px] text-muted">
                       You can refine your website after creation.
                     </p>
                   </div>
@@ -486,8 +486,8 @@ export default function NewProjectPage() {
             </CardContent>
           </Card>
 
-          <p className="mt-6 text-center text-[10px] text-zinc-700">
-            Polityra CMS <span className="mx-1.5">·</span> Website builder
+          <p className="mt-6 text-center text-[10px] text-muted/70">
+            Polityra Studio <span className="mx-1.5">·</span> Website builder
           </p>
         </div>
       </main>

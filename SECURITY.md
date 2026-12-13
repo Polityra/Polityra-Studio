@@ -1,6 +1,6 @@
 # Security Policy
 
-Polityra CMS is under active development. Security reports are welcome for the
+Polityra Studio is under active development. Security reports are welcome for the
 latest version and supported deployment configurations.
 
 ## Reporting a vulnerability

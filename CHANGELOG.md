@@ -1,6 +1,6 @@
 # Changelog
 
-Notable changes to Polityra CMS are recorded here. This project has not yet
+Notable changes to Polityra Studio are recorded here. This project has not yet
 published a versioned release.
 
 ## Unreleased

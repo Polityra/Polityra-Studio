@@ -42,7 +42,7 @@ export function Select({ value, onValueChange, options, placeholder, className, 
   return (
     <div className="relative" ref={ref}>
       {label && (
-        <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
+        <label className="block text-sm font-medium text-ink mb-1.5">
           {label}
         </label>
       )}
@@ -51,14 +51,14 @@ export function Select({ value, onValueChange, options, placeholder, className, 
         onClick={() => !disabled && setOpen(!open)}
         disabled={disabled}
         className={cn(
-          "flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm",
-          "text-zinc-900 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 dark:hover:border-zinc-700",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-1 dark:focus-visible:ring-zinc-300",
+          "flex h-11 w-full items-center justify-between gap-2 rounded-[10px] border border-line bg-surface px-3 py-2 text-sm",
+          "text-ink hover:border-line-strong",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-1",
           disabled && "cursor-not-allowed opacity-50",
           className,
         )}
       >
-        <span className={cn("flex-1 text-left truncate", !selected && "text-zinc-500")}>
+        <span className={cn("flex-1 text-left truncate", !selected && "text-ink0")}>
           {selected?.label ?? placeholder ?? "Select…"}
         </span>
         {open ? <ChevronUp className="h-4 w-4 shrink-0 opacity-50" /> : <ChevronDown className="h-4 w-4 shrink-0 opacity-50" />}
@@ -67,7 +67,7 @@ export function Select({ value, onValueChange, options, placeholder, className, 
       {open && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} aria-hidden />
-          <div className="absolute z-20 mt-1 max-h-60 w-full overflow-auto rounded-lg border border-zinc-200 bg-white py-1 shadow-lg dark:border-zinc-800 dark:bg-zinc-950">
+          <div className="absolute z-20 mt-1 max-h-60 w-full overflow-auto rounded-lg border border-line bg-surface py-1 shadow-panel">
             {options.map((option) => (
               <button
                 key={option.value}
@@ -76,8 +76,8 @@ export function Select({ value, onValueChange, options, placeholder, className, 
                 className={cn(
                   "flex w-full items-center gap-2 px-3 py-2 text-sm",
                   value === option.value
-                    ? "bg-zinc-100 font-medium text-zinc-900 dark:bg-zinc-800 dark:text-zinc-50"
-                    : "text-zinc-700 hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-900",
+                    ? "bg-ink/[0.05] font-medium text-ink"
+                    : "text-ink hover:bg-canvas hover:text-ink",
                 )}
               >
                 {value === option.value && <Check className="h-4 w-4 shrink-0" />}

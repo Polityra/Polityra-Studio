@@ -172,7 +172,7 @@ export default function CustomerSettingsPage() {
       {error && (
         <div
           role="alert"
-          className="mb-6 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-400"
+          className="mb-6 rounded-xl bg-danger-soft p-3.5 text-sm text-danger"
         >
           {error}
         </div>
@@ -181,7 +181,7 @@ export default function CustomerSettingsPage() {
       {saved && (
         <div
           role="status"
-          className="mb-6 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-400"
+          className="mb-6 rounded-xl bg-ok-soft p-3.5 text-sm text-ok"
         >
           Profile updated successfully.
         </div>
@@ -189,9 +189,9 @@ export default function CustomerSettingsPage() {
 
       <div className="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <Link href="/profile/customer" className="group block">
-          <Card className="h-full transition-colors hover:border-zinc-400 dark:hover:border-zinc-600">
+          <Card className="h-full shadow-panel transition-colors hover:border-cobalt/40">
             <CardHeader>
-              <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800">
+              <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-cobalt-50 text-cobalt">
                 <UserRound className="h-5 w-5" />
               </div>
               <CardTitle className="text-base">My profile</CardTitle>
@@ -209,9 +209,9 @@ export default function CustomerSettingsPage() {
         </Link>
 
         <Link href="/profile/customer/history" className="group block">
-          <Card className="h-full transition-colors hover:border-zinc-400 dark:hover:border-zinc-600">
+          <Card className="h-full shadow-panel transition-colors hover:border-cobalt/40">
             <CardHeader>
-              <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800">
+              <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-cobalt-50 text-cobalt">
                 <History className="h-5 w-5" />
               </div>
               <CardTitle className="text-base">Customer history</CardTitle>
@@ -229,9 +229,9 @@ export default function CustomerSettingsPage() {
         </Link>
 
         <Link href="payments" className="group block">
-          <Card className="h-full transition-colors hover:border-zinc-400 dark:hover:border-zinc-600">
+          <Card className="h-full shadow-panel transition-colors hover:border-cobalt/40">
             <CardHeader>
-              <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800">
+              <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-cobalt-50 text-cobalt">
                 <CreditCard className="h-5 w-5" />
               </div>
               <CardTitle className="text-base">Payments</CardTitle>
@@ -249,10 +249,10 @@ export default function CustomerSettingsPage() {
         </Link>
       </div>
 
-      <Card className="mb-6 max-w-2xl">
+      <Card className="mb-6 max-w-2xl shadow-panel">
         <CardHeader>
           <div className="flex items-center gap-2">
-            <Settings className="h-5 w-5 text-zinc-500" />
+            <Settings className="h-5 w-5 text-muted" />
             <CardTitle className="text-base">Profile settings</CardTitle>
           </div>
           <CardDescription>
@@ -263,7 +263,7 @@ export default function CustomerSettingsPage() {
 
         <CardContent>
           {loading ? (
-            <div className="flex items-center gap-2 py-6 text-sm text-zinc-500">
+            <div className="flex items-center gap-2 py-6 text-sm text-muted">
               <Loader2 className="h-4 w-4 animate-spin" />
               Loading account information...
             </div>
@@ -272,7 +272,7 @@ export default function CustomerSettingsPage() {
               <div className="space-y-2">
                 <label
                   htmlFor="displayName"
-                  className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
+                  className="text-sm font-medium text-ink"
                 >
                   Display name
                 </label>
@@ -295,7 +295,7 @@ export default function CustomerSettingsPage() {
               <div className="space-y-2">
                 <label
                   htmlFor="email"
-                  className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
+                  className="text-sm font-medium text-ink"
                 >
                   Email
                 </label>
@@ -309,7 +309,7 @@ export default function CustomerSettingsPage() {
               </div>
 
               {customer?.role && (
-                <div className="text-sm text-zinc-500">
+                <div className="text-sm text-muted">
                   Account type:{" "}
                   <span className="font-medium capitalize">
                     {customer.role}
@@ -326,9 +326,9 @@ export default function CustomerSettingsPage() {
         </CardContent>
       </Card>
 
-      <Card className="max-w-2xl border-red-200 dark:border-red-900/50">
+      <Card className="max-w-2xl border-danger/25 shadow-panel">
         <CardHeader>
-          <CardTitle className="text-base text-red-700 dark:text-red-400">
+          <CardTitle className="text-base text-danger">
             Danger zone
           </CardTitle>
         </CardHeader>

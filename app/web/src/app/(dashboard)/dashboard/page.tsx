@@ -10,11 +10,7 @@ interface AuthUser {
   status?: string;
 }
 
-export default async function DashboardLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default async function DashboardRouter() {
   let user: AuthUser | undefined;
 
   try {

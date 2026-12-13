@@ -248,7 +248,7 @@ export default function ProjectsPage() {
 
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <div className="relative max-w-sm flex-1">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
           <Input
             placeholder="Search projects..."
             value={search}
@@ -265,7 +265,7 @@ export default function ProjectsPage() {
           disabled={loading}
           aria-label="Refresh projects"
           title="Refresh projects"
-          className="text-white"
+          className="text-muted hover:text-ink"
         >
           <RefreshCw
             className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
@@ -290,21 +290,21 @@ export default function ProjectsPage() {
       </div>
 
       {loading ? (
-        <div className="rounded-xl border border-zinc-200 p-12 text-center dark:border-zinc-800">
-          <RefreshCw className="mx-auto mb-3 h-6 w-6 animate-spin text-zinc-400" />
-          <p className="text-sm text-zinc-500">
+        <div className="rounded-xl border border-line bg-surface p-12 text-center shadow-panel">
+          <RefreshCw className="mx-auto mb-3 h-6 w-6 animate-spin text-muted" />
+          <p className="text-sm text-muted">
             Loading your projects...
           </p>
         </div>
       ) : error ? (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-6 dark:border-red-900 dark:bg-red-950/30"
+          className="rounded-xl bg-danger-soft p-6"
         >
-          <h3 className="font-medium text-red-800 dark:text-red-300">
+          <h3 className="font-medium text-danger">
             Could not load projects
           </h3>
-          <p className="mt-2 text-sm text-red-700 dark:text-red-400">
+          <p className="mt-2 text-sm text-danger">
             {error}
           </p>
           <Button
@@ -337,7 +337,7 @@ export default function ProjectsPage() {
       )}
 
       {!loading && !error && projects.length > 0 && (
-        <p className="mt-5 text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="mt-5 text-xs text-muted">
           Showing {filtered.length} of {projects.length} projects
         </p>
       )}
@@ -347,14 +347,14 @@ export default function ProjectsPage() {
 
 function EmptyProjects({ search }: { search: string }) {
   return (
-    <div className="rounded-xl border border-zinc-200 bg-white p-16 text-center dark:border-zinc-800 dark:bg-zinc-950">
-      <FolderGit2 className="mx-auto mb-4 h-12 w-12 text-zinc-400" />
+    <div className="rounded-xl border border-line bg-surface p-16 text-center shadow-panel">
+      <FolderGit2 className="mx-auto mb-4 h-12 w-12 text-muted" />
 
-      <h3 className="mb-2 text-lg font-medium text-zinc-900 dark:text-zinc-50">
+      <h3 className="mb-2 text-lg font-medium text-ink">
         {search ? "No matching projects" : "No projects yet"}
       </h3>
 
-      <p className="mx-auto mb-6 max-w-sm text-sm text-zinc-600 dark:text-zinc-400">
+      <p className="mx-auto mb-6 max-w-sm text-sm text-muted">
         {search
           ? "Try a different search term."
           : "Create your first project and generate a website with AI."}
@@ -374,10 +374,10 @@ function ProjectCardGrid({ project }: { project: Project }) {
     STATUS_BADGE[project.status] ?? STATUS_BADGE.draft;
 
   return (
-      <Card className="h-full transition-all hover:border-zinc-300 hover:shadow-sm dark:hover:border-zinc-700">
+      <Card className="h-full shadow-panel transition-all hover:-translate-y-0.5 hover:border-cobalt/40 hover:shadow-composer">
         <CardHeader className="pb-3">
           <div className="flex items-start justify-between gap-2">
-            <CardTitle className="flex-1 truncate text-base hover:text-indigo-500">
+            <CardTitle className="flex-1 truncate text-base hover:text-cobalt">
               <Link href={`/editor/${encodeURIComponent(project.slug)}`}>
               {project.name}
               </Link>
@@ -393,7 +393,7 @@ function ProjectCardGrid({ project }: { project: Project }) {
             {project.description || "No description provided."}
           </CardDescription>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
             <span>
               {project.framework}
               {project.version > 0 ? ` · v${project.version}` : ""}
@@ -405,14 +405,14 @@ function ProjectCardGrid({ project }: { project: Project }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(event) => event.stopPropagation()}
-                className="break-all text-emerald-600 hover:underline dark:text-emerald-400"
+                className="break-all text-ok hover:underline"
               >
                 Visit site
               </a>
             )}
           </div>
 
-          <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-3 text-xs text-muted">
             Updated {formatDate(project.updatedAt)}
           </p>
         </CardContent>
@@ -425,14 +425,14 @@ function ProjectCardList({ project }: { project: Project }) {
     STATUS_BADGE[project.status] ?? STATUS_BADGE.draft;
 
   return (
-      <div className="flex flex-wrap items-center gap-4 rounded-lg border border-zinc-200 bg-white px-4 py-3 transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:bg-zinc-900">
+      <div className="flex flex-wrap items-center gap-4 rounded-lg border border-line bg-surface px-4 py-3 transition-colors hover:border-cobalt/30 hover:bg-canvas">
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-medium text-zinc-900 hover:text-indigo-500 dark:text-zinc-50">
+          <p className="truncate text-sm font-medium text-ink hover:text-cobalt">
             <Link href={`/editor/${encodeURIComponent(project.slug)}`}>
             {project.name}
             </Link>
           </p>
-          <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="truncate text-xs text-muted">
             {project.description || "No description provided."}
           </p>
           {project.websiteUrl && (
@@ -440,7 +440,7 @@ function ProjectCardList({ project }: { project: Project }) {
               href={project.websiteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 inline-block break-all text-xs text-emerald-600 hover:underline dark:text-emerald-400"
+              className="mt-1 inline-block break-all text-xs text-ok hover:underline"
             >
               Visit published site
             </a>
@@ -451,12 +451,12 @@ function ProjectCardList({ project }: { project: Project }) {
           {badge.label}
         </Badge>
 
-        <span className="hidden text-xs text-zinc-500 dark:text-zinc-400 sm:block">
+        <span className="hidden text-xs text-muted sm:block">
           {project.framework}
           {project.version > 0 ? ` · v${project.version}` : ""}
         </span>
 
-        <span className="hidden text-xs text-zinc-500 dark:text-zinc-400 sm:block">
+        <span className="hidden text-xs text-muted sm:block">
           {formatDate(project.updatedAt)}
         </span>
       </div>

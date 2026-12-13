@@ -117,32 +117,32 @@ export default function CustomerHistoryPage() {
         description="Track your recent actions."
       />
 
-      <Card>
+      <Card className="overflow-hidden shadow-panel">
         <CardContent className="p-0">
           {loading ? (
-            <div className="px-6 py-12 text-center text-sm text-zinc-500">
+            <div className="px-6 py-12 text-center text-sm text-muted">
               Loading activity...
             </div>
           ) : error ? (
             <div className="px-6 py-8 text-center">
-              <p className="text-sm text-red-600 dark:text-red-400">
+              <p className="text-sm text-danger">
                 {error}
               </p>
 
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="mt-3 text-sm font-medium underline"
+                className="mt-3 text-sm font-medium text-cobalt underline underline-offset-4 hover:text-cobalt-700"
               >
                 Try again
               </button>
             </div>
           ) : activity.length === 0 ? (
-            <div className="px-6 py-12 text-center text-sm text-zinc-500">
+            <div className="px-6 py-12 text-center text-sm text-muted">
               No activity has been recorded yet.
             </div>
           ) : (
-            <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
+            <div className="divide-y divide-line">
               {activity.map((log) => {
                 const type: ActivityType =
                   log.type && log.type in TYPE_BADGE
@@ -160,17 +160,17 @@ export default function CustomerHistoryPage() {
                       </Badge>
                     </div>
 
-                    <p className="min-w-0 flex-1 break-words text-sm text-zinc-900 dark:text-zinc-50">
+                    <p className="min-w-0 flex-1 break-words text-sm text-ink">
                       {log.action.replace(/[._]/g, " ")}
                     </p>
 
                     {(log.projectSlug || (log.resourceType && log.resourceId)) && (
-                      <span className="break-all font-mono text-xs text-zinc-500">
+                      <span className="break-all font-mono text-xs text-muted">
                         {log.projectSlug || `${log.resourceType}:${log.resourceId}`}
                       </span>
                     )}
 
-                    <span className="shrink-0 text-xs text-zinc-400">
+                    <span className="shrink-0 text-xs text-muted">
                       {formatDate(log.createdAt ?? log.date)}
                     </span>
                   </div>

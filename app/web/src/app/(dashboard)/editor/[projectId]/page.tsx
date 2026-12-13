@@ -642,18 +642,18 @@ export default function EditorPage({
     : "Loading project…";
 
   return (
-    <div className="flex h-dvh w-full overflow-hidden bg-[#090a0c] text-zinc-100">
+    <div className="flex h-dvh w-full overflow-hidden bg-canvas text-ink">
       {/* Editor sidebar */}
-      <aside className="flex w-[62px] shrink-0 flex-col items-center border-r border-white/[0.07] bg-[#090a0c] py-4">
+      <aside className="flex w-[62px] shrink-0 flex-col items-center border-r border-line bg-surface py-4">
         <Link
           href="/dashboard/customer"
           aria-label="Dashboard"
           title="Back to dashboard"
-          className="group relative flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-xs font-bold text-indigo-200 transition-colors hover:border-white/[0.16] hover:bg-white/[0.07]"
+          className="group relative flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-canvas transition-colors hover:border-line-strong"
         >
           <Image
             src="/images/open-polityra-mark.png"
-            alt="Polityra CMS"
+            alt="Polityra Studio"
             width={1040}
             height={312}
             priority
@@ -661,7 +661,7 @@ export default function EditorPage({
           />
         </Link>
 
-        <div className="my-5 h-px w-7 bg-white/[0.07]" />
+        <div className="my-5 h-px w-7 bg-line" />
 
         <nav
           aria-label="Editor navigation"
@@ -680,7 +680,7 @@ export default function EditorPage({
         </nav>
 
         <div className="mt-auto flex flex-col gap-2">
-          <div className="mb-2 h-px w-7 bg-white/[0.07]" />
+          <div className="mb-2 h-px w-7 bg-line" />
           <TooltipButton
             label="Download HTML"
             onClick={downloadCode}
@@ -694,30 +694,30 @@ export default function EditorPage({
       {/* Main editor */}
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         {/* Header */}
-        <header className="z-10 flex min-h-[61px] shrink-0 flex-wrap items-center gap-3 border-b border-white/[0.07] bg-[#090a0c] px-4 py-3 sm:px-5">
+        <header className="z-10 flex min-h-[61px] shrink-0 flex-wrap items-center gap-3 border-b border-line bg-surface px-4 py-3 sm:px-5">
           <Link
             href="/projects"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium text-zinc-500 transition-colors hover:bg-white/[0.04] hover:text-zinc-200"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-ink/[0.05] hover:text-ink"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Projects
           </Link>
 
-          <div className="hidden h-5 w-px bg-white/10 sm:block" />
+          <div className="hidden h-5 w-px bg-line sm:block" />
 
           <div className="flex min-w-0 items-center gap-2.5">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.035]">
-              <Globe className="h-4 w-4 text-zinc-400" />
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cobalt-50">
+              <Globe className="h-4 w-4 text-cobalt" />
             </div>
 
             <div className="min-w-0">
               <h1
-                className="max-w-[40vw] truncate text-[13px] font-semibold tracking-tight text-zinc-100"
+                className="max-w-[40vw] truncate text-[13px] font-semibold tracking-tight text-ink"
                 title={projectName}
               >
                 {projectName || "Loading project…"}
               </h1>
-              <p className="mt-0.5 truncate text-[10px] text-zinc-600">
+              <p className="mt-0.5 truncate text-[10px] text-muted">
                 {publicSiteUrl || reservedSiteUrl || projectSlug || "Loading project"}
               </p>
             </div>
@@ -728,26 +728,26 @@ export default function EditorPage({
               href={publicSiteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/20 bg-emerald-400/[0.06] px-2.5 py-1.5 text-[11px] font-medium text-emerald-300 hover:bg-emerald-400/[0.12]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-ok-soft px-2.5 py-1.5 text-[11px] font-medium text-ok transition-colors hover:bg-ok/15"
             >
               Live site
               <ExternalLink className="h-3 w-3" />
             </a>
           )}
 
-          <div className="hidden h-5 w-px bg-white/10 md:block" />
+          <div className="hidden h-5 w-px bg-line md:block" />
 
           <Badge
             variant="outline"
-            className="gap-1.5 border-indigo-400/20 bg-indigo-400/[0.07] px-2 py-1 text-[10px] font-medium text-indigo-300"
+            className="gap-1.5 border-cobalt/20 bg-cobalt-50 px-2 py-1 text-[10px] font-medium text-cobalt-700"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
+            <span className="h-1.5 w-1.5 rounded-full bg-cobalt" />
             {projectVersion ? `Version ${projectVersion}` : "Preview"}
           </Badge>
 
           <div className="ml-auto flex items-center gap-2">
             {/* Viewport selector */}
-            <div className="flex items-center rounded-xl border border-white/[0.08] bg-white/[0.025] p-1">
+            <div className="flex items-center rounded-xl border border-line bg-canvas p-1">
               {viewportOptions.map(({ id, icon: Icon, label }) => (
                 <button
                   key={id}
@@ -759,8 +759,8 @@ export default function EditorPage({
                   className={cn(
                     "flex h-7 w-8 items-center justify-center rounded-lg transition-all",
                     viewport === id
-                      ? "border border-indigo-400/15 bg-indigo-400/[0.12] text-indigo-300 shadow-sm"
-                      : "text-zinc-600 hover:bg-white/[0.05] hover:text-zinc-300",
+                      ? "border border-cobalt/20 bg-cobalt-50 text-cobalt shadow-sm"
+                      : "text-muted hover:bg-ink/[0.05] hover:text-ink",
                   )}
                 >
                   <Icon className="h-4 w-4" />
@@ -771,7 +771,7 @@ export default function EditorPage({
             <Button
               size="sm"
               variant="outline"
-              className="h-9 gap-1.5 rounded-xl border-white/[0.09] bg-white/[0.025] px-3 text-xs text-zinc-400 shadow-none transition-colors hover:border-white/[0.14] hover:bg-white/[0.06] hover:text-zinc-100"
+              className="h-9 gap-1.5 rounded-xl px-3 text-xs"
               onClick={() => void loadPreview()}
               disabled={previewLoading}
             >
@@ -787,7 +787,7 @@ export default function EditorPage({
         </header>
 
         {/* Workspace */}
-        <main className="min-h-0 flex-1 overflow-auto bg-[#090a0c]">
+        <main className="min-h-0 flex-1 overflow-auto bg-canvas">
           {projectSlug && (
             <div className={cn("h-full", activeTab !== "design" && "hidden")}>
               <DocumentEditor
@@ -807,7 +807,7 @@ export default function EditorPage({
             <div className="flex min-h-full items-center justify-center p-3 sm:p-5 lg:p-7">
               <div
                 className={cn(
-                  "flex h-[calc(100dvh-190px)] min-h-[360px] max-w-full flex-col overflow-hidden rounded-xl border border-white/[0.09] bg-[#0d0e12] transition-[width] duration-300 ease-out",
+                  "flex h-[calc(100dvh-190px)] min-h-[360px] max-w-full flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-panel transition-[width] duration-300 ease-out",
                   viewport === "mobile"
                     ? "w-[375px]"
                     : viewport === "tablet"
@@ -816,51 +816,51 @@ export default function EditorPage({
                 )}
               >
                 {/* Browser chrome */}
-                <div className="flex h-11 shrink-0 items-center gap-3 border-b border-white/[0.07] bg-[#101115] px-3 sm:px-4">
+                <div className="flex h-11 shrink-0 items-center gap-3 border-b border-line bg-canvas px-3 sm:px-4">
                   <div className="flex shrink-0 items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full border border-red-400/20 bg-red-400/80" />
-                    <span className="h-2.5 w-2.5 rounded-full border border-amber-400/20 bg-amber-400/80" />
-                    <span className="h-2.5 w-2.5 rounded-full border border-emerald-400/20 bg-emerald-400/80" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
                   </div>
 
-                  <div className="mx-auto flex h-7 min-w-0 max-w-xl flex-1 items-center justify-center gap-2 rounded-lg border border-white/[0.06] bg-black/20 px-3 text-[11px] text-zinc-500">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400/80" />
+                  <div className="mx-auto flex h-7 min-w-0 max-w-xl flex-1 items-center justify-center gap-2 rounded-lg border border-line bg-surface px-3 text-[11px] text-muted">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ok" />
                     <span className="truncate">{domainLabel}</span>
                   </div>
 
-                  <span className="hidden shrink-0 items-center gap-1.5 text-[10px] text-zinc-600 sm:flex">
+                  <span className="hidden shrink-0 items-center gap-1.5 text-[10px] text-muted sm:flex">
                     <Monitor className="h-3 w-3" />
                     Live preview
                   </span>
                 </div>
 
                 {/* Website preview content */}
-                <div className="relative min-h-0 flex-1 bg-[#0d0e12]">
+                <div className="relative min-h-0 flex-1 bg-surface">
                   {previewLoading ? (
                     <div className="flex h-full flex-col items-center justify-center gap-4 p-6">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-indigo-400/15 bg-indigo-400/[0.07]">
-                        <LoaderCircle className="h-5 w-5 animate-spin text-indigo-300" />
+                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cobalt-50">
+                        <LoaderCircle className="h-5 w-5 animate-spin text-cobalt" />
                       </div>
                       <div className="text-center">
-                        <p className="text-sm font-medium text-zinc-300">
+                        <p className="text-sm font-medium text-ink">
                           Loading preview
                         </p>
-                        <p className="mt-1 text-xs text-zinc-600">
+                        <p className="mt-1 text-xs text-muted">
                           Preparing your website…
                         </p>
                       </div>
                     </div>
                   ) : previewError ? (
                     <div className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-red-400/15 bg-red-400/[0.06]">
-                        <AlertCircle className="h-5 w-5 text-red-300" />
+                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-danger-soft">
+                        <AlertCircle className="h-5 w-5 text-danger" />
                       </div>
 
                       <div className="max-w-lg">
-                        <h2 className="text-sm font-medium text-zinc-200">
+                        <h2 className="text-sm font-medium text-ink">
                           Preview unavailable
                         </h2>
-                        <p className="mt-2 text-xs leading-6 text-zinc-500">
+                        <p className="mt-2 text-xs leading-6 text-muted">
                           {previewError}
                         </p>
                       </div>
@@ -868,7 +868,7 @@ export default function EditorPage({
                       <Button
                         variant="outline"
                         onClick={() => void loadPreview()}
-                        className="h-9 gap-2 rounded-xl border-white/10 bg-white/[0.03] text-xs text-zinc-300 hover:bg-white/[0.07] hover:text-white"
+                        className="h-9 gap-2 rounded-xl text-xs"
                       >
                         <RotateCcw className="h-3.5 w-3.5" />
                         Try again
@@ -893,20 +893,20 @@ export default function EditorPage({
           {/* Source code */}
           {activeTab === "code" && (
             <section className="flex h-full min-h-[400px] flex-col">
-              <div className="flex flex-wrap items-center gap-4 border-b border-white/[0.07] px-4 py-3 sm:px-6">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-indigo-400/15 bg-indigo-400/[0.07]">
-                  <Code className="h-4 w-4 text-indigo-300" />
+              <div className="flex flex-wrap items-center gap-4 border-b border-line px-4 py-3 sm:px-6">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-cobalt-50">
+                  <Code className="h-4 w-4 text-cobalt" />
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-xs font-medium text-zinc-200">
+                  <p className="truncate text-xs font-medium text-ink">
                     {projectSlug || "website"}.html
                   </p>
-                  <p className="mt-1 text-[11px] text-zinc-600">
+                  <p className="mt-1 text-[11px] text-muted">
                     HTML source
-                    <span className="mx-1.5 text-zinc-700">·</span>
+                    <span className="mx-1.5 text-muted">·</span>
                     Version {projectVersion ?? "—"}
-                    <span className="mx-1.5 text-zinc-700">·</span>
+                    <span className="mx-1.5 text-muted">·</span>
                     {previewHtml.length.toLocaleString()} characters
                   </p>
                 </div>
@@ -914,12 +914,12 @@ export default function EditorPage({
                 <Button
                   size="sm"
                   variant="outline"
-                  className="h-9 gap-2 rounded-xl border-white/[0.09] bg-white/[0.025] text-xs text-zinc-300 shadow-none hover:bg-white/[0.06] hover:text-white"
+                  className="h-9 gap-2 rounded-xl text-xs"
                   onClick={() => void copyCode()}
                   disabled={!previewHtml}
                 >
                   {copied ? (
-                    <Check className="h-3.5 w-3.5 text-emerald-400" />
+                    <Check className="h-3.5 w-3.5 text-ok" />
                   ) : (
                     <Copy className="h-3.5 w-3.5" />
                   )}
@@ -929,7 +929,7 @@ export default function EditorPage({
                 <Button
                   size="sm"
                   variant="outline"
-                  className="h-9 gap-2 rounded-xl border-white/[0.09] bg-white/[0.025] text-xs text-zinc-300 shadow-none hover:bg-white/[0.06] hover:text-white"
+                  className="h-9 gap-2 rounded-xl text-xs"
                   onClick={downloadCode}
                   disabled={!previewHtml}
                 >
@@ -939,18 +939,18 @@ export default function EditorPage({
               </div>
 
               {formattedPreviewHtml ? (
-                <pre className="min-h-0 flex-1 overflow-auto bg-[#08090b] p-4 font-mono text-[11px] leading-5 text-zinc-400 selection:bg-indigo-500/30 sm:p-6">
+                <pre className="min-h-0 flex-1 overflow-auto bg-canvas p-4 font-mono text-[11px] leading-5 text-ink/80 selection:bg-cobalt/20 sm:p-6">
                   <code className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
                     {formattedPreviewHtml}
                   </code>
                 </pre>
               ) : (
                 <div className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
-                  <Code className="h-7 w-7 text-zinc-700" />
-                  <p className="text-sm text-zinc-400">
+                  <Code className="h-7 w-7 text-muted" />
+                  <p className="text-sm text-muted">
                     {previewError || "No generated HTML is available yet."}
                   </p>
-                  <p className="text-xs text-zinc-600">
+                  <p className="text-xs text-muted">
                     Generate a website to view its source code here.
                   </p>
                 </div>
@@ -961,12 +961,12 @@ export default function EditorPage({
           {activeTab === "review" && (
             <section className="mx-auto max-w-4xl space-y-6 p-4 sm:p-7 lg:p-9">
               <div className="flex flex-wrap items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-indigo-400/15 bg-indigo-400/[0.07]">
-                  <ShieldCheck className="h-[18px] w-[18px] text-indigo-300" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cobalt-50">
+                  <ShieldCheck className="h-[18px] w-[18px] text-cobalt" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-lg font-semibold tracking-tight text-zinc-100">Code review</h2>
-                  <p className="mt-1 text-xs leading-5 text-zinc-500">
+                  <h2 className="text-lg font-semibold tracking-tight text-ink">Code review</h2>
+                  <p className="mt-1 text-xs leading-5 text-muted">
                     Check every exported page for document structure, page titles, image accessibility, and broken internal routes.
                   </p>
                 </div>
@@ -974,7 +974,7 @@ export default function EditorPage({
                   type="button"
                   onClick={() => void runCodeReview()}
                   disabled={reviewing || !projectSlug}
-                  className="h-9 gap-2 rounded-xl bg-indigo-500 px-3 text-xs text-white hover:bg-indigo-400"
+                  className="h-9 gap-2 rounded-xl bg-cobalt px-3 text-xs text-white hover:bg-cobalt-600"
                 >
                   {reviewing ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <ShieldCheck className="h-3.5 w-3.5" />}
                   {reviewing ? "Reviewing…" : "Run review"}
@@ -982,25 +982,25 @@ export default function EditorPage({
               </div>
 
               {reviewError && (
-                <p role="alert" className="rounded-lg border border-red-400/15 bg-red-400/[0.05] p-3 text-xs text-red-200">
+                <p role="alert" className="rounded-lg bg-danger-soft p-3 text-xs text-danger">
                   {reviewError}
                 </p>
               )}
               {reviewFiles && (
                 <div className="space-y-2">
                   {reviewFiles.map((file) => (
-                    <div key={file.path} className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-4">
+                    <div key={file.path} className="rounded-xl border border-line bg-surface p-4 shadow-panel">
                       <div className="flex items-center gap-2">
                         {file.issues.length ? (
-                          <CircleAlert className="h-4 w-4 text-amber-300" />
+                          <CircleAlert className="h-4 w-4 text-warn" />
                         ) : (
-                          <CheckCircle2 className="h-4 w-4 text-emerald-300" />
+                          <CheckCircle2 className="h-4 w-4 text-ok" />
                         )}
-                        <span className="min-w-0 flex-1 truncate font-mono text-xs text-zinc-200">{file.path}</span>
-                        <span className="text-[10px] text-zinc-500">{file.passed} checks passed</span>
+                        <span className="min-w-0 flex-1 truncate font-mono text-xs text-ink">{file.path}</span>
+                        <span className="text-[10px] text-muted">{file.passed} checks passed</span>
                       </div>
                       {file.issues.length > 0 && (
-                        <ul className="mt-3 space-y-1 pl-6 text-[11px] text-amber-200">
+                        <ul className="mt-3 space-y-1 pl-6 text-[11px] text-warn">
                           {file.issues.map((issue, index) => <li key={`${file.path}-${index}`}>{issue}</li>)}
                         </ul>
                       )}
@@ -1009,17 +1009,17 @@ export default function EditorPage({
                 </div>
               )}
               {!reviewFiles && !reviewError && !reviewing && (
-                <p className="rounded-xl border border-dashed border-white/[0.1] p-6 text-center text-xs text-zinc-500">
+                <p className="rounded-xl border border-dashed border-line-strong p-6 text-center text-xs text-muted">
                   Run a review to check the latest saved version of your site.
                 </p>
               )}
 
-              <div className="rounded-2xl border border-white/[0.08] bg-[#0d0e12] p-5 sm:p-6">
+              <div className="rounded-2xl border border-line bg-surface p-5 shadow-panel sm:p-6">
                 <div className="flex flex-wrap items-start gap-3">
-                  <GitBranch className="mt-0.5 h-5 w-5 text-zinc-300" />
+                  <GitBranch className="mt-0.5 h-5 w-5 text-ink" />
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-sm font-semibold text-zinc-100">Export to your GitHub repository</h3>
-                    <p className="mt-1 text-xs leading-5 text-zinc-500">
+                    <h3 className="text-sm font-semibold text-ink">Export to your GitHub repository</h3>
+                    <p className="mt-1 text-xs leading-5 text-muted">
                       Push the static HTML pages and robots.txt as a single commit to a repository you own.
                     </p>
                   </div>
@@ -1027,7 +1027,7 @@ export default function EditorPage({
                     <Button
                       asChild
                       variant="outline"
-                      className="h-9 gap-2 border-white/[0.1] bg-white/[0.03] text-xs text-zinc-200 hover:bg-white/[0.07]"
+                      className="h-9 gap-2 text-xs"
                     >
                       <a href={`/api/github/connect?returnTo=${encodeURIComponent(projectId ? `/editor/${projectId}` : "/projects")}`}>
                         <GitBranch className="h-3.5 w-3.5" />
@@ -1040,7 +1040,7 @@ export default function EditorPage({
                         aria-label="GitHub repository"
                         value={selectedRepository}
                         onChange={(event) => setSelectedRepository(event.target.value)}
-                        className="h-9 min-w-48 rounded-lg border border-white/[0.1] bg-[#111217] px-3 text-xs text-zinc-200"
+                        className="h-9 min-w-48 rounded-lg border border-line-strong bg-surface px-3 text-xs text-ink"
                       >
                         {githubRepositories.map((repo) => (
                           <option key={repo.fullName} value={repo.fullName}>
@@ -1052,7 +1052,7 @@ export default function EditorPage({
                         type="button"
                         onClick={() => void exportToGithub()}
                         disabled={!selectedRepository || exportingToGithub}
-                        className="h-9 gap-2 rounded-xl bg-indigo-500 px-3 text-xs text-white hover:bg-indigo-400"
+                        className="h-9 gap-2 rounded-xl bg-cobalt px-3 text-xs text-white hover:bg-cobalt-600"
                       >
                         {exportingToGithub && <LoaderCircle className="h-3.5 w-3.5 animate-spin" />}
                         {exportingToGithub ? "Exporting…" : "Export"}
@@ -1061,17 +1061,17 @@ export default function EditorPage({
                   )}
                 </div>
                 {githubConnected && githubRepositories.length === 0 && (
-                  <p className="mt-3 text-[11px] text-zinc-500">
+                  <p className="mt-3 text-[11px] text-muted">
                     No owned repositories with write access were found. Create one on GitHub, then reload this page.
                   </p>
                 )}
-                {githubError && <p role="alert" className="mt-3 text-xs text-red-300">{githubError}</p>}
+                {githubError && <p role="alert" className="mt-3 text-xs text-danger">{githubError}</p>}
                 {githubCommitUrl && (
                   <a
                     href={githubCommitUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-3 inline-flex items-center gap-1.5 text-xs text-emerald-300 hover:text-emerald-200"
+                    className="mt-3 inline-flex items-center gap-1.5 text-xs text-ok hover:text-ok/80"
                   >
                     Export committed successfully <ExternalLink className="h-3 w-3" />
                   </a>
@@ -1084,22 +1084,22 @@ export default function EditorPage({
           {activeTab === "history" && (
             <section className="mx-auto max-w-4xl p-4 sm:p-7 lg:p-9">
               <div className="mb-7 flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-indigo-400/15 bg-indigo-400/[0.07]">
-                  <History className="h-[18px] w-[18px] text-indigo-300" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cobalt-50">
+                  <History className="h-[18px] w-[18px] text-cobalt" />
                 </div>
 
                 <div>
-                  <h2 className="text-lg font-semibold tracking-tight text-zinc-100">
+                  <h2 className="text-lg font-semibold tracking-tight text-ink">
                     Version history
                   </h2>
-                  <p className="mt-1 text-xs leading-5 text-zinc-500">
+                  <p className="mt-1 text-xs leading-5 text-muted">
                     Review previous generations of your website.
                   </p>
                 </div>
 
                 <Badge
                   variant="outline"
-                  className="ml-auto border-white/[0.08] bg-white/[0.025] text-zinc-400"
+                  className="ml-auto text-muted"
                 >
                   {versions.length}{" "}
                   {versions.length === 1 ? "version" : "versions"}
@@ -1109,22 +1109,22 @@ export default function EditorPage({
               {restoreError && (
                 <p
                   role="alert"
-                  className="mb-4 rounded-lg border border-red-400/15 bg-red-400/[0.06] px-3 py-2 text-xs text-red-200"
+                  className="mb-4 rounded-lg bg-danger-soft px-3 py-2 text-xs text-danger"
                 >
                   {restoreError}
                 </p>
               )}
 
               {versions.length === 0 ? (
-                <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/[0.1] bg-white/[0.015] px-6 py-16 text-center">
-                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/[0.07] bg-white/[0.025]">
-                    <Clock3 className="h-5 w-5 text-zinc-500" />
+                <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-line-strong bg-surface px-6 py-16 text-center">
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-cobalt-50">
+                    <Clock3 className="h-5 w-5 text-cobalt" />
                   </div>
 
-                  <h3 className="text-sm font-medium text-zinc-300">
+                  <h3 className="text-sm font-medium text-ink">
                     No versions yet
                   </h3>
-                  <p className="mt-2 max-w-xs text-xs leading-5 text-zinc-600">
+                  <p className="mt-2 max-w-xs text-xs leading-5 text-muted">
                     Your saved website generations will appear here.
                   </p>
                 </div>
@@ -1141,27 +1141,27 @@ export default function EditorPage({
                         className={cn(
                           "group flex flex-wrap items-center gap-3 rounded-2xl border px-4 py-4 transition-colors sm:gap-4 sm:px-5",
                           isCurrent
-                            ? "border-indigo-400/20 bg-indigo-400/[0.035]"
-                            : "border-white/[0.07] bg-[#0d0e12] hover:border-white/[0.12] hover:bg-white/[0.025]",
+                            ? "border-cobalt/30 bg-cobalt-50/60"
+                            : "border-line bg-surface hover:border-line-strong",
                         )}
                       >
                         <div
                           className={cn(
                             "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border text-xs font-semibold",
                             isCurrent
-                              ? "border-indigo-400/20 bg-indigo-400/[0.1] text-indigo-300"
-                              : "border-white/[0.07] bg-white/[0.035] text-zinc-400",
+                              ? "border-cobalt/20 bg-cobalt-50 text-cobalt"
+                              : "border-line bg-canvas text-muted",
                           )}
                         >
                           v{version.version_number}
                         </div>
 
                         <div className="min-w-0 flex-1">
-                          <p className="break-words text-[13px] font-medium leading-5 text-zinc-200">
+                          <p className="break-words text-[13px] font-medium leading-5 text-ink">
                             {version.source_prompt || "Website version"}
                           </p>
 
-                          <p className="mt-1.5 text-[11px] text-zinc-600">
+                          <p className="mt-1.5 text-[11px] text-muted">
                             {version.created_at
                               ? new Date(version.created_at).toLocaleString()
                               : "Date unavailable"}
@@ -1174,8 +1174,8 @@ export default function EditorPage({
                             className={cn(
                               "border px-2 py-1 text-[10px] font-medium",
                               isReady
-                                ? "border-emerald-400/15 bg-emerald-400/[0.06] text-emerald-300"
-                                : "border-white/[0.08] bg-white/[0.025] text-zinc-400",
+                                ? "border-ok/20 bg-ok-soft text-ok"
+                                : "border-line bg-canvas text-muted",
                             )}
                           >
                             {version.status}
@@ -1184,7 +1184,7 @@ export default function EditorPage({
                           {isCurrent && (
                             <Badge
                               variant="outline"
-                              className="border-indigo-400/20 bg-indigo-400/[0.07] text-[10px] text-indigo-300"
+                              className="border-cobalt/20 bg-cobalt-50 text-[10px] text-cobalt-700"
                             >
                               Current
                             </Badge>
@@ -1198,7 +1198,7 @@ export default function EditorPage({
                                 void restoreVersion(version.version_number)
                               }
                               disabled={restoringVersion !== null}
-                              className="h-8 border-white/[0.09] bg-white/[0.025] px-2.5 text-[11px] text-zinc-300 hover:bg-white/[0.06] hover:text-white"
+                              className="h-8 px-2.5 text-[11px]"
                             >
                               {restoringVersion === version.version_number
                                 ? "Restoring…"
@@ -1216,28 +1216,28 @@ export default function EditorPage({
         </main>
 
         {/* AI prompt composer */}
-        <footer className="z-10 shrink-0 border-t border-white/[0.07] bg-[#08090b]/95 px-3 py-3 backdrop-blur-xl sm:px-5 sm:py-4">
+        <footer className="z-10 shrink-0 border-t border-line bg-canvas/95 px-3 py-3 backdrop-blur-xl sm:px-5 sm:py-4">
           <div className="mx-auto max-w-4xl">
             <div className="mb-2.5 flex items-center justify-between gap-3">
               <label
                 htmlFor="ai-prompt"
-                className="flex items-center gap-2 text-xs font-medium text-zinc-300"
+                className="flex items-center gap-2 text-xs font-medium text-ink"
               >
-                <Sparkles className="h-3.5 w-3.5 text-indigo-300" />
+                <Sparkles className="h-3.5 w-3.5 text-cobalt" />
                 Modify with AI
               </label>
 
-              <span className="text-[10px] text-zinc-600">
+              <span className="text-[10px] text-muted">
                 Enter to generate
               </span>
             </div>
 
             <div
               className={cn(
-                "flex items-end gap-2 rounded-2xl border bg-[#0d0e12] p-2 transition-colors",
+                "flex items-end gap-2 rounded-2xl border bg-surface p-2 shadow-panel transition-colors",
                 generating
-                  ? "border-indigo-400/20"
-                  : "border-white/[0.09] focus-within:border-indigo-400/30",
+                  ? "border-cobalt/40"
+                  : "border-line-strong focus-within:border-cobalt/40",
               )}
             >
               <Input
@@ -1252,13 +1252,13 @@ export default function EditorPage({
                   }
                 }}
                 disabled={generating}
-                className="min-h-[40px] flex-1 border-0 bg-transparent text-[13px] text-zinc-100 shadow-none placeholder:text-zinc-600 focus-visible:ring-0 focus-visible:ring-offset-0"
+                className="min-h-[40px] flex-1 border-0 bg-transparent text-[13px] text-ink shadow-none placeholder:text-muted/70 focus-visible:ring-0 focus-visible:ring-offset-0"
               />
 
               <Button
                 onClick={() => void handleGenerate()}
                 disabled={!prompt.trim() || generating}
-                className="mb-0.5 h-9 shrink-0 gap-2 rounded-xl border border-indigo-400/20 bg-indigo-500 px-3.5 text-xs font-medium text-white shadow-[0_0_18px_rgba(99,102,241,0.12)] transition-all hover:bg-indigo-400 disabled:border-white/[0.06] disabled:bg-white/[0.04] disabled:text-zinc-600 disabled:shadow-none sm:px-4"
+                className="mb-0.5 h-9 shrink-0 gap-2 rounded-xl bg-cobalt px-3.5 text-xs font-medium text-white transition-colors hover:bg-cobalt-600 disabled:opacity-50 sm:px-4"
               >
                 {generating ? (
                   <LoaderCircle className="h-4 w-4 animate-spin" />
@@ -1269,7 +1269,7 @@ export default function EditorPage({
               </Button>
             </div>
 
-            <p className="mt-2 px-1 text-[10px] leading-4 text-zinc-700">
+            <p className="mt-2 px-1 text-[10px] leading-4 text-muted">
               AI-generated changes create a new website version.
             </p>
           </div>
@@ -1303,13 +1303,13 @@ function TooltipButton({
       className={cn(
         "relative flex h-10 w-10 items-center justify-center rounded-xl border transition-all duration-150",
         active
-          ? "border-indigo-400/15 bg-indigo-400/[0.1] text-indigo-300"
-          : "border-transparent text-zinc-600 hover:border-white/[0.06] hover:bg-white/[0.04] hover:text-zinc-200",
+          ? "border-cobalt/15 bg-cobalt-50 text-cobalt"
+          : "border-transparent text-muted hover:bg-ink/[0.04] hover:text-ink",
         disabled && "cursor-not-allowed opacity-40",
       )}
     >
       {active && (
-        <span className="absolute bottom-2 left-0 top-2 w-[2px] rounded-r-full bg-indigo-400" />
+        <span className="absolute bottom-2 left-0 top-2 w-[2px] rounded-r-full bg-cobalt" />
       )}
       {children}
     </button>

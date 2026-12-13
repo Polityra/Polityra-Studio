@@ -1,7 +1,7 @@
 {
   "name": "cms-desktop",
   "version": "0.1.0",
-  "description": "Desktop version of the CMS website builder",
+  "description": "Desktop version of the Polityra Studio website builder",
   "main": "dist/main.js",
   "author": {
     "name": "Jaakko Maatiala",

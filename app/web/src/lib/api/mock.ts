@@ -302,7 +302,7 @@ export async function mockGetAdminStats(): Promise<{
 
 export function mockGetFaqs(): FAQItem[] {
   return [
-    { question: "What is Polityra CMS?", answer: "It is an AI-assisted website builder. Describe the site you want, review the generated project, and refine it with the editor and project tools." },
+    { question: "What is Polityra Studio?", answer: "It is an AI-assisted website builder. Describe the site you want, review the generated project, and refine it with the editor and project tools." },
     { question: "How does pricing work?", answer: "We offer a Free tier to get started, a Pro plan at $19/month for individuals and small teams, and an Enterprise plan for larger organizations with custom requirements." },
     { question: "Can I use my own domain?", answer: "Yes. On the Pro and Enterprise plans you can connect a custom domain. We guide you through DNS setup and automatically provision TLS." },
     { question: "Can I export my project?", answer: "Pro and Enterprise users can download the full source code as an archive with dependencies, configuration, and setup instructions." },

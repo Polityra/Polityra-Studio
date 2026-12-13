@@ -108,47 +108,47 @@ export default function AdminUsersPage() {
         description="Manage platform users."
       />
 
-      <Card>
+      <Card className="overflow-hidden shadow-panel">
         <CardContent className="p-0">
           {loading ? (
-            <div className="px-6 py-12 text-center text-sm text-zinc-500">
+            <div className="px-6 py-12 text-center text-sm text-muted">
               Loading users...
             </div>
           ) : error ? (
             <div className="px-6 py-8 text-center">
-              <p className="text-sm text-red-600 dark:text-red-400">
+              <p className="text-sm text-danger">
                 {error}
               </p>
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="mt-3 text-sm font-medium text-zinc-900 underline dark:text-zinc-100"
+                className="mt-3 text-sm font-medium text-cobalt underline underline-offset-4 hover:text-cobalt-700"
               >
                 Try again
               </button>
             </div>
           ) : users.length === 0 ? (
-            <div className="px-6 py-12 text-center text-sm text-zinc-500">
+            <div className="px-6 py-12 text-center text-sm text-muted">
               No users found.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900">
-                    <th className="px-6 py-3 text-left font-semibold text-zinc-700 dark:text-zinc-300">
+                  <tr className="border-b border-line bg-canvas">
+                    <th className="px-6 py-3 text-left font-semibold text-ink">
                       Name
                     </th>
-                    <th className="px-6 py-3 text-left font-semibold text-zinc-700 dark:text-zinc-300">
+                    <th className="px-6 py-3 text-left font-semibold text-ink">
                       Email
                     </th>
-                    <th className="hidden px-6 py-3 text-left font-semibold text-zinc-700 dark:text-zinc-300 sm:table-cell">
+                    <th className="hidden px-6 py-3 text-left font-semibold text-ink sm:table-cell">
                       Role / Status
                     </th>
-                    <th className="hidden px-6 py-3 text-left font-semibold text-zinc-700 dark:text-zinc-300 sm:table-cell">
+                    <th className="hidden px-6 py-3 text-left font-semibold text-ink sm:table-cell">
                       Projects
                     </th>
-                    <th className="hidden px-6 py-3 text-left font-semibold text-zinc-700 dark:text-zinc-300 md:table-cell">
+                    <th className="hidden px-6 py-3 text-left font-semibold text-ink md:table-cell">
                       Joined
                     </th>
                   </tr>
@@ -158,32 +158,32 @@ export default function AdminUsersPage() {
                   {users.map((user) => (
                     <tr
                       key={user.id}
-                      className="border-b border-zinc-100 last:border-0 dark:border-zinc-800/50"
+                      className="border-b border-line/60 last:border-0"
                     >
-                      <td className="px-6 py-4 font-medium text-zinc-900 dark:text-zinc-50">
+                      <td className="px-6 py-4 font-medium text-ink">
                         {user.display_name?.trim() || "Unnamed user"}
                       </td>
 
-                      <td className="px-6 py-4 text-zinc-600 dark:text-zinc-400">
+                      <td className="px-6 py-4 text-muted">
                         {user.email}
                       </td>
 
                       <td className="hidden px-6 py-4 sm:table-cell">
                         <div className="flex flex-col gap-1">
-                          <span className="capitalize text-zinc-700 dark:text-zinc-300">
+                          <span className="capitalize text-ink">
                             {user.role}
                           </span>
-                          <span className="text-xs capitalize text-zinc-500">
+                          <span className="text-xs capitalize text-muted">
                             {user.status}
                           </span>
                         </div>
                       </td>
 
-                      <td className="hidden px-6 py-4 text-zinc-500 sm:table-cell">
+                      <td className="hidden px-6 py-4 text-muted sm:table-cell">
                         {Number(user.project_count) || 0}
                       </td>
 
-                      <td className="hidden px-6 py-4 text-zinc-500 md:table-cell">
+                      <td className="hidden px-6 py-4 text-muted md:table-cell">
                         {formatDate(user.created_at)}
                       </td>
                     </tr>

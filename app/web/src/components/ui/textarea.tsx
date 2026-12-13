@@ -1,25 +1,12 @@
 import * as React from "react";
 import { cn } from "@/lib/utils/cn";
+import { fieldBase } from "./input";
 
-export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {}
+export type TextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement>;
 
-const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className, ...props }, ref) => {
-    return (
-      <textarea
-        className={cn(
-          "flex min-h-[100px] w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm",
-          "text-zinc-900 placeholder:text-zinc-500",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-1 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 dark:focus-visible:ring-zinc-300",
-          "disabled:cursor-not-allowed disabled:opacity-50 resize-y",
-          className,
-        )}
-        ref={ref}
-        {...props}
-      />
-    );
-  },
-);
+const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(({ className, ...props }, ref) => (
+  <textarea ref={ref} className={cn(fieldBase, "flex min-h-[110px] resize-y px-3.5 py-3 leading-6", className)} {...props} />
+));
 Textarea.displayName = "Textarea";
 
 export { Textarea };

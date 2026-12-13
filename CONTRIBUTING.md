@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in improving Polityra CMS. Contributions of code,
+Thanks for your interest in improving Polityra Studio. Contributions of code,
 documentation, testing, bug reports, and thoughtful product feedback are
 welcome.
 

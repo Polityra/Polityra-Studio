@@ -22,7 +22,7 @@ export async function githubRequest<T>(
   headers.set("Accept", "application/vnd.github+json");
   headers.set("Authorization", `Bearer ${token}`);
   headers.set("X-GitHub-Api-Version", "2022-11-28");
-  headers.set("User-Agent", "CMS-Website-Editor");
+  headers.set("User-Agent", "Polityra-Studio-Website-Editor");
   if (init.body != null && !headers.has("content-type")) {
     headers.set("Content-Type", "application/json");
   }

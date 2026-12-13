@@ -108,32 +108,32 @@ export default function AdminHistoryPage() {
         description="Platform-wide activity audit trail."
       />
 
-      <Card>
+      <Card className="overflow-hidden shadow-panel">
         <CardContent className="p-0">
           {loading ? (
-            <div className="px-6 py-12 text-center text-sm text-zinc-500">
+            <div className="px-6 py-12 text-center text-sm text-muted">
               Loading audit logs...
             </div>
           ) : error ? (
             <div className="px-6 py-8 text-center">
-              <p className="text-sm text-red-600 dark:text-red-400">
+              <p className="text-sm text-danger">
                 {error}
               </p>
 
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="mt-3 text-sm font-medium underline"
+                className="mt-3 text-sm font-medium text-cobalt underline underline-offset-4 hover:text-cobalt-700"
               >
                 Try again
               </button>
             </div>
           ) : logs.length === 0 ? (
-            <div className="px-6 py-12 text-center text-sm text-zinc-500">
+            <div className="px-6 py-12 text-center text-sm text-muted">
               No activity has been recorded yet.
             </div>
           ) : (
-            <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
+            <div className="divide-y divide-line">
               {logs.map((log) => (
                 <div
                   key={log.id}
@@ -145,17 +145,17 @@ export default function AdminHistoryPage() {
                     </Badge>
                   </div>
 
-                  <span className="min-w-0 flex-1 break-all text-sm text-zinc-700 dark:text-zinc-300">
+                  <span className="min-w-0 flex-1 break-all text-sm text-ink/80">
                     {log.actor || "Unknown actor"}
                   </span>
 
-                  <span className="break-all font-mono text-xs text-zinc-500">
+                  <span className="break-all font-mono text-xs text-muted">
                     {log.resource || (log.resourceType && log.resourceId
                       ? `${log.resourceType}:${log.resourceId}`
                       : "—")}
                   </span>
 
-                  <span className="shrink-0 text-xs text-zinc-400">
+                  <span className="shrink-0 text-xs text-muted">
                     {formatDate(log.createdAt)}
                   </span>
                 </div>

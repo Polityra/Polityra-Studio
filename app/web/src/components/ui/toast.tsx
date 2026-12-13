@@ -14,10 +14,10 @@ type UseToastReturn = {
 };
 
 const TOAST_ICONS = {
-  success: <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />,
-  error: <XCircle className="h-5 w-5 text-red-600 dark:text-red-400" />,
-  warning: <AlertCircle className="h-5 w-5 text-amber-600 dark:text-amber-400" />,
-  info: <Info className="h-5 w-5 text-blue-600 dark:text-blue-400" />,
+  success: <CheckCircle2 className="h-5 w-5 text-ok" />,
+  error: <XCircle className="h-5 w-5 text-danger" />,
+  warning: <AlertCircle className="h-5 w-5 text-warn" />,
+  info: <Info className="h-5 w-5 text-cobalt" />,
 };
 
 function ToastRoot({ children, className, ...props }: React.ComponentProps<typeof ToastPrimitive.Root>) {
@@ -25,7 +25,7 @@ function ToastRoot({ children, className, ...props }: React.ComponentProps<typeo
     <ToastPrimitive.Provider>
       <ToastPrimitive.Root
         className={cn(
-          "flex gap-3 items-start rounded-lg border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-950",
+          "flex gap-3 items-start rounded-lg border border-line bg-surface p-4 shadow-panel",
           className,
         )}
         {...props}
@@ -47,8 +47,8 @@ function Toast({ title, description, variant = "info", open, onClose }: ToastPro
     <ToastRoot open={open} onOpenChange={onClose} duration={variant === "success" ? 3000 : 5000}>
       {TOAST_ICONS[variant]}
       <div className="flex-1">
-        {title && <p className="font-medium text-zinc-900 dark:text-zinc-50">{title}</p>}
-        {description && <p className="text-sm text-zinc-600 dark:text-zinc-400">{description}</p>}
+        {title && <p className="font-medium text-ink">{title}</p>}
+        {description && <p className="text-sm text-muted">{description}</p>}
       </div>
     </ToastRoot>
   );

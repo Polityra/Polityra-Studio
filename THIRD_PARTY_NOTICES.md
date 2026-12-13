@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Polityra CMS uses third-party packages and may include third-party fonts,
+Polityra Studio uses third-party packages and may include third-party fonts,
 icons, images, or other materials. Those components are not relicensed by the
 Apache License covering original project work.
 

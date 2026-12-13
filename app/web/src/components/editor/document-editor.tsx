@@ -418,8 +418,8 @@ export default function DocumentEditor({
 
   if (loading) {
     return (
-      <div className="flex h-full items-center justify-center gap-3 text-sm text-zinc-400">
-        <LoaderCircle className="h-4 w-4 animate-spin text-indigo-300" />
+      <div className="flex h-full items-center justify-center gap-3 text-sm text-muted">
+        <LoaderCircle className="h-4 w-4 animate-spin text-cobalt" />
         Loading editable document…
       </div>
     );
@@ -428,15 +428,15 @@ export default function DocumentEditor({
   if (loadError || !document) {
     return (
       <div className="flex h-full items-center justify-center p-6">
-        <div className="max-w-lg rounded-2xl border border-white/[0.08] bg-[#0d0e12] p-6">
-          <div className="flex items-center gap-2 text-sm font-medium text-zinc-200">
-            <CircleAlert className="h-4 w-4 text-amber-300" />
+        <div className="max-w-lg rounded-2xl border border-line bg-surface p-6 shadow-panel">
+          <div className="flex items-center gap-2 text-sm font-medium text-ink">
+            <CircleAlert className="h-4 w-4 text-warn" />
             Visual editor unavailable
           </div>
-          <p className="mt-3 text-sm leading-6 text-zinc-400">
+          <p className="mt-3 text-sm leading-6 text-muted">
             {loadError || "This project does not have an editable document yet."}
           </p>
-          <p className="mt-2 text-xs leading-5 text-zinc-600">
+          <p className="mt-2 text-xs leading-5 text-muted">
             Generate a site with the prompt box below, then open Design again.
             Older HTML-only project versions cannot be edited with components.
           </p>
@@ -447,9 +447,9 @@ export default function DocumentEditor({
 
   return (
     <div className="flex h-full min-h-[420px] overflow-hidden">
-      <aside className="flex w-56 shrink-0 flex-col border-r border-white/[0.07] bg-[#0a0b0e] xl:w-64">
-        <div className="border-b border-white/[0.07] px-4 py-3">
-          <label htmlFor="editor-page" className="mb-1.5 block text-[10px] font-medium uppercase tracking-wide text-zinc-500">
+      <aside className="flex w-56 shrink-0 flex-col border-r border-line bg-surface xl:w-64">
+        <div className="border-b border-line px-4 py-3">
+          <label htmlFor="editor-page" className="mb-1.5 block text-[10px] font-medium uppercase tracking-wide text-muted">
             Page
           </label>
           <div className="relative">
@@ -466,7 +466,7 @@ export default function DocumentEditor({
                   }),
                 );
               }}
-              className="h-9 w-full appearance-none rounded-lg border border-white/[0.08] bg-[#111217] px-3 pr-8 text-xs text-zinc-200 outline-none focus:border-indigo-400/40"
+              className="h-9 w-full appearance-none rounded-lg border border-line-strong bg-canvas px-3 pr-8 text-xs text-ink outline-none focus:border-cobalt"
             >
               {document.pages.map((page) => (
                 <option key={page.path} value={page.path}>
@@ -474,18 +474,18 @@ export default function DocumentEditor({
                 </option>
               ))}
             </select>
-            <ChevronDown className="pointer-events-none absolute right-2.5 top-2.5 h-4 w-4 text-zinc-500" />
+            <ChevronDown className="pointer-events-none absolute right-2.5 top-2.5 h-4 w-4 text-muted" />
           </div>
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto p-3">
-          <h2 className="mb-3 px-1 text-[10px] font-semibold uppercase tracking-wide text-zinc-500">
+          <h2 className="mb-3 px-1 text-[10px] font-semibold uppercase tracking-wide text-muted">
             Components
           </h2>
           <div className="space-y-4">
             {palette.map((group) => (
               <section key={group.category}>
-                <h3 className="mb-1.5 px-1 text-[10px] font-medium text-zinc-600">
+                <h3 className="mb-1.5 px-1 text-[10px] font-medium text-muted">
                   {group.label}
                 </h3>
                 <div className="space-y-1">
@@ -506,10 +506,10 @@ export default function DocumentEditor({
                       }}
                       onDragEnd={() => postToCanvas({ type: "drag-end" })}
                       title={`${item.label}: ${item.description}`}
-                      className="group w-full rounded-xl border border-white/[0.055] bg-white/[0.015] px-2.5 py-2.5 text-left text-zinc-300 transition hover:border-indigo-400/20 hover:bg-indigo-400/[0.05] hover:text-white"
+                      className="group w-full rounded-xl border border-line bg-canvas px-2.5 py-2.5 text-left text-ink/80 transition hover:border-cobalt/30 hover:bg-cobalt-50 hover:text-ink"
                     >
                       <span className="flex items-start gap-2.5">
-                        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.07] bg-white/[0.035] text-zinc-400 transition-colors group-hover:border-indigo-400/20 group-hover:bg-indigo-400/[0.08] group-hover:text-indigo-200">
+                        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors group-hover:border-cobalt/30 group-hover:bg-cobalt-50 group-hover:text-cobalt">
                           {item.type === "navbar" ? (
                             <PanelTop className="h-4 w-4" />
                           ) : item.type === "footer" ? (
@@ -522,17 +522,17 @@ export default function DocumentEditor({
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="flex items-center justify-between gap-1">
-                            <span className="truncate text-[11px] font-semibold text-zinc-200">
+                            <span className="truncate text-[11px] font-semibold text-ink">
                               {item.label}
                             </span>
-                            <span className="shrink-0 rounded border border-white/[0.06] px-1 py-0.5 text-[8px] uppercase tracking-wide text-zinc-600">
+                            <span className="shrink-0 rounded border border-line px-1 py-0.5 text-[8px] uppercase tracking-wide text-muted">
                               {item.level === "section" ? "Section" : "Block"}
                             </span>
                           </span>
-                          <span className="mt-1 block line-clamp-2 text-[10px] leading-4 text-zinc-500">
+                          <span className="mt-1 block line-clamp-2 text-[10px] leading-4 text-muted">
                             {item.description}
                           </span>
-                          <span className="mt-1 block font-mono text-[9px] text-zinc-700">
+                          <span className="mt-1 block font-mono text-[9px] text-muted">
                             {item.type}
                           </span>
                         </span>
@@ -546,8 +546,8 @@ export default function DocumentEditor({
         </div>
       </aside>
 
-      <section className="flex min-w-0 flex-1 flex-col bg-[#101115]">
-        <div className="flex min-h-11 shrink-0 items-center gap-2 border-b border-white/[0.07] px-3">
+      <section className="flex min-w-0 flex-1 flex-col bg-canvas">
+        <div className="flex min-h-11 shrink-0 items-center gap-2 border-b border-line px-3">
           <Button
             type="button"
             variant="ghost"
@@ -556,7 +556,7 @@ export default function DocumentEditor({
             disabled={!canUndo}
             aria-label="Undo"
             title="Undo"
-            className="h-8 w-8 p-0 text-zinc-400 hover:text-white"
+            className="h-8 w-8 p-0 text-muted hover:text-ink"
           >
             <Undo2 className="h-4 w-4" />
           </Button>
@@ -568,18 +568,18 @@ export default function DocumentEditor({
             disabled={!canRedo}
             aria-label="Redo"
             title="Redo"
-            className="h-8 w-8 p-0 text-zinc-400 hover:text-white"
+            className="h-8 w-8 p-0 text-muted hover:text-ink"
           >
             <Redo2 className="h-4 w-4" />
           </Button>
 
-          <span className="ml-1 flex items-center gap-1.5 text-[11px] text-zinc-500" aria-live="polite">
+          <span className="ml-1 flex items-center gap-1.5 text-[11px] text-muted" aria-live="polite">
             {saveState === "saving" ? (
-              <LoaderCircle className="h-3.5 w-3.5 animate-spin text-indigo-300" />
+              <LoaderCircle className="h-3.5 w-3.5 animate-spin text-cobalt" />
             ) : saveState === "error" ? (
-              <CircleAlert className="h-3.5 w-3.5 text-red-300" />
+              <CircleAlert className="h-3.5 w-3.5 text-danger" />
             ) : (
-              <Check className="h-3.5 w-3.5 text-emerald-400" />
+              <Check className="h-3.5 w-3.5 text-ok" />
             )}
             {saveState === "saving" ? "Saving…" : saveState === "error" ? "Not saved" : "Saved"}
           </span>
@@ -588,7 +588,7 @@ export default function DocumentEditor({
             size="sm"
             onClick={() => void saveDocumentRef.current()}
             disabled={saveState === "saving" || !isDirty}
-            className="ml-auto h-8 gap-1.5 rounded-lg bg-indigo-500 px-2.5 text-[11px] text-white hover:bg-indigo-400"
+            className="ml-auto h-8 gap-1.5 rounded-lg bg-cobalt px-2.5 text-[11px] text-white hover:bg-cobalt-600"
           >
             <Save className="h-3.5 w-3.5" />
             Save
@@ -596,13 +596,13 @@ export default function DocumentEditor({
         </div>
 
         {saveError && (
-          <div role="alert" className="flex flex-wrap items-center justify-between gap-2 border-b border-red-400/10 bg-red-400/[0.06] px-3 py-2 text-[11px] text-red-200">
+          <div role="alert" className="flex flex-wrap items-center justify-between gap-2 border-b border-danger/10 bg-danger-soft px-3 py-2 text-[11px] text-danger">
             <span>{saveError}</span>
             <button
               type="button"
               onClick={() => void loadDocument()}
               disabled={saveState === "saving"}
-              className="shrink-0 underline underline-offset-2 hover:text-white disabled:opacity-50"
+              className="shrink-0 underline underline-offset-2 disabled:opacity-50"
             >
               Discard edits &amp; reload
             </button>
@@ -623,10 +623,10 @@ export default function DocumentEditor({
         </div>
       </section>
 
-      <aside className="w-64 shrink-0 overflow-y-auto border-l border-white/[0.07] bg-[#0a0b0e] xl:w-72">
-        <div className="border-b border-white/[0.07] px-4 py-3">
-          <h2 className="text-xs font-semibold text-zinc-200">Inspector</h2>
-          <p className="mt-1 truncate text-[10px] text-zinc-500">
+      <aside className="w-64 shrink-0 overflow-y-auto border-l border-line bg-surface xl:w-72">
+        <div className="border-b border-line px-4 py-3">
+          <h2 className="text-xs font-semibold text-ink">Inspector</h2>
+          <p className="mt-1 truncate text-[10px] text-muted">
             {selectedNode?.type ?? "Select a component"}
           </p>
         </div>
@@ -642,14 +642,14 @@ export default function DocumentEditor({
               />
             ))}
             {selectedDefinition.resize && (
-              <div className="space-y-3 border-t border-white/[0.07] pt-4">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-zinc-500">
+              <div className="space-y-3 border-t border-line pt-4">
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">
                   Size
                 </p>
                 {(["width", "height"] as const)
                   .filter((key) => selectedDefinition.resize?.[key])
                   .map((key) => (
-                    <label key={key} className="block text-[11px] text-zinc-400">
+                    <label key={key} className="block text-[11px] text-muted">
                       {key === "width" ? "Width" : "Height"}
                       <input
                         type="text"
@@ -662,7 +662,7 @@ export default function DocumentEditor({
                             }),
                           }))
                         }
-                        className="mt-1.5 h-8 w-full rounded-md border border-white/[0.08] bg-[#111217] px-2 text-xs text-zinc-200 outline-none focus:border-indigo-400/40"
+                        className="mt-1.5 h-8 w-full rounded-md border border-line-strong bg-canvas px-2 text-xs text-ink outline-none focus:border-cobalt"
                       />
                     </label>
                   ))}
@@ -670,7 +670,7 @@ export default function DocumentEditor({
             )}
           </div>
         ) : (
-          <p className="p-4 text-xs leading-5 text-zinc-600">
+          <p className="p-4 text-xs leading-5 text-muted">
             Select an item on the canvas to edit its content and settings.
           </p>
         )}
@@ -694,23 +694,23 @@ function InspectorField({
   const [uploading, setUploading] = useState(false);
   const id = `inspector-${name}`;
   const label = (
-    <label htmlFor={id} className="mb-1.5 block text-[11px] font-medium text-zinc-400">
+    <label htmlFor={id} className="mb-1.5 block text-[11px] font-medium text-ink/80">
       {field.label}
     </label>
   );
   const inputClass =
-    "w-full rounded-md border border-white/[0.08] bg-[#111217] px-2.5 text-xs text-zinc-200 outline-none focus:border-indigo-400/40";
+    "w-full rounded-md border border-line-strong bg-canvas px-2.5 text-xs text-ink outline-none focus:border-cobalt";
 
   if (field.kind === "boolean") {
     return (
-      <label className="flex items-center justify-between gap-3 text-[11px] text-zinc-400">
+      <label className="flex items-center justify-between gap-3 text-[11px] text-ink/80">
         {field.label}
         <input
           id={id}
           type="checkbox"
           checked={Boolean(value)}
           onChange={(event) => onChange(event.target.checked)}
-          className="accent-indigo-400"
+          className="accent-cobalt"
         />
       </label>
     );
@@ -772,7 +772,7 @@ function InspectorField({
       <div className="space-y-2">
         {label}
         {values.map((item, index) => (
-          <div key={`${id}-${index}`} className="space-y-2 rounded-lg border border-white/[0.07] p-2">
+          <div key={`${id}-${index}`} className="space-y-2 rounded-lg border border-line p-2">
             {Object.entries(field.item).map(([key, childField]) => (
               <InspectorField
                 key={`${id}-${index}-${key}`}
@@ -790,7 +790,7 @@ function InspectorField({
               type="button"
               disabled={values.length <= field.min}
               onClick={() => onChange(values.filter((_, itemIndex) => itemIndex !== index))}
-              className="text-[10px] text-red-300 hover:text-red-200 disabled:cursor-not-allowed disabled:opacity-40"
+              className="text-[10px] text-danger hover:text-danger/80 disabled:cursor-not-allowed disabled:opacity-40"
             >
               Remove item
             </button>
@@ -800,7 +800,7 @@ function InspectorField({
           type="button"
           disabled={values.length >= field.max}
           onClick={() => onChange([...values, defaultListItem(field.item)])}
-          className="text-[10px] text-indigo-300 hover:text-indigo-200 disabled:opacity-40"
+          className="text-[10px] text-cobalt hover:text-cobalt-700 disabled:opacity-40"
         >
           Add item
         </button>
@@ -839,7 +839,7 @@ function InspectorField({
           className={cn(inputClass, "h-8")}
           placeholder="https://…"
         />
-        <label className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-white/[0.12] px-3 py-2 text-[11px] text-zinc-300 transition hover:border-indigo-400/40 hover:bg-indigo-400/[0.05]">
+        <label className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-line-strong px-3 py-2 text-[11px] text-ink/80 transition hover:border-cobalt/40 hover:bg-cobalt-50">
           <ImagePlus className="h-3.5 w-3.5" />
           {uploading ? "Reading image…" : "Choose image from computer"}
           <input
@@ -885,11 +885,11 @@ function InspectorField({
             width={448}
             height={112}
             unoptimized
-            className="max-h-28 w-full rounded-md border border-white/[0.08] object-cover"
+            className="max-h-28 w-full rounded-md border border-line object-cover"
           />
         )}
-        {uploadError && <p role="alert" className="text-[10px] text-red-300">{uploadError}</p>}
-        <p className="text-[10px] leading-4 text-zinc-600">
+        {uploadError && <p role="alert" className="text-[10px] text-danger">{uploadError}</p>}
+        <p className="text-[10px] leading-4 text-muted">
           Uploaded images are stored with this project (max 1 MB each).
         </p>
       </div>

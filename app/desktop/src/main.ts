@@ -248,7 +248,7 @@ const LOADING_HTML =
   'data:text/html;charset=utf-8,' +
   encodeURIComponent(`<!doctype html><meta charset="utf-8"><title>Starting...</title>
 <body style="margin:0;display:grid;place-items:center;height:100vh;background:#0b0b0f;color:#e7e7ee;font-family:system-ui,sans-serif">
-<div style="text-align:center"><h2 style="font-weight:600">Starting CMS Desktop...</h2>
+<div style="text-align:center"><h2 style="font-weight:600">Starting Polityra Studio...</h2>
 <p style="opacity:.6">First launch can take a few seconds.</p></div></body>`);
 
 function createWindow(): BrowserWindow {
@@ -345,7 +345,7 @@ if (!app.requestSingleInstanceLock()) {
     } catch (err) {
       stopAll();
       dialog.showErrorBox(
-        'CMS Desktop could not start',
+        'Polityra Studio could not start',
         `${(err as Error).message}\n\nLogs are in:\n${LOG_DIR}`,
       );
       app.quit();

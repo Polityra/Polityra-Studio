@@ -1,6 +1,6 @@
 # Governance
 
-Polityra CMS is maintained by the Polityra organization. The project is
+Polityra Studio is maintained by the Polityra organization. The project is
 developed in the open, and issues and pull requests are the primary venues for
 proposing changes and discussing project work.
 

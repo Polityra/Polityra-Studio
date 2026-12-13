@@ -1,10 +1,5 @@
 <div align="center">
 
-<p align="center">
-  <img src="./images/polityra-cms-banner.png" alt="Polityra CMS: Open content. Full control. Better websites." width="100%">
-</p>
-
-<br />
 
 **An open-source, AI-powered website builder: describe an idea, get an editable website, refine it with AI, and export the source code.**
 
@@ -18,20 +13,20 @@
 
 ## About
 
-**Polityra CMS** turns natural-language prompts into real, editable websites. You describe what you need, the AI helps create a complete website project, and you keep refining it through live preview, follow-up prompts and direct editing. The result is a project you own: the source code can be exported and kept running outside the platform.
+**Polityra Studio** turns natural-language prompts into real, editable websites. You describe what you need, the AI helps create a complete website project, and you keep refining it through live preview, follow-up prompts and direct editing. The result is a project you own: the source code can be exported and kept running outside the platform.
 
-Polityra CMS combines a Next.js web app, an Express API, a shared component library and an Electron desktop app. MySQL is the default API database; desktop and local mode can use SQLite. AI providers are configured on the server, so no model or provider is hard-coded into the application.
+Polityra Studio combines a Next.js web app, an Express API, a shared component library and an Electron desktop app. MySQL is the default API database; desktop and local mode can use SQLite. AI providers are configured on the server, so no model or provider is hard-coded into the application.
 
 > **Status:** under active development. Some planned capabilities, such as production hosting, custom-domain workflows and data integrations, may not be fully implemented yet. See the READMEs in each app for current setup details.
 
 ## Part of Polityra
 
-Polityra CMS is owned and maintained by the **[Polityra](https://github.com/Polityra) organization**, the same organization that owns **Open Polityra**, our open-source AI platform for data-driven geopolitical and strategic analysis.
+Polityra Studio is owned and maintained by the **[Polityra](https://github.com/Polityra) organization**, the same organization that owns **Open Polityra**, our open-source AI platform for data-driven geopolitical and strategic analysis.
 
 | Project | What it is |
 | --- | --- |
 | **Open Polityra** | Open-source platform for strategic analysis, forecasting and research across economics, geopolitics, security and resilience. |
-| **Polityra CMS** (this repository) | Open-source AI website builder and CMS for creating, editing, previewing and publishing websites. |
+| **Polityra Studio** (this repository) | Open-source AI website builder and CMS for creating, editing, previewing and publishing websites. |
 
 Both projects share the same visual identity and the same principles: open knowledge, transparent methods and tools people can own and inspect.
 
@@ -201,5 +196,5 @@ other included materials may have separate terms; see
 ---
 
 <p align="center">
-  <sub>Polityra CMS is part of the <a href="https://github.com/Polityra">Polityra</a> organization, the home of Open Polityra.</sub>
+  <sub>Polityra Studio is part of the <a href="https://github.com/Polityra">Polityra</a> organization, the home of Open Polityra.</sub>
 </p>

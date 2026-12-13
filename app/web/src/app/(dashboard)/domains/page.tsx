@@ -70,10 +70,6 @@ type User = {
   displayName?: string;
 };
 
-type FilteredProject = Project & {
-  displayName: string;
-};
-
 const STATUS_META: Record<
   string,
   {
@@ -484,7 +480,7 @@ export default function DomainsPage() {
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-3 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300"
+            className="flex items-start gap-3 rounded-xl bg-danger-soft p-4 text-sm text-danger"
           >
             <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
 
@@ -498,7 +494,7 @@ export default function DomainsPage() {
         {success && (
           <div
             role="status"
-            className="flex items-start gap-3 rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-300"
+            className="flex items-start gap-3 rounded-xl bg-ok-soft p-4 text-sm text-ok"
           >
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
             <p>{success}</p>
@@ -516,9 +512,9 @@ export default function DomainsPage() {
           ) : platformSubdomains.length === 0 ? (
             <Card>
               <CardContent className="p-8 text-center">
-                <Globe className="mx-auto mb-3 h-10 w-10 text-zinc-400" />
+                <Globe className="mx-auto mb-3 h-10 w-10 text-muted" />
                 <p className="font-medium">No platform subdomains available</p>
-                <p className="mt-1 text-sm text-zinc-500">
+                <p className="mt-1 text-sm text-muted">
                   Your projects may not have a platform subdomain assigned yet.
                 </p>
               </CardContent>
@@ -528,15 +524,15 @@ export default function DomainsPage() {
               {platformSubdomains.map(({ project, subdomain }) => (
                 <Card
                   key={project.id}
-                  className="border-emerald-200 dark:border-emerald-900/50"
+                  className="border-line shadow-panel"
                 >
                   <CardContent className="flex items-center gap-4 p-4">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-ok-soft text-ok">
                       <Globe className="h-5 w-5" />
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium text-zinc-900 dark:text-zinc-50">
+                      <p className="text-sm font-medium text-ink">
                         {project.name || project.slug || "Project"}
                       </p>
 
@@ -544,7 +540,7 @@ export default function DomainsPage() {
                         href={`https://${subdomain}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-1 inline-flex max-w-full items-center gap-1 truncate font-mono text-sm text-emerald-600 hover:underline dark:text-emerald-400"
+                        className="mt-1 inline-flex max-w-full items-center gap-1 truncate font-mono text-sm text-ok hover:underline"
                       >
                         {subdomain}
                         <ExternalLink className="h-3 w-3 shrink-0" />
@@ -570,9 +566,9 @@ export default function DomainsPage() {
           ) : domains.length === 0 ? (
             <Card>
               <CardContent className="p-8 text-center">
-                <Globe className="mx-auto mb-3 h-10 w-10 text-zinc-400" />
+                <Globe className="mx-auto mb-3 h-10 w-10 text-muted" />
                 <p className="font-medium">No custom domains yet</p>
-                <p className="mt-1 text-sm text-zinc-500">
+                <p className="mt-1 text-sm text-muted">
                   Connect a domain below to get started.
                 </p>
               </CardContent>
@@ -593,14 +589,14 @@ export default function DomainsPage() {
                 return (
                   <Card
                     key={`${domain.projectId ?? "project"}-${domain.id}`}
-                    className="border-zinc-200 dark:border-zinc-800"
+                    className="border-line shadow-panel"
                   >
                     <CardContent className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
                       <div
                         className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
                           verified
-                            ? "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400"
-                            : "bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400"
+                            ? "bg-ok-soft text-ok"
+                            : "bg-warn-soft text-warn"
                         }`}
                       >
                         {verified ? (
@@ -611,16 +607,16 @@ export default function DomainsPage() {
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-medium text-zinc-900 dark:text-zinc-50">
+                        <p className="truncate text-sm font-medium text-ink">
                           {domainName}
                         </p>
 
-                        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                        <p className="mt-1 text-xs text-muted">
                           Project: {domain.projectName || "Unknown project"}
                         </p>
 
                         <div className="mt-2 flex flex-wrap items-center gap-2">
-                          <span className="flex items-center gap-1 text-xs text-zinc-500 dark:text-zinc-400">
+                          <span className="flex items-center gap-1 text-xs text-muted">
                             {dnsConfigured ? (
                               <CheckCircle2 className="h-3 w-3" />
                             ) : (
@@ -646,7 +642,7 @@ export default function DomainsPage() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`Open ${domainName}`}
-                            className="rounded-md p-2 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
+                            className="rounded-md p-2 text-muted transition-colors hover:bg-ink/[0.05] hover:text-ink"
                           >
                             <ExternalLink className="h-4 w-4" />
                           </a>
@@ -670,7 +666,7 @@ export default function DomainsPage() {
 
           <CardContent>
             {projects.length === 0 && !loading ? (
-              <p className="text-sm text-zinc-500">
+              <p className="text-sm text-muted">
                 You need to create a project before connecting a custom domain.
               </p>
             ) : (
@@ -678,7 +674,7 @@ export default function DomainsPage() {
                 <div className="space-y-2">
                   <label
                     htmlFor="domain-project"
-                    className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
+                    className="text-sm font-medium text-ink"
                   >
                     Project
                   </label>
@@ -690,7 +686,7 @@ export default function DomainsPage() {
                       setSelectedProjectId(event.target.value)
                     }
                     disabled={loading || adding || projects.length === 0}
-                    className="flex h-10 w-full max-w-md rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-zinc-400 disabled:opacity-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50"
+                    className="flex h-10 w-full max-w-md rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-cobalt focus:ring-4 focus:ring-cobalt/15 disabled:opacity-50"
                   >
                     {projects.map((project) => (
                       <option key={project.id} value={String(project.id)}>
@@ -730,13 +726,13 @@ export default function DomainsPage() {
                   </Button>
                 </div>
 
-                <p className="text-xs text-zinc-500">
+                <p className="text-xs text-muted">
                   DNS verification and TLS provisioning depend on your
                   backend's domain configuration.
                 </p>
 
                 {selectedProject && (
-                  <p className="text-xs text-zinc-500">
+                  <p className="text-xs text-muted">
                     Selected project:{" "}
                     {selectedProject.name ||
                       selectedProject.slug ||
@@ -754,7 +750,7 @@ export default function DomainsPage() {
 
 function LoadingState() {
   return (
-    <div className="flex items-center justify-center gap-3 rounded-xl border border-zinc-200 p-10 text-sm text-zinc-500 dark:border-zinc-800">
+    <div className="flex items-center justify-center gap-3 rounded-xl border border-line bg-surface p-10 text-sm text-muted">
       <Loader2 className="h-5 w-5 animate-spin" />
       Loading domains...
     </div>

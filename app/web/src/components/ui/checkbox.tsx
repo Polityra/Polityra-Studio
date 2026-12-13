@@ -12,10 +12,10 @@ function Checkbox({ className, checked, onCheckedChange, ...props }: CheckboxPro
   return (
     <CheckboxPrimitive.Root
       className={cn(
-        "peer h-4 w-4 shrink-0 rounded border border-zinc-300 bg-white",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 dark:border-zinc-700 dark:bg-zinc-950 dark:focus-visible:ring-zinc-300",
+        "peer h-4 w-4 shrink-0 rounded border border-line-strong bg-surface",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2",
         "disabled:cursor-not-allowed disabled:opacity-50",
-        "data-[state=checked]:bg-zinc-900 data-[state=checked]:text-zinc-50 dark:data-[state=checked]:bg-zinc-50 dark:data-[state=checked]:text-zinc-900",
+        "data-[state=checked]:bg-cobalt data-[state=checked]:text-white",
         "transition-colors",
         className,
       )}

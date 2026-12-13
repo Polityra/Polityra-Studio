@@ -1,6 +1,6 @@
 # Code of Conduct
 
-Polityra CMS welcomes participation from people with different backgrounds,
+Polityra Studio welcomes participation from people with different backgrounds,
 experience levels, and perspectives. We expect everyone in project spaces to
 help keep them respectful, constructive, and focused on the work.
 

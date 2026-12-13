@@ -404,7 +404,7 @@ export default function DeploymentsPage() {
             className="gap-2"
           >
             <RefreshCw
-              className={`h-4 w-4 text-white ${loading ? "animate-spin" : ""}`}
+              className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
             />
             Refresh
           </Button>
@@ -412,7 +412,7 @@ export default function DeploymentsPage() {
 
         <div className="mb-0 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative w-full max-w-sm">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
 
             <Input
               placeholder="Search deployments or projects..."
@@ -438,7 +438,7 @@ export default function DeploymentsPage() {
         {error && (
           <div
             role="alert"
-            className="flex flex-col gap-3 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300"
+            className="flex flex-col gap-3 rounded-xl bg-danger-soft p-4 text-sm text-danger"
           >
             <p className="font-medium">Could not load deployments</p>
             <p>{error}</p>
@@ -457,7 +457,7 @@ export default function DeploymentsPage() {
         )}
 
         {loading && deployments.length === 0 ? (
-          <div className="flex items-center justify-center gap-3 rounded-xl border border-zinc-200 p-12 text-sm text-zinc-500 dark:border-zinc-800">
+          <div className="flex items-center justify-center gap-3 rounded-xl border border-line bg-surface p-12 text-sm text-muted">
             <Loader2 className="h-5 w-5 animate-spin" />
             Loading deployments...
           </div>
@@ -483,18 +483,18 @@ export default function DeploymentsPage() {
               return (
                 <Card
                   key={`${deployment.projectId ?? "project"}-${deployment.id}`}
-                  className="border-zinc-200 dark:border-zinc-800"
+                  className="border-line shadow-panel"
                 >
                   <CardContent className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
                     <div
                       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
                         status === "building"
-                          ? "bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400"
+                          ? "bg-warn-soft text-warn"
                           : status === "succeeded"
-                            ? "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400"
+                            ? "bg-ok-soft text-ok"
                             : status === "failed"
-                              ? "bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400"
-                              : "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                              ? "bg-danger-soft text-danger"
+                              : "bg-ink/[0.06] text-muted"
                       }`}
                     >
                       <IconComponent
@@ -506,7 +506,7 @@ export default function DeploymentsPage() {
 
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-medium text-zinc-900 dark:text-zinc-50">
+                        <span className="text-sm font-medium text-ink">
                           {getDeploymentVersion(deployment)}
                         </span>
 
@@ -515,11 +515,11 @@ export default function DeploymentsPage() {
                         </Badge>
                       </div>
 
-                      <p className="mt-1 truncate text-sm text-zinc-600 dark:text-zinc-400">
+                      <p className="mt-1 truncate text-sm text-muted">
                         {deployment.projectName || "Project"}
                       </p>
 
-                      <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                      <p className="mt-1 text-xs text-muted">
                         {getDeploymentDate(deployment)}
                         {deployment.target ? ` · ${deployment.target}` : ""}
                       </p>
@@ -530,7 +530,7 @@ export default function DeploymentsPage() {
                         href={url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex max-w-full items-center gap-2 truncate text-sm text-emerald-600 hover:underline dark:text-emerald-400"
+                        className="flex max-w-full items-center gap-2 truncate text-sm text-ok hover:underline"
                       >
                         <span className="max-w-48 truncate">{url}</span>
                         <ExternalLink className="h-3.5 w-3.5 shrink-0" />
@@ -538,7 +538,7 @@ export default function DeploymentsPage() {
                     )}
 
                     {log && status === "building" && (
-                      <pre className="hidden max-w-[300px] whitespace-pre-wrap font-mono text-xs text-zinc-500 lg:block">
+                      <pre className="hidden max-w-[300px] whitespace-pre-wrap font-mono text-xs text-muted lg:block">
                         {log}
                       </pre>
                     )}
@@ -555,14 +555,14 @@ export default function DeploymentsPage() {
 
 function EmptyState({ hasSearch }: { hasSearch: boolean }) {
   return (
-    <div className="rounded-xl border border-zinc-200 bg-white p-16 text-center dark:border-zinc-800 dark:bg-zinc-950">
-      <Rocket className="mx-auto mb-4 h-12 w-12 text-zinc-400" />
+    <div className="rounded-xl border border-line bg-surface p-16 text-center shadow-panel">
+      <Rocket className="mx-auto mb-4 h-12 w-12 text-muted" />
 
-      <h3 className="mb-2 text-lg font-medium text-zinc-900 dark:text-zinc-50">
+      <h3 className="mb-2 text-lg font-medium text-ink">
         {hasSearch ? "No matching deployments" : "No deployments yet"}
       </h3>
 
-      <p className="text-sm text-zinc-600 dark:text-zinc-400">
+      <p className="text-sm text-muted">
         {hasSearch
           ? "Try changing your search or status filter."
           : "Deploy a project to see its status here."}

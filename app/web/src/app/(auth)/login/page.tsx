@@ -5,7 +5,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  ArrowLeft,
   ArrowRight,
   Eye,
   EyeOff,
@@ -13,6 +12,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { AuthShell, Field, FormError } from "@/components/marketing/auth-shell";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -105,137 +105,62 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-zinc-950 px-5 py-12 text-white sm:px-6">
-      <div className="relative z-10 w-full max-w-md">
-        <Link
-          href="/"
-          className="mb-8 inline-flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-white"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to home
-        </Link>
+    <AuthShell
+      title="Welcome back."
+      description="Log in to continue building."
+      footer={
+        <>
+          New to Polityra?{" "}
+          <Link href="/signup" className="font-medium text-cobalt hover:underline">
+            Create an account
+          </Link>
+        </>
+      }
+    >
+      <FormError message={error} />
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <Field id="email" label="Email address">
+          <Input
+            id="email"
+            type="email"
+            placeholder="you@example.com"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+            aria-invalid={Boolean(error) || undefined}
+          />
+        </Field>
 
-        <div className="rounded-xl border border-white/[0.09] bg-zinc-900/60 p-6 sm:p-8">
-          <div className="mb-7">
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-indigo-200">
-              Polityra CMS · Open source
-            </p>
-            <h1 className="text-2xl font-semibold tracking-tight text-white">
-              Welcome back.
-            </h1>
-            <p className="mt-2 text-sm leading-6 text-zinc-400">
-              Sign in to continue in this Polityra CMS instance.
-            </p>
+        <Field id="password" label="Password">
+          <div className="relative">
+            <Input
+              id="password"
+              type={showPassword ? "text" : "password"}
+              placeholder="Enter your password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              aria-invalid={Boolean(error) || undefined}
+              className="pr-11"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((value) => !value)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-pressed={showPassword}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted transition-colors hover:text-ink"
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
           </div>
+        </Field>
 
-          {error && (
-            <div
-              role="alert"
-              className="mb-5 rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm leading-6 text-red-300"
-            >
-              {error}
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div className="space-y-2">
-              <label
-                htmlFor="email"
-                className="text-sm font-medium text-zinc-300"
-              >
-                Email address
-              </label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="you@example.com"
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="h-11 border-white/10 bg-zinc-950/70 text-white placeholder:text-zinc-600 focus-visible:ring-indigo-500"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex items-center justify-between gap-3">
-                <label
-                  htmlFor="password"
-                  className="text-sm font-medium text-zinc-300"
-                >
-                  Password
-                </label>
-                <Link
-                  href="/forgot-password"
-                  className="text-xs text-zinc-500 transition-colors hover:text-indigo-300"
-                >
-                  Forgot password?
-                </Link>
-              </div>
-
-              <div className="relative">
-                <Input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Enter your password"
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  className="h-11 border-white/10 bg-zinc-950/70 pr-11 text-white placeholder:text-zinc-600 focus-visible:ring-indigo-500"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((value) => !value)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                  aria-pressed={showPassword}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 transition-colors hover:text-white"
-                >
-                  {showPassword ? (
-                    <EyeOff className="h-4 w-4" />
-                  ) : (
-                    <Eye className="h-4 w-4" />
-                  )}
-                </button>
-              </div>
-            </div>
-
-            <Button
-              type="submit"
-              disabled={loading}
-              className="h-11 w-full gap-2 bg-indigo-600 font-medium text-white transition-colors hover:bg-indigo-500"
-            >
-              {loading ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Signing in...
-                </>
-              ) : (
-                <>
-                  Sign in
-                  <ArrowRight className="h-4 w-4" />
-                </>
-              )}
-            </Button>
-          </form>
-
-          <div className="my-6 border-t border-white/[0.08]" />
-
-          <p className="text-center text-sm text-zinc-400">
-            Don&apos;t have an account?{" "}
-            <Link
-              href="/signup"
-              className="font-medium text-indigo-300 transition-colors hover:text-indigo-200"
-            >
-              Create an account
-            </Link>
-          </p>
-        </div>
-
-        <p className="mt-6 text-center text-xs leading-5 text-zinc-500">
-          An open-source project maintained by the Polityra organization.
-        </p>
-      </div>
-    </main>
+        <Button type="submit" size="lg" loading={loading} className="w-full">
+          {loading ? "Logging in..." : (<>Log in <ArrowRight className="h-4 w-4" /></>)}
+        </Button>
+      </form>
+    </AuthShell>
   );
 }

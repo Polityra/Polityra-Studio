@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Check, CreditCard, DollarSign } from "lucide-react";
+import { Check } from "lucide-react";
 import { AppShell, type NavItem } from "@/components/layout/app-shell";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/layout/types";
 import { Switch } from "@/components/ui/switch";
 
@@ -36,12 +35,12 @@ export default function BillingPage() {
 
       {/* Plan selector */}
       <div className="mb-8">
-        <h3 className="text-sm font-semibold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider mb-4">Current plan</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <h3 className="mb-4 text-sm font-semibold tracking-tight text-ink">Current plan</h3>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {PLANS.map((plan) => (
-            <Card key={plan.name} className={plan.highlighted ? "ring-2 ring-zinc-900 dark:ring-zinc-100" : ""}>
+            <Card key={plan.name} className={plan.highlighted ? "border-cobalt/40 shadow-panel" : "shadow-panel"}>
               <CardContent className="p-6">
-                <div className="flex items-start justify-between mb-4">
+                <div className="mb-4 flex items-start justify-between">
                   <div>
                     <CardTitle className="text-lg">{plan.name}</CardTitle>
                     <CardDescription>{plan.price === 0 ? "Forever free" : `$${plan.price}${annual ? "/year" : "/month"}`}</CardDescription>
@@ -50,13 +49,13 @@ export default function BillingPage() {
                 </div>
                 <ul className="space-y-2">
                   {plan.features.map((f) => (
-                    <li key={f} className="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300"><Check className="h-4 w-4 text-emerald-600 shrink-0" />{f}</li>
+                    <li key={f} className="flex items-center gap-2 text-sm text-ink/80"><Check className="h-4 w-4 shrink-0 text-ok" />{f}</li>
                   ))}
                 </ul>
                 {!plan.current && plan.price > 0 && (
                   <div className="mt-6">
                     <Switch checked={annual} onCheckedChange={setAnnual} />
-                    <span className="text-xs text-zinc-500 ml-2">{annual ? "Billed annually" : "Billed monthly"}</span>
+                    <span className="ml-2 text-xs text-muted">{annual ? "Billed annually" : "Billed monthly"}</span>
                   </div>
                 )}
               </CardContent>
@@ -67,24 +66,24 @@ export default function BillingPage() {
 
       {/* Payment history */}
       <div>
-        <h3 className="text-sm font-semibold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider mb-4">Payment history</h3>
-        <Card>
+        <h3 className="mb-4 text-sm font-semibold tracking-tight text-ink">Payment history</h3>
+        <Card className="overflow-hidden shadow-panel">
           <CardContent className="p-0">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900">
-                  <th className="px-6 py-3 text-left font-semibold text-zinc-700 dark:text-zinc-300">Description</th>
-                  <th className="px-6 py-3 text-left font-semibold text-zinc-700 dark:text-zinc-300">Amount</th>
-                  <th className="px-6 py-3 text-left font-semibold text-zinc-700 dark:text-zinc-300 hidden sm:table-cell">Date</th>
-                  <th className="px-6 py-3 text-left font-semibold text-zinc-700 dark:text-zinc-300">Status</th>
+                <tr className="border-b border-line bg-canvas">
+                  <th className="px-6 py-3 text-left font-semibold text-ink">Description</th>
+                  <th className="px-6 py-3 text-left font-semibold text-ink">Amount</th>
+                  <th className="hidden px-6 py-3 text-left font-semibold text-ink sm:table-cell">Date</th>
+                  <th className="px-6 py-3 text-left font-semibold text-ink">Status</th>
                 </tr>
               </thead>
               <tbody>
                 {PAYMENT_HISTORY.map((payment) => (
-                  <tr key={payment.id} className="border-b border-zinc-100 last:border-0 dark:border-zinc-800/50">
-                    <td className="px-6 py-4 text-zinc-900 dark:text-zinc-50">{payment.description}</td>
-                    <td className="px-6 py-4 font-medium text-zinc-700 dark:text-zinc-300">{payment.amount}</td>
-                    <td className="px-6 py-4 text-zinc-500 hidden sm:table-cell">{payment.date}</td>
+                  <tr key={payment.id} className="border-b border-line/60 last:border-0">
+                    <td className="px-6 py-4 text-ink">{payment.description}</td>
+                    <td className="px-6 py-4 font-medium text-ink/80">{payment.amount}</td>
+                    <td className="hidden px-6 py-4 text-muted sm:table-cell">{payment.date}</td>
                     <td className="px-6 py-4"><Badge variant="success">{payment.status}</Badge></td>
                   </tr>
                 ))}

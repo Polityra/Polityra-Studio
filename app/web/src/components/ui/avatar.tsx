@@ -16,8 +16,8 @@ function Avatar({ className, src, alt, ...props }: AvatarProps) {
       {src ? (
         <AvatarPrimitive.Image className="aspect-square h-full w-full" src={src} alt={alt} />
       ) : (
-        <AvatarPrimitive.Fallback className="flex h-full w-full items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800">
-          <span className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+        <AvatarPrimitive.Fallback className="flex h-full w-full items-center justify-center rounded-full bg-ink/[0.05]">
+          <span className="text-sm font-medium text-ink0">
             {alt.charAt(0).toUpperCase()}
           </span>
         </AvatarPrimitive.Fallback>

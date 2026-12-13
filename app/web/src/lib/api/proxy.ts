@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 
 import "server-only";
 
@@ -8,6 +9,7 @@ const BACKEND_URL = (
   process.env.NEXT_PUBLIC_API_BASE_URL ||
   "http://localhost:4000"
 ).replace(/\/+$/, "");
+
 
 export interface ApiResponse<T = unknown> {
   data?: T;
@@ -61,12 +63,14 @@ export async function request<T = unknown>(
 
   let res: Response;
 
+  
+
   try {
     res = await fetch(url, {
-      ...fetchOptions,
-      headers,
-      cache: "no-store",
-    });
+  ...fetchOptions,
+  headers,
+  cache: fetchOptions.cache ?? "no-store",
+});
   } catch (error) {
     console.error("[API Proxy] Could not reach Express:", error);
 

@@ -266,10 +266,10 @@ export default function AdminDashboardPage() {
         user={{ name: "Loading...", email: "" }}
       >
         <div className="flex min-h-[50vh] flex-col items-center justify-center gap-4">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-indigo-400/20 bg-indigo-400/[0.08]">
-            <Loader2 className="h-5 w-5 animate-spin text-indigo-300" />
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cobalt/20 bg-cobalt-50">
+            <Loader2 className="h-5 w-5 animate-spin text-cobalt" />
           </div>
-          <p className="text-sm text-zinc-500">
+          <p className="text-sm text-muted">
             Verifying administrator access...
           </p>
         </div>
@@ -287,7 +287,7 @@ export default function AdminDashboardPage() {
         email: user.email,
       }}
     >
-      <div className="space-y-8 text-zinc-100">
+      <div className="space-y-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <PageHeader
             title="Admin dashboard"
@@ -300,7 +300,7 @@ export default function AdminDashboardPage() {
             size="sm"
             onClick={() => void loadDashboardData()}
             disabled={dataLoading}
-            className="gap-2 border-white/10 bg-white/[0.03] text-zinc-300 hover:border-indigo-400/30 hover:bg-white/[0.06] hover:text-white"
+            className="gap-2"
           >
             {dataLoading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -314,11 +314,11 @@ export default function AdminDashboardPage() {
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-3 rounded-2xl border border-red-500/20 bg-red-500/[0.06] p-5 text-sm text-red-300"
+            className="flex items-start gap-3 rounded-2xl bg-danger-soft p-5 text-sm text-danger"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <div>
-              <p className="font-medium text-red-200">
+              <p className="font-medium text-danger">
                 Could not load all dashboard data
               </p>
               <p className="mt-1 leading-6">{error}</p>
@@ -328,7 +328,7 @@ export default function AdminDashboardPage() {
 
         <section>
           <div className="mb-4">
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-zinc-600">
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
               Platform overview
             </p>
           </div>
@@ -337,17 +337,17 @@ export default function AdminDashboardPage() {
             {statCards.map((stat) => (
               <Card
                 key={stat.label}
-                className="group border-white/[0.08] bg-[#0d0e12] shadow-none transition-all duration-200 hover:border-indigo-400/20 hover:bg-[#101116]"
+                className="shadow-panel transition-all duration-200 hover:border-cobalt/30 hover:shadow-composer"
               >
                 <CardContent className="flex items-center justify-between gap-4 p-5">
                   <div className="min-w-0">
-                    <p className="text-sm text-zinc-500">{stat.label}</p>
-                    <p className="mt-2 truncate text-2xl font-semibold tracking-tight text-white">
+                    <p className="text-sm text-muted">{stat.label}</p>
+                    <p className="mt-2 truncate text-2xl font-semibold tracking-tight text-ink">
                       {stat.value}
                     </p>
                   </div>
 
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-indigo-400/15 bg-indigo-400/[0.07] text-indigo-300 transition-colors group-hover:border-indigo-400/25 group-hover:bg-indigo-400/[0.12]">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cobalt-50 text-cobalt">
                     {stat.icon}
                   </div>
                 </CardContent>
@@ -357,50 +357,50 @@ export default function AdminDashboardPage() {
         </section>
 
         <section>
-          <Card className="border-white/[0.08] bg-[#0d0e12] shadow-none">
+          <Card className="shadow-panel">
             <CardContent className="p-5 sm:p-6">
               <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-lg font-semibold tracking-tight text-white">
+                  <h2 className="text-lg font-semibold tracking-tight text-ink">
                     Recent activity
                   </h2>
-                  <p className="mt-1 text-sm text-zinc-500">
+                  <p className="mt-1 text-sm text-muted">
                     Latest recorded platform events.
                   </p>
                 </div>
 
                 <Link
                   href="/profile/admin/history"
-                  className="rounded-full border border-white/[0.08] bg-white/[0.025] px-3 py-1.5 text-xs text-zinc-400 transition-colors hover:border-indigo-400/30 hover:text-indigo-200"
+                  className="rounded-full border border-line bg-canvas px-3 py-1.5 text-xs text-muted transition-colors hover:border-cobalt/40 hover:text-cobalt"
                 >
                   View audit log
                 </Link>
               </div>
 
               {activity.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-white/[0.08] px-5 py-12 text-center">
-                  <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04]">
-                    <RefreshCw className="h-4 w-4 text-zinc-500" />
+                <div className="rounded-xl border border-dashed border-line-strong px-5 py-12 text-center">
+                  <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-cobalt-50 text-cobalt">
+                    <RefreshCw className="h-4 w-4 text-muted" />
                   </div>
-                  <p className="text-sm text-zinc-400">
+                  <p className="text-sm text-muted">
                     No recent activity is available.
                   </p>
                 </div>
               ) : (
-                <div className="divide-y divide-white/[0.06]">
+                <div className="divide-y divide-line">
                   {activity.map((item) => (
                     <div
                       key={item.id}
                       className="flex flex-col gap-2 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="flex min-w-0 items-start gap-3">
-                        <div className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-indigo-400/80 ring-4 ring-indigo-400/[0.08]" />
-                        <span className="text-sm leading-6 text-zinc-300">
+                        <div className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-cobalt ring-4 ring-cobalt/10" />
+                        <span className="text-sm leading-6 text-ink/80">
                           {item.message}
                         </span>
                       </div>
 
-                      <span className="shrink-0 pl-5 text-xs text-zinc-500 sm:pl-0">
+                      <span className="shrink-0 pl-5 text-xs text-muted sm:pl-0">
                         {formatTime(item)}
                       </span>
                     </div>

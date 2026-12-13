@@ -16,8 +16,8 @@ export default function CustomerPaymentsPage() {
   return (
     <AppShell sidebarItems={sidebarItems} user={{ name: "Demo User", email: "demo@example.com" }}>
       <PageHeader title="Payment history" description="View your past transactions." />
-      <Card>
-        <CardContent className="p-6 text-center text-zinc-500">
+      <Card className="shadow-panel">
+        <CardContent className="p-6 text-center text-muted">
           No payment history available. You are currently on the Free plan.
         </CardContent>
       </Card>

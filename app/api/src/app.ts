@@ -27,6 +27,7 @@ import { csrfProtection } from "./middleware/csrf";
 
 
 const app = express();
+app.set("trust proxy", 1);
 
 // Security headers & CORS
 app.use(helmet({ contentSecurityPolicy: false }));
@@ -102,3 +103,4 @@ app.use((_req, res) => {
 app.use(errorHandler);
 
 export { app };
+export default app;

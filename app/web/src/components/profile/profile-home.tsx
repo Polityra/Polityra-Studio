@@ -2,9 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import {
-  ArrowRight,
   CreditCard,
   History,
   Loader2,
@@ -12,14 +10,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { AppShell, type NavItem } from "@/components/layout/app-shell";
-import { PageHeader } from "@/components/layout/types";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { LinkTile, PageFrame, PANEL } from "@/components/layout/page-hero";
 
 type ProfileRole = "admin" | "customer";
 
@@ -104,64 +95,39 @@ export function ProfileHome({ role }: { role: ProfileRole }) {
   return (
     <AppShell
       sidebarItems={sidebarItems}
-      user={{
-        name: account?.displayName || (role === "admin" ? "Admin" : "Customer"),
-        email: account?.email ?? "",
-      }}
+      user={account ? { name: account.displayName || account.email, email: account.email } : null}
+      fullBleed
     >
-      <PageHeader
-        title="Profile"
-        description="Manage your account and review account activity."
-      />
-
-      {error ? (
-        <div role="alert" className="rounded-xl bg-danger-soft p-5 text-sm text-danger">
-          {error}
-        </div>
-      ) : !account ? (
-        <div className="flex items-center gap-2 py-12 text-sm text-muted">
-          <Loader2 className="h-4 w-4 animate-spin" />
-          Loading your profile...
-        </div>
-      ) : (
-        <>
-          <Card className="mb-6">
-            <CardHeader>
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cobalt-50 text-cobalt">
-                  <UserRound className="h-5 w-5" />
-                </div>
-                <div>
-                  <CardTitle className="text-base">{account.displayName || "Your account"}</CardTitle>
-                  <CardDescription>{account.email}</CardDescription>
-                </div>
-              </div>
-            </CardHeader>
-          </Card>
-
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {profileLinks[role].map(({ title, description, href, icon: Icon }) => (
-              <Link key={href} href={href} className="group block">
-                <Card className="h-full shadow-panel transition-colors hover:border-cobalt/40">
-                  <CardHeader>
-                    <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-cobalt-50 text-cobalt">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <CardTitle className="text-base">{title}</CardTitle>
-                    <CardDescription>{description}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <span className="inline-flex items-center gap-2 text-sm font-medium">
-                      Open
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </span>
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
+      <PageFrame eyebrow="Your account" icon={UserRound} title="Profile" description="Manage your account and review account activity.">
+        {error ? (
+          <div role="alert" className="rounded-3xl bg-danger-soft p-6 text-sm text-danger">
+            {error}
           </div>
-        </>
-      )}
+        ) : !account ? (
+          <div className={`${PANEL} flex items-center justify-center gap-2 p-16 text-sm text-muted`}>
+            <Loader2 className="h-4 w-4 animate-spin" />
+            Loading your profile...
+          </div>
+        ) : (
+          <>
+            <div className={`${PANEL} mb-4 flex items-center gap-4 p-6`}>
+              <span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-lime text-xl font-semibold uppercase text-ink">
+                {(account.displayName || account.email).charAt(0)}
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-xl font-semibold tracking-tight text-ink">{account.displayName || "Your account"}</p>
+                <p className="truncate text-sm text-muted">{account.email}</p>
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {profileLinks[role].map((link) => (
+                <LinkTile key={link.href} {...link} action="Open" />
+              ))}
+            </div>
+          </>
+        )}
+      </PageFrame>
     </AppShell>
   );
 }

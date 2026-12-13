@@ -34,6 +34,8 @@ import {
   Redo2,
   Save,
   Undo2,
+  Plus,
+  X,
 } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -55,6 +57,8 @@ type Props = {
   onVersionChange: (version: number) => void;
   onRenderedHtml: (html: string, path: string) => void;
   onRegisterSaveHandler: (handler: () => Promise<boolean>) => void;
+  /** Width of the canvas, so the editor's device toggle works here too. */
+  viewport?: "desktop" | "tablet" | "mobile";
 };
 
 const palette = getPalette();
@@ -67,6 +71,7 @@ export default function DocumentEditor({
   onVersionChange,
   onRenderedHtml,
   onRegisterSaveHandler,
+  viewport = "desktop",
 }: Props) {
   const [document, setDocument] = useState<PageDocument | null>(null);
   const [pagePath, setPagePath] = useState("/");
@@ -81,6 +86,7 @@ export default function DocumentEditor({
   const [canUndo, setCanUndo] = useState(false);
   const [canRedo, setCanRedo] = useState(false);
   const [isDirty, setIsDirty] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
 
   const frameRef = useRef<HTMLIFrameElement>(null);
   const documentRef = useRef<PageDocument | null>(null);
@@ -437,7 +443,7 @@ export default function DocumentEditor({
             {loadError || "This project does not have an editable document yet."}
           </p>
           <p className="mt-2 text-xs leading-5 text-muted">
-            Generate a site with the prompt box below, then open Design again.
+            Describe a site in the box below, then open Design again.
             Older HTML-only project versions cannot be edited with components.
           </p>
         </div>
@@ -445,135 +451,48 @@ export default function DocumentEditor({
     );
   }
 
+  const iconButton = "h-8 w-8 rounded-full p-0 text-muted hover:text-ink";
+
   return (
-    <div className="flex h-full min-h-[420px] overflow-hidden">
-      <aside className="flex w-56 shrink-0 flex-col border-r border-line bg-surface xl:w-64">
-        <div className="border-b border-line px-4 py-3">
-          <label htmlFor="editor-page" className="mb-1.5 block text-[10px] font-medium uppercase tracking-wide text-muted">
-            Page
-          </label>
-          <div className="relative">
-            <select
-              id="editor-page"
-              value={pagePath}
-              onChange={(event) => {
-                setSelectedId(null);
-                setPagePath(event.target.value);
-                setCanvasHtml(
-                  renderPage(document, event.target.value, {
-                    mode: "edit",
-                    tailwind: "cdn",
-                  }),
-                );
-              }}
-              className="h-9 w-full appearance-none rounded-lg border border-line-strong bg-canvas px-3 pr-8 text-xs text-ink outline-none focus:border-cobalt"
-            >
-              {document.pages.map((page) => (
-                <option key={page.path} value={page.path}>
-                  {page.title || page.path}
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="pointer-events-none absolute right-2.5 top-2.5 h-4 w-4 text-muted" />
-          </div>
-        </div>
+    <div className="flex h-full min-h-[360px] flex-col overflow-hidden">
+      {/* One toolbar: add, page, history, save state */}
+      <div className="flex shrink-0 flex-wrap items-center gap-2 px-3 pt-3 sm:px-5">
+        <Button
+          type="button"
+          size="sm"
+          onClick={() => setPaletteOpen((open) => !open)}
+          aria-expanded={paletteOpen}
+          className={cn(
+            "h-9 gap-1.5 rounded-full px-4 text-xs text-white",
+            paletteOpen ? "bg-ink hover:bg-ink/90" : "bg-cobalt hover:bg-cobalt-600",
+          )}
+        >
+          {paletteOpen ? <X className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
+          {paletteOpen ? "Close" : "Add"}
+        </Button>
 
-        <div className="min-h-0 flex-1 overflow-y-auto p-3">
-          <h2 className="mb-3 px-1 text-[10px] font-semibold uppercase tracking-wide text-muted">
-            Components
-          </h2>
-          <div className="space-y-4">
-            {palette.map((group) => (
-              <section key={group.category}>
-                <h3 className="mb-1.5 px-1 text-[10px] font-medium text-muted">
-                  {group.label}
-                </h3>
-                <div className="space-y-1">
-                  {group.items.map((item) => (
-                    <button
-                      key={item.type}
-                      type="button"
-                      draggable
-                      onClick={() => addPaletteItem(item.type)}
-                      onDragStart={(event) => {
-                        event.dataTransfer.setData(
-                          DRAG_MIME,
-                          JSON.stringify({ kind: "new", type: item.type }),
-                        );
-                        event.dataTransfer.setData("text/plain", "cms-palette");
-                        event.dataTransfer.effectAllowed = "copy";
-                        postToCanvas({ type: "drag-start", nodeType: item.type });
-                      }}
-                      onDragEnd={() => postToCanvas({ type: "drag-end" })}
-                      title={`${item.label}: ${item.description}`}
-                      className="group w-full rounded-xl border border-line bg-canvas px-2.5 py-2.5 text-left text-ink/80 transition hover:border-cobalt/30 hover:bg-cobalt-50 hover:text-ink"
-                    >
-                      <span className="flex items-start gap-2.5">
-                        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors group-hover:border-cobalt/30 group-hover:bg-cobalt-50 group-hover:text-cobalt">
-                          {item.type === "navbar" ? (
-                            <PanelTop className="h-4 w-4" />
-                          ) : item.type === "footer" ? (
-                            <PanelBottom className="h-4 w-4" />
-                          ) : item.isContainer ? (
-                            <Layers className="h-4 w-4" />
-                          ) : (
-                            <Box className="h-4 w-4" />
-                          )}
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="flex items-center justify-between gap-1">
-                            <span className="truncate text-[11px] font-semibold text-ink">
-                              {item.label}
-                            </span>
-                            <span className="shrink-0 rounded border border-line px-1 py-0.5 text-[8px] uppercase tracking-wide text-muted">
-                              {item.level === "section" ? "Section" : "Block"}
-                            </span>
-                          </span>
-                          <span className="mt-1 block line-clamp-2 text-[10px] leading-4 text-muted">
-                            {item.description}
-                          </span>
-                          <span className="mt-1 block font-mono text-[9px] text-muted">
-                            {item.type}
-                          </span>
-                        </span>
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </section>
+        <div className="relative">
+          <select
+            aria-label="Page"
+            value={pagePath}
+            onChange={(event) => {
+              setSelectedId(null);
+              setPagePath(event.target.value);
+              setCanvasHtml(renderPage(document, event.target.value, { mode: "edit", tailwind: "cdn" }));
+            }}
+            className="h-9 max-w-56 appearance-none truncate rounded-full border border-line bg-surface pl-4 pr-9 text-xs font-medium text-ink outline-none focus:border-cobalt"
+          >
+            {document.pages.map((page) => (
+              <option key={page.path} value={page.path}>
+                {page.title || page.path}
+              </option>
             ))}
-          </div>
+          </select>
+          <ChevronDown className="pointer-events-none absolute right-3 top-2.5 h-4 w-4 text-muted" />
         </div>
-      </aside>
 
-      <section className="flex min-w-0 flex-1 flex-col bg-canvas">
-        <div className="flex min-h-11 shrink-0 items-center gap-2 border-b border-line px-3">
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={undo}
-            disabled={!canUndo}
-            aria-label="Undo"
-            title="Undo"
-            className="h-8 w-8 p-0 text-muted hover:text-ink"
-          >
-            <Undo2 className="h-4 w-4" />
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={redo}
-            disabled={!canRedo}
-            aria-label="Redo"
-            title="Redo"
-            className="h-8 w-8 p-0 text-muted hover:text-ink"
-          >
-            <Redo2 className="h-4 w-4" />
-          </Button>
-
-          <span className="ml-1 flex items-center gap-1.5 text-[11px] text-muted" aria-live="polite">
+        <div className="ml-auto flex items-center gap-1">
+          <span className="mr-1 flex items-center gap-1.5 text-[11px] text-muted" aria-live="polite">
             {saveState === "saving" ? (
               <LoaderCircle className="h-3.5 w-3.5 animate-spin text-cobalt" />
             ) : saveState === "error" ? (
@@ -583,98 +502,145 @@ export default function DocumentEditor({
             )}
             {saveState === "saving" ? "Saving…" : saveState === "error" ? "Not saved" : "Saved"}
           </span>
-          <Button
-            type="button"
-            size="sm"
-            onClick={() => void saveDocumentRef.current()}
-            disabled={saveState === "saving" || !isDirty}
-            className="ml-auto h-8 gap-1.5 rounded-lg bg-cobalt px-2.5 text-[11px] text-white hover:bg-cobalt-600"
-          >
-            <Save className="h-3.5 w-3.5" />
-            Save
+          <Button type="button" variant="ghost" size="sm" onClick={undo} disabled={!canUndo} aria-label="Undo" title="Undo" className={iconButton}>
+            <Undo2 className="h-4 w-4" />
           </Button>
-        </div>
-
-        {saveError && (
-          <div role="alert" className="flex flex-wrap items-center justify-between gap-2 border-b border-danger/10 bg-danger-soft px-3 py-2 text-[11px] text-danger">
-            <span>{saveError}</span>
-            <button
+          <Button type="button" variant="ghost" size="sm" onClick={redo} disabled={!canRedo} aria-label="Redo" title="Redo" className={iconButton}>
+            <Redo2 className="h-4 w-4" />
+          </Button>
+          {/* Changes autosave, so this only appears if a save failed. */}
+          {saveState === "error" && (
+            <Button
               type="button"
-              onClick={() => void loadDocument()}
-              disabled={saveState === "saving"}
-              className="shrink-0 underline underline-offset-2 disabled:opacity-50"
+              size="sm"
+              onClick={() => void saveDocumentRef.current()}
+              disabled={!isDirty}
+              className="h-8 gap-1.5 rounded-full bg-cobalt px-3 text-[11px] text-white hover:bg-cobalt-600"
             >
-              Discard edits &amp; reload
-            </button>
-          </div>
+              <Save className="h-3.5 w-3.5" />
+              Retry save
+            </Button>
+          )}
+        </div>
+      </div>
+
+      {saveError && (
+        <div role="alert" className="mx-3 mt-2 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-danger-soft px-4 py-2 text-[11px] text-danger sm:mx-5">
+          <span>{saveError}</span>
+          <button
+            type="button"
+            onClick={() => void loadDocument()}
+            disabled={saveState === "saving"}
+            className="shrink-0 underline underline-offset-2 disabled:opacity-50"
+          >
+            Discard edits &amp; reload
+          </button>
+        </div>
+      )}
+
+      <div className="relative flex min-h-0 flex-1 gap-3 p-3 sm:px-5">
+        {paletteOpen && (
+          <aside className="absolute inset-y-3 left-3 z-10 w-52 overflow-y-auto rounded-2xl border border-line bg-surface p-3 shadow-composer sm:left-5 lg:static lg:shrink-0 lg:shadow-panel">
+            <p className="mb-3 px-1 text-[11px] leading-4 text-muted">Click or drag onto the page.</p>
+            {palette.map((group) => (
+              <section key={group.category} className="mb-3">
+                <h3 className="mb-1 px-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted/70">
+                  {group.label}
+                </h3>
+                {group.items.map((item) => (
+                  <button
+                    key={item.type}
+                    type="button"
+                    draggable
+                    onClick={() => addPaletteItem(item.type)}
+                    onDragStart={(event) => {
+                      event.dataTransfer.setData(DRAG_MIME, JSON.stringify({ kind: "new", type: item.type }));
+                      event.dataTransfer.setData("text/plain", "cms-palette");
+                      event.dataTransfer.effectAllowed = "copy";
+                      postToCanvas({ type: "drag-start", nodeType: item.type });
+                    }}
+                    onDragEnd={() => postToCanvas({ type: "drag-end" })}
+                    title={item.description}
+                    className="flex w-full items-center gap-2.5 rounded-xl px-2 py-1.5 text-left text-[13px] font-medium text-ink transition-colors hover:bg-cobalt-50 hover:text-cobalt"
+                  >
+                    {item.type === "navbar" ? (
+                      <PanelTop className="h-4 w-4 shrink-0 text-muted" />
+                    ) : item.type === "footer" ? (
+                      <PanelBottom className="h-4 w-4 shrink-0 text-muted" />
+                    ) : item.isContainer ? (
+                      <Layers className="h-4 w-4 shrink-0 text-muted" />
+                    ) : (
+                      <Box className="h-4 w-4 shrink-0 text-muted" />
+                    )}
+                    <span className="truncate">{item.label}</span>
+                  </button>
+                ))}
+              </section>
+            ))}
+          </aside>
         )}
 
-        <div className="flex min-h-0 flex-1 items-start justify-center overflow-auto p-3 sm:p-5">
+        <div className="flex min-w-0 flex-1 justify-center">
           <iframe
             ref={frameRef}
             title={`${document.meta.title || "Website"} editor canvas`}
             srcDoc={canvasHtml}
             sandbox="allow-scripts"
             className={cn(
-              "h-full min-h-[420px] w-full border-0 bg-white shadow-2xl",
-              "max-w-full",
+              "h-full max-w-full rounded-2xl border border-line bg-white shadow-panel transition-[width] duration-300",
+              viewport === "mobile" ? "w-[375px]" : viewport === "tablet" ? "w-[768px]" : "w-full",
             )}
           />
         </div>
-      </section>
 
-      <aside className="w-64 shrink-0 overflow-y-auto border-l border-line bg-surface xl:w-72">
-        <div className="border-b border-line px-4 py-3">
-          <h2 className="text-xs font-semibold text-ink">Inspector</h2>
-          <p className="mt-1 truncate text-[10px] text-muted">
-            {selectedNode?.type ?? "Select a component"}
-          </p>
-        </div>
-        {selectedNode && selectedDefinition ? (
-          <div className="space-y-4 p-4">
-            {Object.entries(selectedDefinition.props).map(([name, field]) => (
-              <InspectorField
-                key={`${selectedNode.id}-${name}`}
-                field={field}
-                name={name}
-                value={selectedNode.props[name]}
-                onChange={(value) => changeField(name, value)}
-              />
-            ))}
-            {selectedDefinition.resize && (
-              <div className="space-y-3 border-t border-line pt-4">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">
-                  Size
-                </p>
-                {(["width", "height"] as const)
-                  .filter((key) => selectedDefinition.resize?.[key])
-                  .map((key) => (
-                    <label key={key} className="block text-[11px] text-muted">
-                      {key === "width" ? "Width" : "Height"}
-                      <input
-                        type="text"
-                        value={selectedNode.style?.[key] ?? ""}
-                        placeholder={key === "width" ? "Auto" : "Auto"}
-                        onChange={(event) =>
-                          commit((root) => ({
-                            root: setStyle(root, selectedNode.id, {
-                              [key]: event.target.value || null,
-                            }),
-                          }))
-                        }
-                        className="mt-1.5 h-8 w-full rounded-md border border-line-strong bg-canvas px-2 text-xs text-ink outline-none focus:border-cobalt"
-                      />
-                    </label>
-                  ))}
-              </div>
-            )}
-          </div>
-        ) : (
-          <p className="p-4 text-xs leading-5 text-muted">
-            Select an item on the canvas to edit its content and settings.
-          </p>
+        {/* The inspector only takes space while something is selected. */}
+        {selectedNode && selectedDefinition && (
+          <aside className="absolute inset-y-3 right-3 z-10 w-72 overflow-y-auto rounded-2xl border border-line bg-surface shadow-composer sm:right-5 lg:static lg:shrink-0 lg:shadow-panel">
+            <div className="flex items-center justify-between gap-2 px-4 pt-3">
+              <h2 className="truncate text-sm font-semibold capitalize tracking-tight text-ink">
+                {selectedNode.type}
+              </h2>
+              <Button type="button" variant="ghost" size="sm" onClick={() => setSelectedId(null)} aria-label="Close settings" className={iconButton}>
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+            <div className="space-y-4 p-4">
+              {Object.entries(selectedDefinition.props).map(([name, field]) => (
+                <InspectorField
+                  key={`${selectedNode.id}-${name}`}
+                  field={field}
+                  name={name}
+                  value={selectedNode.props[name]}
+                  onChange={(value) => changeField(name, value)}
+                />
+              ))}
+              {selectedDefinition.resize && (
+                <div className="space-y-3 border-t border-line pt-4">
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">Size</p>
+                  {(["width", "height"] as const)
+                    .filter((key) => selectedDefinition.resize?.[key])
+                    .map((key) => (
+                      <label key={key} className="block text-[11px] text-muted">
+                        {key === "width" ? "Width" : "Height"}
+                        <input
+                          type="text"
+                          value={selectedNode.style?.[key] ?? ""}
+                          placeholder="Auto"
+                          onChange={(event) =>
+                            commit((root) => ({
+                              root: setStyle(root, selectedNode.id, { [key]: event.target.value || null }),
+                            }))
+                          }
+                          className="mt-1.5 h-9 w-full rounded-xl border border-line-strong bg-canvas px-3 text-xs text-ink outline-none focus:border-cobalt"
+                        />
+                      </label>
+                    ))}
+                </div>
+              )}
+            </div>
+          </aside>
         )}
-      </aside>
+      </div>
     </div>
   );
 }
@@ -699,7 +665,7 @@ function InspectorField({
     </label>
   );
   const inputClass =
-    "w-full rounded-md border border-line-strong bg-canvas px-2.5 text-xs text-ink outline-none focus:border-cobalt";
+    "w-full rounded-xl border border-line-strong bg-canvas px-3 text-xs text-ink outline-none focus:border-cobalt";
 
   if (field.kind === "boolean") {
     return (

@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Globe,
+  Globe2,
   Plus,
   CheckCircle2,
   AlertCircle,
@@ -17,14 +18,7 @@ import { AppShell, type NavItem } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { PageHeader } from "@/components/layout/types";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { EmptyPanel, GLASS_PILL, PageFrame, PANEL, PRIMARY_PILL } from "@/components/layout/page-hero";
 
 const sidebarItems: NavItem[] = [
   { label: "Dashboard", href: "/dashboard/customer" },
@@ -78,7 +72,7 @@ const STATUS_META: Record<
   }
 > = {
   active: { variant: "success", label: "Active" },
-  verified: { variant: "secondary", label: "Verified" },
+  verified: { variant: "success", label: "Verified" },
   pending: { variant: "warning", label: "Pending" },
   failed: { variant: "destructive", label: "Failed" },
   removed: { variant: "secondary", label: "Removed" },
@@ -412,7 +406,7 @@ export default function DomainsPage() {
     }
 
     if (!isValidDomain(domainName)) {
-      setError("Enter a valid domain, for example mystie.com.");
+      setError("Enter a valid domain, for example mysite.com.");
       return;
     }
 
@@ -455,32 +449,31 @@ export default function DomainsPage() {
         name: user.displayName || user.email || "Account",
         email: user.email || "",
       }}
+      fullBleed
     >
-      <div className="flex flex-col gap-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <PageHeader
-            title="Domains"
-            description="Manage platform subdomains and custom domain connections."
-          />
-
+      <PageFrame
+        eyebrow="Your addresses"
+        icon={Globe}
+        title="Domains"
+        description="Manage platform subdomains and custom domain connections."
+        actions={
           <Button
             variant="outline"
             size="sm"
             onClick={() => void loadDomains()}
             disabled={loading}
-            className="gap-2"
+            className={`gap-2 px-4 ${GLASS_PILL}`}
           >
-            <RefreshCw
-              className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
-            />
+            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
             Refresh
           </Button>
-        </div>
-
+        }
+      >
+      <div className="flex flex-col gap-10">
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-3 rounded-xl bg-danger-soft p-4 text-sm text-danger"
+            className="flex items-start gap-3 rounded-3xl bg-danger-soft p-5 text-sm text-danger"
           >
             <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
 
@@ -494,41 +487,119 @@ export default function DomainsPage() {
         {success && (
           <div
             role="status"
-            className="flex items-start gap-3 rounded-xl bg-ok-soft p-4 text-sm text-ok"
+            className="flex items-start gap-3 rounded-3xl bg-ok-soft p-5 text-sm text-ok"
           >
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
             <p>{success}</p>
           </div>
         )}
 
+        <section className="mx-auto w-full max-w-[720px] rounded-[28px] border border-line bg-surface p-5 shadow-composer sm:p-7">
+          <h2 className="text-xl font-semibold tracking-tight text-ink">Connect a custom domain</h2>
+          <p className="mb-5 mt-1 text-[15px] text-muted">Add a domain and associate it with one of your projects.</p>
+            {projects.length === 0 && !loading ? (
+              <p className="text-sm text-muted">
+                You need to create a project before connecting a custom domain.
+              </p>
+            ) : (
+              <form onSubmit={handleAddDomain} className="space-y-4">
+                <div className="space-y-2">
+                  <label
+                    htmlFor="domain-project"
+                    className="text-sm font-medium text-ink"
+                  >
+                    Project
+                  </label>
+
+                  <select
+                    id="domain-project"
+                    value={selectedProjectId}
+                    onChange={(event) =>
+                      setSelectedProjectId(event.target.value)
+                    }
+                    disabled={loading || adding || projects.length === 0}
+                    className="flex h-11 w-full rounded-full border border-line-strong bg-surface px-4 py-2 text-sm text-ink outline-none focus:border-cobalt focus:ring-4 focus:ring-cobalt/15 disabled:opacity-50"
+                  >
+                    {projects.map((project) => (
+                      <option key={project.id} value={String(project.id)}>
+                        {project.name || project.slug || `Project ${project.id}`}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <Input
+                    id="domain-name"
+                    placeholder="Enter your domain (e.g., mysite.com)"
+                    value={newDomain}
+                    onChange={(event) => setNewDomain(event.target.value)}
+                    aria-label="Domain name"
+                    className="h-11 flex-1 rounded-full px-4"
+                    disabled={adding}
+                  />
+
+                  <Button
+                    type="submit"
+                    disabled={
+                      !newDomain.trim() ||
+                      !selectedProjectId ||
+                      adding ||
+                      loading
+                    }
+                    className={`h-11 gap-2 px-5 ${PRIMARY_PILL}`}
+                  >
+                    {adding ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Plus className="h-4 w-4" />
+                    )}
+
+                    {adding ? "Connecting..." : "Connect domain"}
+                  </Button>
+                </div>
+
+                <p className="text-xs text-muted">
+                  DNS verification and TLS provisioning depend on your
+                  backend's domain configuration.
+                </p>
+
+                {selectedProject && (
+                  <p className="text-xs text-muted">
+                    Selected project:{" "}
+                    {selectedProject.name ||
+                      selectedProject.slug ||
+                      selectedProject.id}
+                  </p>
+                )}
+              </form>
+            )}
+        </section>
+
         <section>
-          <PageHeader
-            title="Platform subdomains"
-            description="Platform addresses associated with your projects."
-          />
+          <div className="mb-4">
+            <h2 className="text-xl font-semibold tracking-tight text-ink">Platform subdomains</h2>
+            <p className="mt-1 text-sm text-muted">Platform addresses associated with your projects.</p>
+          </div>
 
           {loading && platformSubdomains.length === 0 ? (
             <LoadingState />
           ) : platformSubdomains.length === 0 ? (
-            <Card>
-              <CardContent className="p-8 text-center">
-                <Globe className="mx-auto mb-3 h-10 w-10 text-muted" />
-                <p className="font-medium">No platform subdomains available</p>
-                <p className="mt-1 text-sm text-muted">
-                  Your projects may not have a platform subdomain assigned yet.
-                </p>
-              </CardContent>
-            </Card>
+            <EmptyPanel
+              icon={Globe}
+              title="No platform subdomains available"
+              description="Your projects may not have a platform subdomain assigned yet."
+              className="py-12"
+            />
           ) : (
             <div className="space-y-3">
               {platformSubdomains.map(({ project, subdomain }) => (
-                <Card
+                <article
                   key={project.id}
-                  className="border-line shadow-panel"
+                  className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-5 shadow-panel"
                 >
-                  <CardContent className="flex items-center gap-4 p-4">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-ok-soft text-ok">
-                      <Globe className="h-5 w-5" />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-canvas text-ink">
+                      <Globe2 className="h-4 w-4" />
                     </div>
 
                     <div className="min-w-0 flex-1">
@@ -548,31 +619,27 @@ export default function DomainsPage() {
                     </div>
 
                     <Badge variant="success">Platform</Badge>
-                  </CardContent>
-                </Card>
+                </article>
               ))}
             </div>
           )}
         </section>
 
         <section>
-          <PageHeader
-            title="Custom domains"
-            description={`${domains.length} connected domain${domains.length === 1 ? "" : "s"}.`}
-          />
+          <div className="mb-4">
+            <h2 className="text-xl font-semibold tracking-tight text-ink">Custom domains</h2>
+            <p className="mt-1 text-sm text-muted">{domains.length} connected domain{domains.length === 1 ? "" : "s"}.</p>
+          </div>
 
           {loading && domains.length === 0 ? (
             <LoadingState />
           ) : domains.length === 0 ? (
-            <Card>
-              <CardContent className="p-8 text-center">
-                <Globe className="mx-auto mb-3 h-10 w-10 text-muted" />
-                <p className="font-medium">No custom domains yet</p>
-                <p className="mt-1 text-sm text-muted">
-                  Connect a domain below to get started.
-                </p>
-              </CardContent>
-            </Card>
+            <EmptyPanel
+              icon={Globe}
+              title="No custom domains yet"
+              description="Connect a domain above to get started."
+              className="py-12"
+            />
           ) : (
             <div className="space-y-3">
               {domains.map((domain) => {
@@ -587,11 +654,10 @@ export default function DomainsPage() {
                 const domainName = getDomainName(domain);
 
                 return (
-                  <Card
+                  <article
                     key={`${domain.projectId ?? "project"}-${domain.id}`}
-                    className="border-line shadow-panel"
+                    className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 shadow-panel sm:flex-row sm:items-center"
                   >
-                    <CardContent className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
                       <div
                         className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
                           verified
@@ -642,115 +708,28 @@ export default function DomainsPage() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`Open ${domainName}`}
-                            className="rounded-md p-2 text-muted transition-colors hover:bg-ink/[0.05] hover:text-ink"
+                            className="rounded-full p-2 text-muted transition-colors hover:bg-ink/[0.05] hover:text-ink"
                           >
                             <ExternalLink className="h-4 w-4" />
                           </a>
                         )}
                       </div>
-                    </CardContent>
-                  </Card>
+                  </article>
                 );
               })}
             </div>
           )}
         </section>
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Connect a custom domain</CardTitle>
-            <CardDescription>
-              Add a domain and associate it with one of your projects.
-            </CardDescription>
-          </CardHeader>
-
-          <CardContent>
-            {projects.length === 0 && !loading ? (
-              <p className="text-sm text-muted">
-                You need to create a project before connecting a custom domain.
-              </p>
-            ) : (
-              <form onSubmit={handleAddDomain} className="space-y-4">
-                <div className="space-y-2">
-                  <label
-                    htmlFor="domain-project"
-                    className="text-sm font-medium text-ink"
-                  >
-                    Project
-                  </label>
-
-                  <select
-                    id="domain-project"
-                    value={selectedProjectId}
-                    onChange={(event) =>
-                      setSelectedProjectId(event.target.value)
-                    }
-                    disabled={loading || adding || projects.length === 0}
-                    className="flex h-10 w-full max-w-md rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-cobalt focus:ring-4 focus:ring-cobalt/15 disabled:opacity-50"
-                  >
-                    {projects.map((project) => (
-                      <option key={project.id} value={String(project.id)}>
-                        {project.name || project.slug || `Project ${project.id}`}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="flex flex-col gap-3 sm:flex-row">
-                  <Input
-                    id="domain-name"
-                    placeholder="Enter your domain (e.g., mystie.com)"
-                    value={newDomain}
-                    onChange={(event) => setNewDomain(event.target.value)}
-                    className="max-w-md"
-                    disabled={adding}
-                  />
-
-                  <Button
-                    type="submit"
-                    disabled={
-                      !newDomain.trim() ||
-                      !selectedProjectId ||
-                      adding ||
-                      loading
-                    }
-                    className="gap-2"
-                  >
-                    {adding ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <Plus className="h-4 w-4" />
-                    )}
-
-                    {adding ? "Connecting..." : "Connect domain"}
-                  </Button>
-                </div>
-
-                <p className="text-xs text-muted">
-                  DNS verification and TLS provisioning depend on your
-                  backend's domain configuration.
-                </p>
-
-                {selectedProject && (
-                  <p className="text-xs text-muted">
-                    Selected project:{" "}
-                    {selectedProject.name ||
-                      selectedProject.slug ||
-                      selectedProject.id}
-                  </p>
-                )}
-              </form>
-            )}
-          </CardContent>
-        </Card>
       </div>
+      </PageFrame>
     </AppShell>
   );
 }
 
 function LoadingState() {
   return (
-    <div className="flex items-center justify-center gap-3 rounded-xl border border-line bg-surface p-10 text-sm text-muted">
+    <div className={`${PANEL} flex items-center justify-center gap-3 p-10 text-sm text-muted`}>
       <Loader2 className="h-5 w-5 animate-spin" />
       Loading domains...
     </div>

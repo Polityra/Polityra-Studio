@@ -3,24 +3,15 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
 import { AppShell, type NavItem } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { PageHeader } from "@/components/layout/types";
+import { LinkTile, PageFrame, PANEL, PRIMARY_PILL } from "@/components/layout/page-hero";
 import {
   UserRound,
   History,
   CreditCard,
   Settings,
-  ArrowRight,
   Loader2,
 } from "lucide-react";
 
@@ -159,109 +150,39 @@ export default function CustomerSettingsPage() {
   return (
     <AppShell
       sidebarItems={sidebarItems}
-      user={{
-        name: accountName,
-        email: customer?.email ?? "",
-      }}
+      user={customer ? { name: accountName, email: customer.email } : null}
+      fullBleed
     >
-      <PageHeader
+      <PageFrame
+        eyebrow="Your preferences"
+        icon={Settings}
         title="Settings"
         description="Manage your account, profile, history, and payments."
-      />
-
-      {error && (
-        <div
-          role="alert"
-          className="mb-6 rounded-xl bg-danger-soft p-3.5 text-sm text-danger"
-        >
-          {error}
-        </div>
-      )}
-
-      {saved && (
-        <div
-          role="status"
-          className="mb-6 rounded-xl bg-ok-soft p-3.5 text-sm text-ok"
-        >
-          Profile updated successfully.
-        </div>
-      )}
-
-      <div className="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        <Link href="/profile/customer" className="group block">
-          <Card className="h-full shadow-panel transition-colors hover:border-cobalt/40">
-            <CardHeader>
-              <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-cobalt-50 text-cobalt">
-                <UserRound className="h-5 w-5" />
-              </div>
-              <CardTitle className="text-base">My profile</CardTitle>
-              <CardDescription>
-                View your customer profile and account details.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <span className="inline-flex items-center gap-2 text-sm font-medium">
-                View profile
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </span>
-            </CardContent>
-          </Card>
-        </Link>
-
-        <Link href="/profile/customer/history" className="group block">
-          <Card className="h-full shadow-panel transition-colors hover:border-cobalt/40">
-            <CardHeader>
-              <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-cobalt-50 text-cobalt">
-                <History className="h-5 w-5" />
-              </div>
-              <CardTitle className="text-base">Customer history</CardTitle>
-              <CardDescription>
-                Review your previous activity and account history.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <span className="inline-flex items-center gap-2 text-sm font-medium">
-                View history
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </span>
-            </CardContent>
-          </Card>
-        </Link>
-
-        <Link href="payments" className="group block">
-          <Card className="h-full shadow-panel transition-colors hover:border-cobalt/40">
-            <CardHeader>
-              <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-cobalt-50 text-cobalt">
-                <CreditCard className="h-5 w-5" />
-              </div>
-              <CardTitle className="text-base">Payments</CardTitle>
-              <CardDescription>
-                Manage billing and review your payment information.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <span className="inline-flex items-center gap-2 text-sm font-medium">
-                View payments
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </span>
-            </CardContent>
-          </Card>
-        </Link>
-      </div>
-
-      <Card className="mb-6 max-w-2xl shadow-panel">
-        <CardHeader>
-          <div className="flex items-center gap-2">
-            <Settings className="h-5 w-5 text-muted" />
-            <CardTitle className="text-base">Profile settings</CardTitle>
+      >
+        {error && (
+          <div role="alert" className="mb-6 rounded-3xl bg-danger-soft p-5 text-sm text-danger">
+            {error}
           </div>
-          <CardDescription>
-            Update your display name. Your email address is managed by your
-            account and cannot be changed here.
-          </CardDescription>
-        </CardHeader>
+        )}
 
-        <CardContent>
+        {saved && (
+          <div role="status" className="mb-6 rounded-3xl bg-ok-soft p-5 text-sm text-ok">
+            Profile updated successfully.
+          </div>
+        )}
+
+        <div className="mb-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <LinkTile href="/profile/customer" icon={UserRound} title="My profile" description="View your customer profile and account details." action="View profile" />
+          <LinkTile href="/profile/customer/history" icon={History} title="Customer history" description="Review your previous activity and account history." action="View history" />
+          <LinkTile href="/profile/customer/payments" icon={CreditCard} title="Payments" description="Manage billing and review your payment information." action="View payments" />
+        </div>
+
+        <section className="mx-auto max-w-[720px] rounded-[28px] border border-line bg-surface p-6 shadow-composer sm:p-8">
+          <h2 className="text-xl font-semibold tracking-tight text-ink">Profile settings</h2>
+          <p className="mb-6 mt-1 text-[15px] leading-6 text-muted">
+            Update your display name. Your email address is managed by your account and cannot be changed here.
+          </p>
+
           {loading ? (
             <div className="flex items-center gap-2 py-6 text-sm text-muted">
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -289,6 +210,7 @@ export default function CustomerSettingsPage() {
                   required
                   disabled={saving}
                   placeholder="Your name"
+                  className="h-11 rounded-full px-4"
                 />
               </div>
 
@@ -305,6 +227,7 @@ export default function CustomerSettingsPage() {
                   value={customer?.email ?? ""}
                   disabled
                   readOnly
+                  className="h-11 rounded-full px-4"
                 />
               </div>
 
@@ -317,32 +240,27 @@ export default function CustomerSettingsPage() {
                 </div>
               )}
 
-              <Button type="submit" disabled={saving}>
+              <Button type="submit" disabled={saving} className={`h-11 px-6 ${PRIMARY_PILL}`}>
                 {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 {saving ? "Saving..." : "Save changes"}
               </Button>
             </form>
           )}
-        </CardContent>
-      </Card>
+        </section>
 
-      <Card className="max-w-2xl border-danger/25 shadow-panel">
-        <CardHeader>
-          <CardTitle className="text-base text-danger">
-            Danger zone
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <CardDescription className="mb-4">
-            Account deletion is permanent. Contact support if you need your
-            account deleted until a verified account-deletion endpoint is
-            available.
-          </CardDescription>
-          <Button variant="destructive" size="sm" disabled>
+        <section className={`${PANEL} mx-auto mt-4 flex max-w-[720px] flex-col gap-4 border-danger/25 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8`}>
+          <div>
+            <h2 className="text-base font-semibold text-danger">Danger zone</h2>
+            <p className="mt-1 max-w-md text-sm leading-6 text-muted">
+              Account deletion is permanent. Contact support if you need your account deleted until a verified
+              account-deletion endpoint is available.
+            </p>
+          </div>
+          <Button variant="destructive" size="sm" className="shrink-0 rounded-full px-4" disabled>
             Delete account
           </Button>
-        </CardContent>
-      </Card>
+        </section>
+      </PageFrame>
     </AppShell>
   );
 }

@@ -187,12 +187,65 @@ export async function saveDocumentVersion(
   await conn.query(
     `UPDATE projects
      SET current_version_number = ?,
-         status = IF(status = 'published', 'published', 'ready'),
+         status = CASE WHEN status = 'published' THEN 'published' ELSE 'ready' END,
          updated_at = NOW(3)
      WHERE id = ?`,
     [versionNumber, a.projectId],
   );
   return { versionId, versionNumber, coalesced: false };
+}
+
+export interface PersistedProjectFiles {
+  versionId: number;
+  versionNumber: number;
+  framework: string | null;
+  files: Record<string, string>;
+}
+
+/**
+ * Load the framework source files stored for a project's newest version that has
+ * any (site.json and the raw AI response are platform-internal and excluded).
+ * Returns null when the project has no scaffolding yet, so callers can fall back
+ * to the rendered static export.
+ */
+export async function loadPersistedProjectFiles(
+  projectId: number,
+): Promise<PersistedProjectFiles | null> {
+  const [rows] = await getPool().query(
+    `SELECT pv.id AS version_id, pv.version_number, p.framework,
+            pf.file_path, pf.content
+     FROM project_versions pv
+     INNER JOIN projects p ON p.id = pv.project_id
+     INNER JOIN project_files pf ON pf.project_version_id = pv.id
+     WHERE pv.project_id = ?
+       AND pf.file_path <> ?
+       AND pf.file_path NOT LIKE ?
+     ORDER BY pv.version_number DESC, pf.file_path ASC`,
+    [projectId, SITE_FILE, "generation/%"],
+  );
+  const all = rows as Array<{
+    version_id: number | string;
+    version_number: number | string;
+    framework: string | null;
+    file_path: string;
+    content: string;
+  }>;
+  if (!all.length) return null;
+
+  // Only the newest version that carries source files is exported.
+  const newest = Number(all[0].version_number);
+  const files: Record<string, string> = {};
+  for (const row of all) {
+    if (Number(row.version_number) !== newest) continue;
+    files[row.file_path] = String(row.content);
+  }
+
+  return {
+    versionId: Number(all[0].version_id),
+    versionNumber: newest,
+    framework: all[0].framework ?? null,
+    files,
+  };
 }
 
 export const issuesForClient = (issues: Issue[], limit = 50) => issues.slice(0, limit);

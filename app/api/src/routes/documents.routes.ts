@@ -25,6 +25,7 @@ import {
   getProjectBySlug,
   issuesForClient,
   loadDocument,
+  loadPersistedProjectFiles,
   saveDocumentVersion,
   sha256,
   withTransaction,
@@ -223,10 +224,33 @@ router.get("/:slug/export", async (req: Request, res: Response, next: NextFuncti
   try {
     const ctx = await projectFor(req, res);
     if (!ctx) return;
+
+    // Prefer the real source project stored with the version (Next.js / React /
+    // static / Node files scaffolded by the generation workflow). Fall back to
+    // the rendered HTML export for projects generated before scaffolding existed.
+    const persisted = await loadPersistedProjectFiles(ctx.project.id);
+    if (persisted && Object.keys(persisted.files).length > 0) {
+      return res.json({
+        data: {
+          versionNumber: persisted.versionNumber,
+          framework: persisted.framework,
+          source: "project",
+          files: persisted.files,
+        },
+      });
+    }
+
     const stored = await loadDocument(ctx.project.id);
     if (!stored) return sendError(req, res, 404, "NO_DOCUMENT", "No document for this project.");
     const formEndpoint = typeof req.query.formEndpoint === "string" ? req.query.formEndpoint : undefined;
-    res.json({ data: { versionNumber: stored.versionNumber, files: exportSite(stored.document, { formEndpoint }) } });
+    res.json({
+      data: {
+        versionNumber: stored.versionNumber,
+        framework: null,
+        source: "static-export",
+        files: exportSite(stored.document, { formEndpoint }),
+      },
+    });
   } catch (err) {
     next(err);
   }

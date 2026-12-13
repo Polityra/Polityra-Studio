@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { History, Loader2 } from "lucide-react";
 import { AppShell, type NavItem } from "@/components/layout/app-shell";
-import { PageHeader } from "@/components/layout/types";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { EmptyPanel, PageFrame, PANEL } from "@/components/layout/page-hero";
+import { useSessionUser } from "@/lib/use-session-user";
 
 const sidebarItems: NavItem[] = [
   { label: "Dashboard", href: "/dashboard/customer" },
@@ -59,6 +60,7 @@ function formatDate(value?: string) {
 }
 
 export default function CustomerHistoryPage() {
+  const sessionUser = useSessionUser();
   const [activity, setActivity] = useState<ActivityLog[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -108,41 +110,28 @@ export default function CustomerHistoryPage() {
   }, []);
 
   return (
-    <AppShell
-      sidebarItems={sidebarItems}
-      user={{ name: "Customer", email: "" }}
-    >
-      <PageHeader
-        title="Activity history"
-        description="Track your recent actions."
-      />
-
-      <Card className="overflow-hidden shadow-panel">
-        <CardContent className="p-0">
-          {loading ? (
-            <div className="px-6 py-12 text-center text-sm text-muted">
-              Loading activity...
-            </div>
-          ) : error ? (
-            <div className="px-6 py-8 text-center">
-              <p className="text-sm text-danger">
-                {error}
-              </p>
-
-              <button
-                type="button"
-                onClick={() => window.location.reload()}
-                className="mt-3 text-sm font-medium text-cobalt underline underline-offset-4 hover:text-cobalt-700"
-              >
-                Try again
-              </button>
-            </div>
-          ) : activity.length === 0 ? (
-            <div className="px-6 py-12 text-center text-sm text-muted">
-              No activity has been recorded yet.
-            </div>
-          ) : (
-            <div className="divide-y divide-line">
+    <AppShell sidebarItems={sidebarItems} user={sessionUser} fullBleed>
+      <PageFrame eyebrow="Your timeline" icon={History} title="Activity history" description="Track your recent actions.">
+        {loading ? (
+          <div className={`${PANEL} flex items-center justify-center gap-2 p-16 text-sm text-muted`}>
+            <Loader2 className="h-4 w-4 animate-spin" />
+            Loading activity...
+          </div>
+        ) : error ? (
+          <div role="alert" className="rounded-3xl bg-danger-soft px-6 py-8 text-center">
+            <p className="text-sm text-danger">{error}</p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="mt-4 rounded-full bg-surface px-4 py-2 text-sm font-medium text-ink shadow-panel"
+            >
+              Try again
+            </button>
+          </div>
+        ) : activity.length === 0 ? (
+          <EmptyPanel icon={History} title="No activity yet" description="No activity has been recorded yet." />
+        ) : (
+            <div className={`${PANEL} divide-y divide-line overflow-hidden`}>
               {activity.map((log) => {
                 const type: ActivityType =
                   log.type && log.type in TYPE_BADGE
@@ -152,7 +141,7 @@ export default function CustomerHistoryPage() {
                 return (
                   <div
                     key={log.id}
-                    className="flex flex-col gap-2 px-6 py-4 sm:flex-row sm:items-center sm:gap-4"
+                    className="flex flex-col gap-2 px-6 py-5 transition-colors hover:bg-canvas sm:flex-row sm:items-center sm:gap-4"
                   >
                     <div className="shrink-0">
                       <Badge variant={TYPE_BADGE[type]}>
@@ -177,9 +166,8 @@ export default function CustomerHistoryPage() {
                 );
               })}
             </div>
-          )}
-        </CardContent>
-      </Card>
+        )}
+      </PageFrame>
     </AppShell>
   );
 }

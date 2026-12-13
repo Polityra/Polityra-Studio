@@ -5,14 +5,22 @@
 import "dotenv/config";
 import path from "node:path";
 
-const isSqlite = (process.env.DB_DRIVER ?? "mysql") === "sqlite";
+export type DbDriver = "sqlite" | "mysql" | "postgres";
+
+const rawDriver = (process.env.DB_DRIVER ?? "mysql").trim().toLowerCase();
+if (!["sqlite", "mysql", "postgres"].includes(rawDriver)) {
+  throw new Error(`Unsupported DB_DRIVER: "${rawDriver}". Use sqlite, mysql or postgres.`);
+}
+const dbDriver = rawDriver as DbDriver;
+const isSqlite = dbDriver === "sqlite";
+const isPostgres = dbDriver === "postgres";
 
 const REQUIRED = [
   "NODE_ENV",
   "PORT",
   "SESSION_SECRET",
   "AI_PROVIDER",
-  // MySQL connection settings are not needed in SQLite (desktop) mode.
+  // Server database settings are not needed in SQLite (desktop) mode.
   ...(isSqlite ? [] : ["DB_HOST", "DB_PORT", "DB_NAME", "DB_USER", "DB_PASSWORD"]),
 ];
 
@@ -86,30 +94,40 @@ export const config = {
   localMode: process.env.LOCAL_MODE === "1",
 
   db: {
-    driver: (isSqlite ? "sqlite" : "mysql") as "sqlite" | "mysql",
+    driver: dbDriver,
     sqlitePath:
       process.env.SQLITE_PATH ??
       path.join(process.env.DATA_DIR ?? process.cwd(), "cms.sqlite"),
     host: process.env.DB_HOST ?? "127.0.0.1",
-    port: Number(process.env.DB_PORT) || 3306,
-    database: process.env.DB_NAME ?? "ai_cms",
-    user: process.env.DB_USER ?? "ai_cms_app",
+    port: Number(process.env.DB_PORT) || (isPostgres ? 5432 : 3306),
+    database: process.env.DB_NAME ?? (isPostgres ? "postgres" : "ai_cms"),
+    user: process.env.DB_USER ?? (isPostgres ? "postgres" : "ai_cms_app"),
     // No default: a password must never be baked into source.
     password: process.env.DB_PASSWORD ?? "",
     connectionLimit: Number(process.env.DB_CONNECTION_LIMIT) || 10,
     connectTimeout: 10_000,
     timezone: "+00:00",
+    /** Postgres only. Supabase requires SSL; set DB_SSL=0 for a local Postgres. */
+    ssl: (process.env.DB_SSL ?? "1") !== "0",
   },
 
   sessionSecret: process.env.SESSION_SECRET?.trim() ?? "",
   corsOrigin: parseCorsOrigins(process.env.CORS_ORIGIN ?? "http://localhost:3000"),
 
+  // --- AI provider ---------------------------------------------------------
+  // Local development runs the small on-device model through Ollama. The whole
+  // generation workflow (modules/generation/workflow.ts) only talks to providers
+  // through the AIProvider interface, so upgrading later is a pure environment
+  // change: set AI_PROVIDER=anthropic (plus ANTHROPIC_API_KEY) and point
+  // ANTHROPIC_MODEL at the future Claude model (e.g. "claude-fable-5" once
+  // available). No workflow code changes are needed.
   aiProvider: (process.env.AI_PROVIDER ?? "ollama") as AiProviderName,
   ollamaBaseUrl: process.env.OLLAMA_BASE_URL ?? "http://127.0.0.1:11434",
   ollamaModel: process.env.OLLAMA_MODEL ?? "qwen3:14b",
   groqApiKey: process.env.GROQ_API_KEY ?? "",
   groqModel: process.env.GROQ_MODEL ?? "openai/gpt-oss-120b",
   anthropicApiKey: process.env.ANTHROPIC_API_KEY ?? "",
+  // Swap this (and AI_PROVIDER) when the bigger Claude model lands.
   anthropicModel: process.env.ANTHROPIC_MODEL ?? "claude-sonnet-4-20250514",
 
   // Free-tier OpenAI-compatible providers (check each provider's current model names).

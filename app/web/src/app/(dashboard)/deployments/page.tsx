@@ -11,17 +11,14 @@ import {
   Loader2,
   RefreshCw,
   ExternalLink,
+  X,
 } from "lucide-react";
 
 import { AppShell, type NavItem } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { PageHeader } from "@/components/layout/types";
-import {
-  Card,
-  CardContent,
-} from "@/components/ui/card";
+import { EmptyPanel, GLASS_PILL, PageFrame, PANEL } from "@/components/layout/page-hero";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const sidebarItems: NavItem[] = [
@@ -378,6 +375,8 @@ export default function DeploymentsPage() {
     });
   }, [deployments, filter, search]);
 
+
+  
   const displayName =
     user.displayName || user.email || "Account";
 
@@ -388,49 +387,62 @@ export default function DeploymentsPage() {
         name: displayName,
         email: user.email || "",
       }}
+      fullBleed
     >
-      <div className="flex flex-col gap-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <PageHeader
-            title="Deployments"
-            description="View build and deployment history for your projects."
-          />
-
+      <PageFrame
+        eyebrow="Build history"
+        icon={Rocket}
+        title="Deployments"
+        description="View build and deployment history for your projects."
+        actions={
           <Button
             variant="outline"
             size="sm"
             onClick={() => void loadDeployments()}
             disabled={loading}
-            className="gap-2"
+            className={`gap-2 px-4 ${GLASS_PILL}`}
           >
-            <RefreshCw
-              className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
-            />
+            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
             Refresh
           </Button>
-        </div>
-
-        <div className="mb-0 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="relative w-full max-w-sm">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-
+        }
+      >
+      <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="relative w-full sm:max-w-sm">
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
             <Input
-              placeholder="Search deployments or projects..."
+              aria-label="Search deployments"
+              placeholder="Search deployments..."
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              className="pl-9"
+              // 16px text on phones stops iOS from zooming in on focus.
+              className="h-12 w-full rounded-full bg-surface pl-11 pr-11 text-base shadow-panel sm:h-10 sm:text-sm"
             />
+            {search && (
+              <button
+                type="button"
+                onClick={() => setSearch("")}
+                aria-label="Clear search"
+                className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-muted hover:text-ink sm:h-7 sm:w-7"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
           </div>
 
-          <Tabs
-            value={filter}
-            onValueChange={(value) => setFilter(value as Filter)}
-          >
-            <TabsList>
-              <TabsTrigger value="all">All</TabsTrigger>
-              <TabsTrigger value="building">Building</TabsTrigger>
-              <TabsTrigger value="succeeded">Succeeded</TabsTrigger>
-              <TabsTrigger value="failed">Failed</TabsTrigger>
+          <Tabs value={filter} onValueChange={(value) => setFilter(value as Filter)} className="w-full sm:w-auto">
+            {/* Phones: four equal segments across the screen. Larger screens: compact pills. */}
+            <TabsList className="grid h-auto w-full grid-cols-4 gap-1 rounded-full border border-line bg-surface p-1 shadow-panel sm:inline-flex sm:h-10 sm:w-auto">
+              {(["all", "building", "succeeded", "failed"] as const).map((value) => (
+                <TabsTrigger
+                  key={value}
+                  value={value}
+                  className="h-10 min-w-0 justify-center rounded-full px-1 text-[13px] capitalize data-[state=active]:bg-ink data-[state=active]:text-white sm:h-8 sm:px-3.5"
+                >
+                  {value}
+                </TabsTrigger>
+              ))}
             </TabsList>
           </Tabs>
         </div>
@@ -438,7 +450,7 @@ export default function DeploymentsPage() {
         {error && (
           <div
             role="alert"
-            className="flex flex-col gap-3 rounded-xl bg-danger-soft p-4 text-sm text-danger"
+            className="flex flex-col gap-3 rounded-3xl bg-danger-soft p-6 text-sm text-danger"
           >
             <p className="font-medium">Could not load deployments</p>
             <p>{error}</p>
@@ -447,6 +459,7 @@ export default function DeploymentsPage() {
               <Button
                 size="sm"
                 variant="outline"
+                className="rounded-full"
                 onClick={() => void loadDeployments()}
                 disabled={loading}
               >
@@ -457,7 +470,7 @@ export default function DeploymentsPage() {
         )}
 
         {loading && deployments.length === 0 ? (
-          <div className="flex items-center justify-center gap-3 rounded-xl border border-line bg-surface p-12 text-sm text-muted">
+          <div className={`${PANEL} flex items-center justify-center gap-3 p-16 text-sm text-muted`}>
             <Loader2 className="h-5 w-5 animate-spin" />
             Loading deployments...
           </div>
@@ -481,11 +494,10 @@ export default function DeploymentsPage() {
               const log = getDeploymentLog(deployment);
 
               return (
-                <Card
+                <article
                   key={`${deployment.projectId ?? "project"}-${deployment.id}`}
-                  className="border-line shadow-panel"
+                  className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 shadow-panel transition-colors hover:border-line-strong sm:flex-row sm:items-center"
                 >
-                  <CardContent className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
                     <div
                       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
                         status === "building"
@@ -530,7 +542,7 @@ export default function DeploymentsPage() {
                         href={url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex max-w-full items-center gap-2 truncate text-sm text-ok hover:underline"
+                        className="inline-flex max-w-full items-center gap-2 self-start rounded-full bg-ok-soft px-3 py-1.5 text-xs font-medium text-ok hover:underline sm:self-center"
                       >
                         <span className="max-w-48 truncate">{url}</span>
                         <ExternalLink className="h-3.5 w-3.5 shrink-0" />
@@ -538,35 +550,27 @@ export default function DeploymentsPage() {
                     )}
 
                     {log && status === "building" && (
-                      <pre className="hidden max-w-[300px] whitespace-pre-wrap font-mono text-xs text-muted lg:block">
+                      <pre className="hidden max-h-24 max-w-[300px] overflow-auto whitespace-pre-wrap rounded-xl bg-night p-3 font-mono text-[11px] leading-5 text-white/70 lg:block">
                         {log}
                       </pre>
                     )}
-                  </CardContent>
-                </Card>
+                </article>
               );
             })}
           </div>
         )}
       </div>
+      </PageFrame>
     </AppShell>
   );
 }
 
 function EmptyState({ hasSearch }: { hasSearch: boolean }) {
   return (
-    <div className="rounded-xl border border-line bg-surface p-16 text-center shadow-panel">
-      <Rocket className="mx-auto mb-4 h-12 w-12 text-muted" />
-
-      <h3 className="mb-2 text-lg font-medium text-ink">
-        {hasSearch ? "No matching deployments" : "No deployments yet"}
-      </h3>
-
-      <p className="text-sm text-muted">
-        {hasSearch
-          ? "Try changing your search or status filter."
-          : "Deploy a project to see its status here."}
-      </p>
-    </div>
+    <EmptyPanel
+      icon={Rocket}
+      title={hasSearch ? "No matching deployments" : "No deployments yet"}
+      description={hasSearch ? "Try changing your search or status filter." : "Deploy a project to see its status here."}
+    />
   );
 }

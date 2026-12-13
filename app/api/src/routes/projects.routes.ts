@@ -4,6 +4,7 @@
 import { Router, Request, Response, NextFunction } from "express";
 import { getPool } from "../../lib/db";
 import { recordAuditLog } from "../../lib/audit-log";
+import { enqueueGenerationJob } from "../modules/generation/workflow";
 import {
   getPublicSiteUrl,
   isReservedSubdomain,
@@ -86,7 +87,7 @@ router.get("/", async (req: Request, res: Response, next: NextFunction) => {
         ...project,
         websiteUrl:
           project.status === "published" &&
-          typeof project.platform_subdomain === "string"
+            typeof project.platform_subdomain === "string"
             ? getPublicSiteUrl(project.platform_subdomain)
             : null,
       })),
@@ -202,7 +203,7 @@ router.post("/", async (req: Request, res: Response, next: NextFunction) => {
 
     connection = await pool.getConnection();
     const [lockRows] = await connection.query(
-      "SELECT GET_LOCK('cms-project-hostnames', 10) AS acquired",
+      "SELECT CASE WHEN pg_try_advisory_lock(727001) THEN 1 ELSE 0 END AS acquired",
     );
     if (Number((lockRows as Array<{ acquired: number | null }>)[0]?.acquired) !== 1) {
       return res.status(503).json({
@@ -273,6 +274,22 @@ router.post("/", async (req: Request, res: Response, next: NextFunction) => {
       metadata: { framework },
     });
 
+    // The workflow starts by itself: the prompt that created the project is
+    // immediately queued for AI generation, which scaffolds the chosen
+    // framework (e.g. a Next.js project with its pages) into project_files.
+    let generationJobId: number | null = null;
+    try {
+      generationJobId = await enqueueGenerationJob({
+        projectId,
+        userId,
+        prompt,
+        request: req,
+      });
+    } catch (workflowError) {
+      // The project exists; a job-queue hiccup must not fail the creation.
+      console.error("[Projects] Could not queue the generation workflow:", workflowError);
+    }
+
     return res.status(201).json({
       data: {
         id: projectId,
@@ -284,6 +301,7 @@ router.post("/", async (req: Request, res: Response, next: NextFunction) => {
         framework,
         status: "draft",
         current_version_number: 1,
+        generationJobId,
         project: {
           id: projectId,
           name,

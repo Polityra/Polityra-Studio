@@ -39,11 +39,8 @@ router.get(
         `SELECT COALESCE(SUM(amount_minor), 0) AS total
          FROM payments
          WHERE status = 'succeeded'
-           AND paid_at >= DATE_FORMAT(CURRENT_DATE, '%Y-%m-01')
-           AND paid_at < DATE_FORMAT(
-             CURRENT_DATE + INTERVAL 1 MONTH,
-             '%Y-%m-01'
-           )`,
+           AND paid_at >= date_trunc('month', CURRENT_DATE)
+           AND paid_at <  date_trunc('month', CURRENT_DATE) + INTERVAL '1 month'`,
       );
 
       const count = (rows: unknown): number => {

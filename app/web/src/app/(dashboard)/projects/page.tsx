@@ -10,20 +10,15 @@ import {
   LayoutGrid,
   List,
   RefreshCw,
+  ArrowUpRight,
 } from "lucide-react";
 
 import { AppShell, type NavItem } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { PageHeader } from "@/components/layout/types";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { EmptyPanel, GLASS_PILL, PageFrame, PANEL, PRIMARY_PILL } from "@/components/layout/page-hero";
+import { useSessionUser } from "@/lib/use-session-user";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const sidebarItems: NavItem[] = [
@@ -163,6 +158,7 @@ function formatDate(value: string | null): string {
 }
 
 export default function ProjectsPage() {
+  const sessionUser = useSessionUser();
   const [view, setView] = useState<"grid" | "list">("grid");
   const [search, setSearch] = useState("");
   const [projects, setProjects] = useState<Project[]>([]);
@@ -229,236 +225,200 @@ export default function ProjectsPage() {
   }, [projects, search]);
 
   return (
-    <AppShell
-      sidebarItems={sidebarItems}
-      user={{ name: "My account", email: "" }}
-    >
-      <PageHeader
+    <AppShell sidebarItems={sidebarItems} user={sessionUser} fullBleed>
+      <PageFrame
+        eyebrow="Your workspace"
+        icon={FolderGit2}
         title="Projects"
         description="Manage and monitor your generated websites."
-        action={
-          <Link href="/projects/new">
-            <Button size="sm" className="gap-2">
-              <Plus className="h-4 w-4" />
+        actions={
+          <Button asChild size="sm" className={`gap-2 ${PRIMARY_PILL}`}>
+            <Link href="/dashboard/customer">
+              <Plus className="h-4 w-4" aria-hidden="true" />
               New project
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         }
-      />
+      >
+        <div className="mb-6 flex flex-wrap items-center gap-3">
+          <div className="relative min-w-52 max-w-sm flex-1">
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+            <Input
+              aria-label="Search projects"
+              placeholder="Search projects..."
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              className="h-10 rounded-full bg-surface pl-10 shadow-panel"
+            />
+          </div>
 
-      <div className="mb-6 flex flex-wrap items-center gap-3">
-        <div className="relative max-w-sm flex-1">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-          <Input
-            placeholder="Search projects..."
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            className="pl-9"
-          />
-        </div>
-
-        <Button
-          type="button"
-          variant="outline"
-          size="icon"
-          onClick={() => void loadProjects()}
-          disabled={loading}
-          aria-label="Refresh projects"
-          title="Refresh projects"
-          className="text-muted hover:text-ink"
-        >
-          <RefreshCw
-            className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
-          />
-        </Button>
-
-        <Tabs
-          value={view}
-          onValueChange={(value) => {
-            if (value === "grid" || value === "list") setView(value);
-          }}
-        >
-          <TabsList>
-            <TabsTrigger value="grid" aria-label="Grid view">
-              <LayoutGrid className="h-4 w-4" />
-            </TabsTrigger>
-            <TabsTrigger value="list" aria-label="List view">
-              <List className="h-4 w-4" />
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
-      </div>
-
-      {loading ? (
-        <div className="rounded-xl border border-line bg-surface p-12 text-center shadow-panel">
-          <RefreshCw className="mx-auto mb-3 h-6 w-6 animate-spin text-muted" />
-          <p className="text-sm text-muted">
-            Loading your projects...
-          </p>
-        </div>
-      ) : error ? (
-        <div
-          role="alert"
-          className="rounded-xl bg-danger-soft p-6"
-        >
-          <h3 className="font-medium text-danger">
-            Could not load projects
-          </h3>
-          <p className="mt-2 text-sm text-danger">
-            {error}
-          </p>
           <Button
             type="button"
             variant="outline"
-            className="mt-4"
+            size="icon"
             onClick={() => void loadProjects()}
+            disabled={loading}
+            aria-label="Refresh projects"
+            title="Refresh projects"
+            className={`ml-auto h-10 w-10 ${GLASS_PILL}`}
           >
-            Try again
+            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
           </Button>
-        </div>
-      ) : filtered.length === 0 ? (
-        <EmptyProjects search={search} />
-      ) : (
-        <div
-          className={
-            view === "grid"
-              ? "grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
-              : "space-y-3"
-          }
-        >
-          {filtered.map((project) =>
-            view === "grid" ? (
-              <ProjectCardGrid key={project.id} project={project} />
-            ) : (
-              <ProjectCardList key={project.id} project={project} />
-            ),
-          )}
-        </div>
-      )}
 
-      {!loading && !error && projects.length > 0 && (
-        <p className="mt-5 text-xs text-muted">
-          Showing {filtered.length} of {projects.length} projects
-        </p>
-      )}
+          <Tabs
+            value={view}
+            onValueChange={(value) => {
+              if (value === "grid" || value === "list") setView(value);
+            }}
+          >
+            <TabsList className="h-10 rounded-full border border-line bg-surface p-1">
+              <TabsTrigger value="grid" aria-label="Grid view" className="rounded-full data-[state=active]:bg-ink data-[state=active]:text-white">
+                <LayoutGrid className="h-4 w-4" />
+              </TabsTrigger>
+              <TabsTrigger value="list" aria-label="List view" className="rounded-full data-[state=active]:bg-ink data-[state=active]:text-white">
+                <List className="h-4 w-4" />
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
+        </div>
+
+        {loading ? (
+          <div className={`${PANEL} p-16 text-center`}>
+            <RefreshCw className="mx-auto mb-3 h-6 w-6 animate-spin text-cobalt" />
+            <p className="text-sm text-muted">Loading your projects...</p>
+          </div>
+        ) : error ? (
+          <div role="alert" className="rounded-3xl bg-danger-soft p-6">
+            <h3 className="font-medium text-danger">Could not load projects</h3>
+            <p className="mt-2 text-sm text-danger">{error}</p>
+            <Button type="button" variant="outline" className="mt-4 rounded-full" onClick={() => void loadProjects()}>
+              Try again
+            </Button>
+          </div>
+        ) : filtered.length === 0 ? (
+          <EmptyProjects search={search} />
+        ) : (
+          <div className={view === "grid" ? "grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" : "space-y-3"}>
+            {filtered.map((project) =>
+              view === "grid" ? (
+                <ProjectCardGrid key={project.id} project={project} />
+              ) : (
+                <ProjectCardList key={project.id} project={project} />
+              ),
+            )}
+          </div>
+        )}
+
+        {!loading && !error && projects.length > 0 && (
+          <p className="mt-6 text-center text-xs text-muted">
+            Showing {filtered.length} of {projects.length} projects
+          </p>
+        )}
+      </PageFrame>
     </AppShell>
   );
 }
 
 function EmptyProjects({ search }: { search: string }) {
   return (
-    <div className="rounded-xl border border-line bg-surface p-16 text-center shadow-panel">
-      <FolderGit2 className="mx-auto mb-4 h-12 w-12 text-muted" />
-
-      <h3 className="mb-2 text-lg font-medium text-ink">
-        {search ? "No matching projects" : "No projects yet"}
-      </h3>
-
-      <p className="mx-auto mb-6 max-w-sm text-sm text-muted">
-        {search
-          ? "Try a different search term."
-          : "Create your first project and generate a website with AI."}
-      </p>
-
-      {!search && (
-        <Link href="/projects/new">
-          <Button>Create project</Button>
-        </Link>
-      )}
-    </div>
+    <EmptyPanel
+      icon={FolderGit2}
+      title={search ? "No matching projects" : "No projects yet"}
+      description={search ? "Try a different search term." : "Create your first project and generate a website with AI."}
+      action={
+        search ? undefined : (
+          <Button asChild className={PRIMARY_PILL}>
+            <Link href="/projects/new">Create project</Link>
+          </Button>
+        )
+      }
+    />
   );
 }
 
 function ProjectCardGrid({ project }: { project: Project }) {
-  const badge =
-    STATUS_BADGE[project.status] ?? STATUS_BADGE.draft;
+  const badge = STATUS_BADGE[project.status] ?? STATUS_BADGE.draft;
 
   return (
-      <Card className="h-full shadow-panel transition-all hover:-translate-y-0.5 hover:border-cobalt/40 hover:shadow-composer">
-        <CardHeader className="pb-3">
-          <div className="flex items-start justify-between gap-2">
-            <CardTitle className="flex-1 truncate text-base hover:text-cobalt">
-              <Link href={`/editor/${encodeURIComponent(project.slug)}`}>
+    <article className={`${PANEL} group relative flex h-full flex-col overflow-hidden p-2 transition-all hover:-translate-y-0.5 hover:border-cobalt/40 hover:shadow-composer`}>
+      {/* Decorative thumbnail in the brand colours */}
+      <div
+        aria-hidden="true"
+        className="flex h-32 items-end justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-cobalt-100 via-cobalt-50 to-lime-soft px-6 pt-5"
+      >
+        <div className="h-full w-full rounded-t-xl border border-line bg-surface/90 p-3 shadow-panel transition-transform duration-300 group-hover:-translate-y-1">
+          <div className="h-1.5 w-10 rounded-full bg-cobalt/70" />
+          <div className="mt-3 h-2 w-3/4 rounded-full bg-line" />
+          <div className="mt-2 h-2 w-1/2 rounded-full bg-line" />
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col px-4 pb-3 pt-4">
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="min-w-0 flex-1 truncate text-lg font-semibold tracking-tight text-ink">
+            <Link href={`/editor/${encodeURIComponent(project.slug)}`} className="after:absolute after:inset-0 group-hover:text-cobalt">
               {project.name}
-              </Link>
-            </CardTitle>
-            <Badge variant={badge.variant as never}>
-              {badge.label}
-            </Badge>
-          </div>
-        </CardHeader>
-
-        <CardContent>
-          <CardDescription className="mb-3 line-clamp-2 text-xs">
-            {project.description || "No description provided."}
-          </CardDescription>
-
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-            <span>
-              {project.framework}
-              {project.version > 0 ? ` · v${project.version}` : ""}
-            </span>
-
-            {project.websiteUrl && (
-              <a
-                href={project.websiteUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(event) => event.stopPropagation()}
-                className="break-all text-ok hover:underline"
-              >
-                Visit site
-              </a>
-            )}
-          </div>
-
-          <p className="mt-3 text-xs text-muted">
-            Updated {formatDate(project.updatedAt)}
-          </p>
-        </CardContent>
-      </Card>
-  );
-}
-
-function ProjectCardList({ project }: { project: Project }) {
-  const badge =
-    STATUS_BADGE[project.status] ?? STATUS_BADGE.draft;
-
-  return (
-      <div className="flex flex-wrap items-center gap-4 rounded-lg border border-line bg-surface px-4 py-3 transition-colors hover:border-cobalt/30 hover:bg-canvas">
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-medium text-ink hover:text-cobalt">
-            <Link href={`/editor/${encodeURIComponent(project.slug)}`}>
-            {project.name}
             </Link>
-          </p>
-          <p className="truncate text-xs text-muted">
-            {project.description || "No description provided."}
-          </p>
+          </h3>
+          <Badge variant={badge.variant as never}>{badge.label}</Badge>
+        </div>
+
+        <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted">{project.description || "No description provided."}</p>
+
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4 text-xs text-muted">
+          <span>
+            {project.framework}
+            {project.version > 0 ? ` · v${project.version}` : ""} · {formatDate(project.updatedAt)}
+          </span>
           {project.websiteUrl && (
             <a
               href={project.websiteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 inline-block break-all text-xs text-ok hover:underline"
+              className="relative z-10 inline-flex items-center gap-1 rounded-full bg-ok-soft px-2.5 py-1 font-medium text-ok"
             >
-              Visit published site
+              Visit site <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
             </a>
           )}
         </div>
-
-        <Badge variant={badge.variant as never}>
-          {badge.label}
-        </Badge>
-
-        <span className="hidden text-xs text-muted sm:block">
-          {project.framework}
-          {project.version > 0 ? ` · v${project.version}` : ""}
-        </span>
-
-        <span className="hidden text-xs text-muted sm:block">
-          {formatDate(project.updatedAt)}
-        </span>
       </div>
+    </article>
+  );
+}
+
+function ProjectCardList({ project }: { project: Project }) {
+  const badge = STATUS_BADGE[project.status] ?? STATUS_BADGE.draft;
+
+  return (
+    <article className="group relative flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-surface px-5 py-4 shadow-panel transition-colors hover:border-cobalt/40">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cobalt-50 text-cobalt">
+        <FolderGit2 className="h-4 w-4" aria-hidden="true" />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-sm font-semibold text-ink">
+          <Link href={`/editor/${encodeURIComponent(project.slug)}`} className="after:absolute after:inset-0 group-hover:text-cobalt">
+            {project.name}
+          </Link>
+        </p>
+        <p className="truncate text-xs text-muted">{project.description || "No description provided."}</p>
+        {project.websiteUrl && (
+          <a
+            href={project.websiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative z-10 mt-1 inline-block break-all text-xs text-ok hover:underline"
+          >
+            Visit published site
+          </a>
+        )}
+      </div>
+
+      <Badge variant={badge.variant as never}>{badge.label}</Badge>
+      <span className="hidden text-xs text-muted sm:block">
+        {project.framework}
+        {project.version > 0 ? ` · v${project.version}` : ""}
+      </span>
+      <span className="hidden text-xs text-muted sm:block">{formatDate(project.updatedAt)}</span>
+    </article>
   );
 }

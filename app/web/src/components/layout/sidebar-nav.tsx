@@ -162,7 +162,7 @@ export function SidebarNav({
       if (!response.ok) {
         throw new Error(
           result?.error?.message ||
-            "Failed to sign out. Please try again.",
+          "Failed to sign out. Please try again.",
         );
       }
 
@@ -230,7 +230,7 @@ export function SidebarNav({
       {/* Quick action */}
       <div className="mx-3 mt-3 shrink-0">
         <Link
-          href="/projects/new"
+          href="/dashboard/customer"
           onClick={onNavigate}
           className="flex h-9 w-full items-center justify-center gap-2 rounded-xl bg-cobalt text-[13px] font-medium text-white transition-colors hover:bg-cobalt-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
         >
@@ -276,6 +276,7 @@ export function SidebarNav({
         })}
       </nav>
 
+
       {/* Account footer */}
       <div className="shrink-0 px-3 pb-3">
         {logoutError && (
@@ -293,8 +294,12 @@ export function SidebarNav({
           className="mb-2 flex items-center gap-3 rounded-xl border border-line bg-canvas p-3 transition-colors hover:border-line-strong"
         >
           <div className="min-w-0 flex-1">
-            <p className="text-[13px] font-semibold text-ink">Upgrade to plan</p>
-            <p className="mt-0.5 text-[11px] text-muted">Unlock more features</p>
+            <p className="text-[13px] font-semibold text-ink">
+              Upgrade to plan
+            </p>
+            <p className="mt-0.5 text-[11px] text-muted">
+              Unlock more features
+            </p>
           </div>
 
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cobalt-50 text-cobalt">
@@ -302,15 +307,38 @@ export function SidebarNav({
           </div>
         </Link>
 
-        <div className="flex items-center justify-between rounded-xl px-1 py-1">
-          <Avatar src={null} alt={resolvedUser?.name ?? "Account"} />
+        {/* Profile and logout */}
+        <div className="flex items-center gap-2 rounded-xl border border-line bg-canvas p-2">
+          <Link
+            href={profileHref ?? "/billing"}
+            onClick={(event) => {
+              onNavigate?.();
+              if (!profileHref) event.preventDefault();
+            }}
+            className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-1 py-1 transition-colors hover:bg-ink/[0.04]"
+          >
+            <Avatar
+              src={null}
+              alt={resolvedUser?.name ?? "Account"}
+            />
+
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[12px] font-medium text-ink">
+                {resolvedUser?.name ?? "Loading account..."}
+              </p>
+              <p className="truncate text-[10px] text-muted">
+                {resolvedUser?.email ?? ""}
+              </p>
+            </div>
+          </Link>
 
           <button
             type="button"
             aria-label={loggingOut ? "Signing out..." : "Sign out"}
+            title="Sign out"
             onClick={handleLogout}
             disabled={loggingOut}
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-danger-soft hover:text-danger disabled:opacity-50"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-danger-soft hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger disabled:opacity-50"
           >
             {loggingOut ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -320,6 +348,7 @@ export function SidebarNav({
           </button>
         </div>
       </div>
+
     </aside>
   );
 }

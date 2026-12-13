@@ -92,7 +92,7 @@ function getDisplayName(user: DashboardUser): string {
 }
 
 const QUICK_LINKS = [
-  { label: "New project", href: "/projects/new", icon: Plus },
+  { label: "New project", href: "", icon: Plus },
   { label: "Your projects", href: "/projects", icon: FolderGit2 },
   { label: "Deployments", href: "/deployments", icon: Rocket },
   { label: "Domains", href: "/domains", icon: Globe },

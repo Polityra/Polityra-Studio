@@ -34,6 +34,19 @@ interface PromptComposerProps {
   id?: string;
   /** Render on a dark surface. */
   onDark?: boolean;
+  /**
+   * Pass these to reuse the composer for something other than creating a
+   * project (e.g. editing in the editor). With `onSubmit` set, the text is
+   * controlled by the caller and the build-mode menu is hidden.
+   */
+  value?: string;
+  onValueChange?: (value: string) => void;
+  onSubmit?: (prompt: string) => void;
+  busy?: boolean;
+  busyMessage?: string;
+  errorMessage?: string;
+  disabled?: boolean;
+  submitLabel?: string;
 }
 
 export function PromptComposer({
@@ -44,13 +57,26 @@ export function PromptComposer({
   className,
   id = "prompt-composer",
   onDark = false,
+  value,
+  onValueChange,
+  onSubmit,
+  busy = false,
+  busyMessage = "Generating your new version…",
+  errorMessage = "",
+  disabled = false,
+  submitLabel,
 }: PromptComposerProps) {
   const router = useRouter();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const [prompt, setPrompt] = useState("");
+  const [ownPrompt, setOwnPrompt] = useState("");
+  const external = Boolean(onSubmit);
+  const prompt = external ? (value ?? "") : ownPrompt;
+  const setPrompt = external ? (next: string) => onValueChange?.(next) : setOwnPrompt;
   const [framework, setFramework] = useState<string>("nextjs");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [creating, setLoading] = useState(false);
+  const [ownError, setError] = useState("");
+  const loading = creating || busy;
+  const error = errorMessage || ownError;
   const [restored, setRestored] = useState(false);
 
   useEffect(() => {
@@ -59,7 +85,7 @@ export function PromptComposer({
     if (draft) {
       // Restoring client-only storage after mount is the intended use of this effect.
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setPrompt(draft.prompt);
+      setOwnPrompt(draft.prompt);
       setFramework(draft.framework);
       setRestored(true);
     }
@@ -77,7 +103,12 @@ export function PromptComposer({
   const trimmed = prompt.trim();
 
   async function submit() {
-    if (loading) return;
+    if (loading || disabled) return;
+
+    if (onSubmit) {
+      if (trimmed) onSubmit(trimmed);
+      return;
+    }
 
     if (trimmed.length < MIN_LENGTH) {
       setError("Add a little more detail so the first draft has something to work with.");
@@ -126,8 +157,16 @@ export function PromptComposer({
       }
 
       const projectId = result?.data?.project?.id ?? result?.data?.projectId ?? result?.data?.id;
+      const generationJobId = result?.data?.generationJobId;
       clearDraft();
-      router.push(projectId != null ? `/editor/${encodeURIComponent(String(projectId))}` : "/dashboard/customer");
+      if (projectId != null) {
+        // The API queued the generation workflow automatically; hand the job id
+        // to the editor so it can show live progress while the project builds.
+        const query = generationJobId != null ? `?job=${encodeURIComponent(String(generationJobId))}` : "";
+        router.push(`/editor/${encodeURIComponent(String(projectId))}${query}`);
+      } else {
+        router.push("/dashboard/customer");
+      }
       router.refresh();
     } catch {
       setError("Could not reach the server. Check your connection and try again.");
@@ -161,7 +200,7 @@ export function PromptComposer({
           id={id}
           value={prompt}
           rows={hero ? 3 : 2}
-          maxLength={MAX_LENGTH + 200}
+          maxLength={external ? undefined : MAX_LENGTH + 200}
           disabled={loading}
           placeholder={placeholder}
           aria-invalid={Boolean(error) || undefined}
@@ -183,6 +222,9 @@ export function PromptComposer({
         />
 
         <div className="mt-1 flex items-center justify-between gap-3">
+          {external ? (
+            <span className="px-2 text-[13px] text-muted">Changes create a new version</span>
+          ) : (
           <DropdownMenu>
             <DropdownMenuTrigger
               disabled={loading}
@@ -209,11 +251,12 @@ export function PromptComposer({
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
+          )}
 
           <button
             type="submit"
-            disabled={loading || trimmed.length === 0}
-            aria-label="Create project"
+            disabled={loading || disabled || trimmed.length === 0}
+            aria-label={submitLabel ?? "Create project"}
             className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-cobalt text-white transition-colors hover:bg-cobalt-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 disabled:bg-ink/10 disabled:text-muted"
           >
             {loading ? (
@@ -236,7 +279,7 @@ export function PromptComposer({
             {error}
           </p>
         ) : loading ? (
-          <p className={cn(onDark ? "text-white/70" : "text-muted")}>Creating your project…</p>
+          <p className={cn(onDark ? "text-white/70" : "text-muted")}>{busy ? busyMessage : "Creating your project…"}</p>
         ) : restored ? (
           <p className="text-muted">Welcome back. Your idea is ready to build.</p>
         ) : null}

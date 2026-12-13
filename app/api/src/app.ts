@@ -24,7 +24,8 @@ import customerRoutes from "./routes/customer.routes";
 import { servePublicSite } from "./routes/public-sites.routes";
 import session from "express-session";
 import { csrfProtection } from "./middleware/csrf";
-
+import connectPgSimple from "connect-pg-simple";
+import { Pool } from "pg";
 
 const app = express();
 app.set("trust proxy", 1);
@@ -45,9 +46,30 @@ app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
 
 
+// Shared session store: in-memory sessions don't survive across serverless instances.
+const PgStore = connectPgSimple(session);
+const sessionStore =
+  config.db.driver === "postgres"
+    ? new PgStore({
+        pool: new Pool({
+          host: config.db.host,
+          port: config.db.port,
+          database: config.db.database,
+          user: config.db.user,
+          password: config.db.password,
+          max: 2, // keep small: every serverless instance holds its own pool
+          ssl: config.db.ssl ? { rejectUnauthorized: false } : false,
+        }),
+        tableName: "user_sessions",
+        createTableIfMissing: false,
+        pruneSessionInterval: false, // no background timers on serverless
+      })
+    : undefined; // sqlite/mysql dev keeps the default store
+
 // Session middleware — must be before authentication routes
 app.use(
   session({
+    store: sessionStore,
     name: "maatix.sid",
     secret: config.sessionSecret,
     resave: false,

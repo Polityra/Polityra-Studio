@@ -1,18 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AppShell, type NavItem } from "@/components/layout/app-shell";
+import { AppShell } from "@/components/layout/app-shell";
+import { useAdminNavItems } from "@/components/layout/use-nav-items";
 import { PageHeader } from "@/components/layout/types";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-
-const sidebarItems: NavItem[] = [
-  { label: "Overview", href: "/dashboard/admin" },
-  { label: "Users", href: "/admin/users" },
-  { label: "Projects", href: "/admin/projects" },
-  { label: "Audit Log", href: "/profile/admin/history" },
-  { label: "Settings", href: "/profile/admin/settings" },
-];
+import { useLocale, useTexts } from "@/lib/i18n/provider";
 
 interface AuditLog {
   id: number | string;
@@ -31,14 +25,14 @@ interface ActivityResponse {
   };
 }
 
-function formatDate(value: string) {
+function formatDate(value: string, locale: string) {
   const date = new Date(value);
 
   if (Number.isNaN(date.getTime())) {
     return value || "—";
   }
 
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat(locale, {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -48,6 +42,10 @@ function formatDate(value: string) {
 }
 
 export default function AdminHistoryPage() {
+  const t = useTexts();
+  const locale = useLocale();
+  const sidebarItems = useAdminNavItems();
+
   const [logs, setLogs] = useState<AuditLog[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -71,7 +69,7 @@ export default function AdminHistoryPage() {
 
         if (!response.ok) {
           throw new Error(
-            result.error?.message ?? "Failed to load audit logs.",
+            result.error?.message ?? t.dash.adminHistory.loadFailed,
           );
         }
 
@@ -84,7 +82,7 @@ export default function AdminHistoryPage() {
         setError(
           err instanceof Error
             ? err.message
-            : "An unexpected error occurred.",
+            : t.dash.adminHistory.loadFailed,
         );
       } finally {
         if (!controller.signal.aborted) {
@@ -96,7 +94,7 @@ export default function AdminHistoryPage() {
     void loadActivity();
 
     return () => controller.abort();
-  }, []);
+  }, [t]);
 
   return (
     <AppShell
@@ -104,15 +102,15 @@ export default function AdminHistoryPage() {
       user={{ name: "Admin", email: "admin@cms.app" }}
     >
       <PageHeader
-        title="Audit log"
-        description="Platform-wide activity audit trail."
+        title={t.dash.adminHistory.title}
+        description={t.dash.adminHistory.description}
       />
 
       <Card className="overflow-hidden shadow-panel">
         <CardContent className="p-0">
           {loading ? (
             <div className="px-6 py-12 text-center text-sm text-muted">
-              Loading audit logs...
+              {t.dash.adminHistory.loading}
             </div>
           ) : error ? (
             <div className="px-6 py-8 text-center">
@@ -125,12 +123,12 @@ export default function AdminHistoryPage() {
                 onClick={() => window.location.reload()}
                 className="mt-3 text-sm font-medium text-cobalt underline underline-offset-4 hover:text-cobalt-700"
               >
-                Try again
+                {t.dash.common.tryAgain}
               </button>
             </div>
           ) : logs.length === 0 ? (
             <div className="px-6 py-12 text-center text-sm text-muted">
-              No activity has been recorded yet.
+              {t.dash.adminHistory.empty}
             </div>
           ) : (
             <div className="divide-y divide-line">
@@ -141,12 +139,12 @@ export default function AdminHistoryPage() {
                 >
                   <div className="shrink-0">
                     <Badge variant="secondary">
-                      {log.action || "Activity"}
+                      {log.action || t.dash.adminHistory.activityFallback}
                     </Badge>
                   </div>
 
                   <span className="min-w-0 flex-1 break-all text-sm text-ink/80">
-                    {log.actor || "Unknown actor"}
+                    {log.actor || t.dash.adminHistory.unknownActor}
                   </span>
 
                   <span className="break-all font-mono text-xs text-muted">
@@ -156,7 +154,7 @@ export default function AdminHistoryPage() {
                   </span>
 
                   <span className="shrink-0 text-xs text-muted">
-                    {formatDate(log.createdAt)}
+                    {formatDate(log.createdAt, locale)}
                   </span>
                 </div>
               ))}

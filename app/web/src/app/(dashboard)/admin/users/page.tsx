@@ -1,20 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AppShell, type NavItem } from "@/components/layout/app-shell";
+import { AppShell } from "@/components/layout/app-shell";
+import { useAdminNavItems } from "@/components/layout/use-nav-items";
 import { PageHeader } from "@/components/layout/types";
 import {
   Card,
   CardContent,
 } from "@/components/ui/card";
-
-const sidebarItems: NavItem[] = [
-  { label: "Overview", href: "/dashboard/admin" },
-  { label: "Users", href: "/admin/users" },
-  { label: "Projects", href: "/admin/projects" },
-  { label: "Audit Log", href: "/profile/admin/history" },
-  { label: "Settings", href: "/profile/admin/settings" },
-];
+import { useLocale, useTexts } from "@/lib/i18n/provider";
 
 interface AdminUser {
   id: number | string;
@@ -33,14 +27,14 @@ interface ApiResponse {
   };
 }
 
-function formatDate(date: string) {
+function formatDate(date: string, locale: string) {
   const parsed = new Date(date);
 
   if (Number.isNaN(parsed.getTime())) {
     return "—";
   }
 
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat(locale, {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -48,6 +42,10 @@ function formatDate(date: string) {
 }
 
 export default function AdminUsersPage() {
+  const t = useTexts();
+  const locale = useLocale();
+  const sidebarItems = useAdminNavItems();
+
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -71,7 +69,7 @@ export default function AdminUsersPage() {
 
         if (!response.ok) {
           throw new Error(
-            result.error?.message ?? "Failed to load users.",
+            result.error?.message ?? t.dash.users.loadFailed,
           );
         }
 
@@ -84,7 +82,7 @@ export default function AdminUsersPage() {
         setError(
           err instanceof Error
             ? err.message
-            : "An unexpected error occurred.",
+            : t.dash.users.loadUnexpected,
         );
       } finally {
         if (!controller.signal.aborted) {
@@ -96,7 +94,7 @@ export default function AdminUsersPage() {
     void loadUsers();
 
     return () => controller.abort();
-  }, []);
+  }, [t]);
 
   return (
     <AppShell
@@ -104,15 +102,15 @@ export default function AdminUsersPage() {
       user={{ name: "Admin", email: "admin@cms.app" }}
     >
       <PageHeader
-        title="Users"
-        description="Manage platform users."
+        title={t.dash.users.title}
+        description={t.dash.users.description}
       />
 
       <Card className="overflow-hidden shadow-panel">
         <CardContent className="p-0">
           {loading ? (
             <div className="px-6 py-12 text-center text-sm text-muted">
-              Loading users...
+              {t.dash.users.loading}
             </div>
           ) : error ? (
             <div className="px-6 py-8 text-center">
@@ -124,12 +122,12 @@ export default function AdminUsersPage() {
                 onClick={() => window.location.reload()}
                 className="mt-3 text-sm font-medium text-cobalt underline underline-offset-4 hover:text-cobalt-700"
               >
-                Try again
+                {t.dash.common.tryAgain}
               </button>
             </div>
           ) : users.length === 0 ? (
             <div className="px-6 py-12 text-center text-sm text-muted">
-              No users found.
+              {t.dash.users.empty}
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -137,19 +135,19 @@ export default function AdminUsersPage() {
                 <thead>
                   <tr className="border-b border-line bg-canvas">
                     <th className="px-6 py-3 text-left font-semibold text-ink">
-                      Name
+                      {t.dash.users.nameHeader}
                     </th>
                     <th className="px-6 py-3 text-left font-semibold text-ink">
-                      Email
+                      {t.dash.users.emailHeader}
                     </th>
                     <th className="hidden px-6 py-3 text-left font-semibold text-ink sm:table-cell">
-                      Role / Status
+                      {t.dash.users.roleStatusHeader}
                     </th>
                     <th className="hidden px-6 py-3 text-left font-semibold text-ink sm:table-cell">
-                      Projects
+                      {t.dash.users.projectsHeader}
                     </th>
                     <th className="hidden px-6 py-3 text-left font-semibold text-ink md:table-cell">
-                      Joined
+                      {t.dash.users.joinedHeader}
                     </th>
                   </tr>
                 </thead>
@@ -161,7 +159,7 @@ export default function AdminUsersPage() {
                       className="border-b border-line/60 last:border-0"
                     >
                       <td className="px-6 py-4 font-medium text-ink">
-                        {user.display_name?.trim() || "Unnamed user"}
+                        {user.display_name?.trim() || t.dash.users.unnamed}
                       </td>
 
                       <td className="px-6 py-4 text-muted">
@@ -184,7 +182,7 @@ export default function AdminUsersPage() {
                       </td>
 
                       <td className="hidden px-6 py-4 text-muted md:table-cell">
-                        {formatDate(user.created_at)}
+                        {formatDate(user.created_at, locale)}
                       </td>
                     </tr>
                   ))}

@@ -20,11 +20,25 @@ interface PageFrameProps {
   children: React.ReactNode;
 }
 
+/**
+ * Mountain hero background shared by the dashboard and every PageFrame page.
+ * Fill its parent: the parent needs `relative isolate overflow-hidden`.
+ */
+export function HeroBackground() {
+  return (
+    <div aria-hidden="true" className="ovelora-hero absolute inset-0 -z-10">
+      <span className="ovelora-mountain ovelora-mountain-left" />
+      <span className="ovelora-mountain ovelora-mountain-right" />
+      <span className="ovelora-valley" />
+    </div>
+  );
+}
+
 /** Atmospheric header plus content column. Use inside <AppShell fullBleed>. */
 export function PageFrame({ eyebrow, icon: Icon, title, description, actions, children }: PageFrameProps) {
   return (
-    <div className="relative isolate flex-1 overflow-hidden">
-      <div aria-hidden="true" className="hero-atmosphere page-atmosphere absolute inset-x-0 top-0 -z-10 h-[420px]" />
+    <div className="relative isolate min-h-screen w-full flex-1 overflow-hidden">
+      <HeroBackground />
 
       <div className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
         <header className="animate-fade-up flex flex-col items-center pb-10 pt-12 text-center sm:pt-16">

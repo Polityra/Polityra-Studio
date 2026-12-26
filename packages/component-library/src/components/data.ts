@@ -1,4 +1,5 @@
 import { defineComponent, f } from "../fields";
+import { icon } from "../icons";
 import { arr, cx, esc, pick } from "../util";
 import { header, headerProps, isDark, muted, section, sectionProps } from "./_shared";
 
@@ -161,6 +162,125 @@ export const dataComponents = [
         })
         .join("");
       return section(p, `${header(p, ctx, dark)}<div class="mx-auto max-w-2xl space-y-6">${bars}</div>`);
+    },
+  }),
+
+  defineComponent({
+    type: "pricing-table",
+    label: "Pricing table",
+    category: "data",
+    level: "section",
+    description: "Detailed pricing breakdown table with a featured column.",
+    aiHint: "2-4 columns. Mark one column as featured for emphasis.",
+    props: {
+      ...sectionProps(),
+      ...headerProps({ eyebrow: "", heading: "Compare plans in detail", sub: "", optionalHeading: true }),
+      columns: f.list(
+        "Columns",
+        { label: f.text("Heading", "Plan", { max: 30 }), featured: f.bool("Featured", false) },
+        [{ label: "Basic", featured: false }, { label: "Pro", featured: true }, { label: "Business", featured: false }],
+        { min: 2, max: 4 },
+      ),
+      rows: f.list(
+        "Rows",
+        { cells: f.strs("Cells", ["", "", ""], { max: 4, maxItem: 60 }) },
+        [
+          { cells: ["Price", "$0/mo", "$29/mo", "$99/mo"] },
+          { cells: ["Projects", "3", "Unlimited", "Unlimited"] },
+          { cells: ["Storage", "5 GB", "100 GB", "1 TB"] },
+          { cells: ["Support", "Email", "Priority", "Dedicated"] },
+        ],
+        { min: 1, max: 20 },
+      ),
+    },
+    render: (p, ctx) => {
+      const cols = arr<any>(p.columns);
+      const head = cols
+        .map((c, i) => `<th scope="col" class="px-4 py-3 text-left font-semibold ${c.featured ? "text-primary" : ""}" ${ctx.e(`columns.${i}.label`)}>${esc(c.label)}</th>`)
+        .join("");
+      const body = arr<any>(p.rows)
+        .map(
+          (r, ri) =>
+            `<tr class="${ri % 2 === 1 ? "bg-surface" : ""}">` +
+            cols
+              .map((c, ci) => {
+                const v = arr<string>(r.cells)[ci] ?? "";
+                return `<td class="border-t border-line px-4 py-3 ${ci === 0 ? "font-medium" : ""} ${c.featured ? "bg-primary/5" : ""}" ${ctx.e(`rows.${ri}.cells.${ci}`)}>${esc(v)}</td>`;
+              })
+              .join("") +
+            `</tr>`,
+        )
+        .join("");
+      return section(
+        p,
+        `${header(p, ctx, isDark(p))}<div class="overflow-x-auto rounded-theme border border-line bg-bg text-fg"><table class="w-full min-w-[32rem] border-collapse text-sm"><thead class="bg-surface"><tr><th scope="col" class="px-4 py-3 text-left font-semibold">Feature</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`,
+      );
+    },
+  }),
+
+  defineComponent({
+    type: "faq-accordion",
+    label: "FAQ accordion",
+    category: "data",
+    level: "section",
+    description: "Stacked expandable Q&A cards (pure CSS, no JavaScript).",
+    aiHint: "3-8 questions. Each item is a card that expands in place.",
+    props: {
+      ...sectionProps(),
+      ...headerProps({ eyebrow: "FAQ", heading: "Common questions", sub: "" }),
+      items: f.list(
+        "Questions",
+        { question: f.text("Question", "Question?", { max: 140 }), answer: f.area("Answer", "Answer.", { max: 600 }) },
+        [
+          { question: "How long does setup take?", answer: "Most people are live within fifteen minutes." },
+          { question: "Can I change plans later?", answer: "Yes, upgrade or downgrade at any time." },
+          { question: "Is there a free trial?", answer: "Every plan starts with a 14-day free trial." },
+        ],
+        { min: 1, max: 10 },
+      ),
+    },
+    render: (p, ctx) => {
+      const open = ctx.mode === "edit" ? " open" : "";
+      const items = arr<any>(p.items)
+        .map(
+          (it, i) =>
+            `<details${open} class="group rounded-theme border border-line bg-surface p-5 text-fg transition open:shadow-md"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left font-semibold"><span ${ctx.e(`items.${i}.question`)}>${esc(it.question)}</span><span class="shrink-0 transition group-open:rotate-180">${icon("chevron-down", "h-5 w-5")}</span></summary><p class="mt-3 leading-relaxed text-muted" ${ctx.e(`items.${i}.answer`)}>${esc(it.answer)}</p></details>`,
+        )
+        .join("");
+      return section(p, `${header(p, ctx, isDark(p))}<div class="mx-auto max-w-3xl space-y-4">${items}</div>`);
+    },
+  }),
+
+  defineComponent({
+    type: "spec-list",
+    label: "Spec list",
+    category: "data",
+    level: "section",
+    description: "Two-column key/value list for specifications, ingredients or details.",
+    aiHint: "4-10 rows. Great for product specs, menu details or service inclusions.",
+    props: {
+      ...sectionProps(),
+      ...headerProps({ eyebrow: "", heading: "Specifications", sub: "", optionalHeading: true }),
+      items: f.list(
+        "Rows",
+        { key: f.text("Key", "Weight", { max: 40 }), value: f.text("Value", "250 g", { max: 80 }) },
+        [
+          { key: "Weight", value: "250 g" },
+          { key: "Roast", value: "Medium" },
+          { key: "Origin", value: "Ethiopia" },
+          { key: "Process", value: "Washed" },
+        ],
+        { min: 1, max: 12 },
+      ),
+    },
+    render: (p, ctx) => {
+      const rows = arr<any>(p.items)
+        .map(
+          (it, i) =>
+            `<div class="flex items-baseline justify-between gap-4 border-b border-line py-3 last:border-0"><dt class="text-muted" ${ctx.e(`items.${i}.key`)}>${esc(it.key)}</dt><dd class="text-right font-medium" ${ctx.e(`items.${i}.value`)}>${esc(it.value)}</dd></div>`,
+        )
+        .join("");
+      return section(p, `${header(p, ctx, isDark(p))}<dl class="mx-auto max-w-2xl rounded-theme border border-line bg-bg px-6 py-2 text-fg">${rows}</dl>`);
     },
   }),
 ];

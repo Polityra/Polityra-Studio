@@ -32,7 +32,7 @@ export const formsComponents = [
       const field = (name: string, text: string, type: string, req = true) =>
         `<label class="flex flex-col gap-1.5 text-sm"><span class="font-medium">${esc(text)}${req ? '<span class="text-rose-500"> *</span>' : ""}</span><input type="${type}" name="${name}"${req ? " required" : ""} class="${INPUT_CLS} text-fg"></label>`;
       const form =
-        `<form method="post" action="${esc(ctx.formAction)}" class="${cx("flex flex-col gap-4", dark && "rounded-theme bg-bg p-6 text-fg")}"><input type="hidden" name="_form" value="contact">` +
+        `<form method="post" action="${esc(ctx.formAction)}" class="${cx("flex flex-col gap-4", dark && "rounded-theme bg-bg p-6 text-fg")}"><input type="hidden" name="_form" value="contact"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0">` +
         `<div class="grid gap-4 sm:grid-cols-2">${field("name", "Name", "text")}${field("email", "Email", "email")}</div>` +
         (p.showPhone ? field("phone", "Phone", "tel", false) : "") +
         (p.showSubject ? field("subject", "Subject", "text", false) : "") +
@@ -105,7 +105,7 @@ export const formsComponents = [
       gap: f.select("Gap", ["sm", "md", "lg"], "md"),
     },
     render: (p, ctx) =>
-      `<form method="post" action="${esc(ctx.formAction)}" class="${cx("flex flex-col", pick({ sm: "gap-3", md: "gap-4", lg: "gap-6" }, p.gap))}"><input type="hidden" name="_form" value="${esc(p.name)}">${ctx.children}</form>`,
+      `<form method="post" action="${esc(ctx.formAction)}" class="${cx("flex flex-col", pick({ sm: "gap-3", md: "gap-4", lg: "gap-6" }, p.gap))}"><input type="hidden" name="_form" value="${esc(p.name)}"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0">${ctx.children}</form>`,
   }),
 
   defineComponent({
@@ -173,6 +173,62 @@ export const formsComponents = [
     },
     render: (p, ctx) =>
       `<label class="flex items-start gap-3 text-sm"><input type="checkbox" name="${esc(p.name)}" value="yes"${p.required ? " required" : ""} class="mt-0.5 h-4 w-4 rounded border-line text-primary focus:ring-primary"><span ${ctx.e("label")}>${esc(p.label)}</span></label>`,
+  }),
+
+  defineComponent({
+    type: "radio-group",
+    label: "Radio group",
+    category: "forms",
+    level: "block",
+    description: "Group of radio options with a legend (use inside a form).",
+    props: {
+      legend: f.text("Legend", "How should we contact you?", { max: 60 }),
+      name: f.text("Field name", "contact-method", NAME),
+      options: f.strs("Options", ["Email", "Phone", "Any"], { max: 8, maxItem: 60 }),
+      required: f.bool("Required", false),
+    },
+    render: (p, ctx) =>
+      `<fieldset class="text-sm"><legend class="mb-2 font-medium">${label(ctx, "legend", p.legend, !!p.required)}</legend><div class="space-y-2">${arr<string>(p.options)
+        .map(
+          (o, i) =>
+            `<label class="flex items-center gap-3"><input type="radio" name="${esc(p.name)}" value="${esc(o)}"${p.required && i === 0 ? " required" : ""} class="h-4 w-4 border-line text-primary focus:ring-primary"><span ${ctx.e(`options.${i}`)}>${esc(o)}</span></label>`,
+        )
+        .join("")}</div></fieldset>`,
+  }),
+
+  defineComponent({
+    type: "submit-button",
+    label: "Submit button",
+    category: "forms",
+    level: "block",
+    description: "Form submit button with style options (use inside a form).",
+    props: {
+      label: f.text("Label", "Send", { max: 30 }),
+      variant: f.select("Style", ["primary", "secondary", "outline", "gradient"], "primary"),
+      full: f.bool("Full width", false),
+    },
+    render: (p, ctx) => {
+      if (!p.label) return "";
+      if (p.variant === "gradient")
+        return `<button type="submit" class="${cx("inline-flex w-fit items-center justify-center gap-2 rounded-btn bg-gradient-to-r from-primary to-accent px-5 py-2.5 text-sm font-semibold text-white shadow transition hover:opacity-90", p.full && "w-full")}"><span ${ctx.e("label")}>${esc(p.label)}</span></button>`;
+      return btn(ctx, p.label, "#", p.variant, false, "label", "md", { submit: true, full: !!p.full });
+    },
+  }),
+
+  defineComponent({
+    type: "newsletter-block",
+    label: "Newsletter block",
+    category: "forms",
+    level: "block",
+    description: "Compact email capture (input + button) — drop inside any section or card.",
+    aiHint: "Use inside a footer-adjacent section or a card. The standalone newsletter section exists too.",
+    props: {
+      placeholder: f.text("Input placeholder", "you@example.com", { max: 40 }),
+      buttonLabel: f.text("Button label", "Subscribe", { max: 24 }),
+      note: f.text("Note", "No spam, ever. Unsubscribe anytime.", { max: 80, optional: true }),
+    },
+    render: (p, ctx) =>
+      `<div><form method="post" action="${esc(ctx.formAction)}" class="flex w-full max-w-md flex-col gap-3 sm:flex-row"><input type="hidden" name="_form" value="newsletter"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0"><label class="sr-only">Email</label><input type="email" name="email" required placeholder="${esc(p.placeholder)}" aria-label="Email" class="${INPUT_CLS}">${btn(ctx, p.buttonLabel, "#", "primary", false, "buttonLabel", "md", { submit: true })}</form>${p.note ? `<p class="mt-2 text-xs text-muted" ${ctx.e("note")}>${esc(p.note)}</p>` : ""}</div>`,
   }),
 ];
 

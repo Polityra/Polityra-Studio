@@ -3,7 +3,8 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { AppShell, type NavItem } from "@/components/layout/app-shell";
+import { AppShell } from "@/components/layout/app-shell";
+import { useCustomerNavItems } from "@/components/layout/use-nav-items";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { LinkTile, PageFrame, PANEL, PRIMARY_PILL } from "@/components/layout/page-hero";
@@ -14,14 +15,8 @@ import {
   Settings,
   Loader2,
 } from "lucide-react";
-
-const sidebarItems: NavItem[] = [
-  { label: "Dashboard", href: "/dashboard/customer" },
-  { label: "Projects", href: "/projects" },
-  { label: "Deployments", href: "/deployments" },
-  { label: "Domains", href: "/domains" },
-  { label: "Settings", href: "/profile/customer/settings" },
-];
+import { useLocale, useTexts } from "@/lib/i18n/provider";
+import { localizedHref } from "@/lib/i18n/routes";
 
 interface Customer {
   userId?: number | string;
@@ -33,31 +28,33 @@ interface Customer {
   status?: string;
 }
 
-async function readResponse(response: Response) {
+async function readResponse(response: Response, requestFailed: string) {
   const result = await response.json().catch(() => ({}));
 
   if (!response.ok) {
     throw new Error(
-      result?.error?.message ||
-        result?.message ||
-        "The request could not be completed.",
+      result?.error?.message || result?.message || requestFailed,
     );
   }
 
   return result;
 }
 
-function extractCustomer(result: any): Customer {
+function extractCustomer(result: any, loadFailedMessage: string): Customer {
   const customer = result?.data?.user ?? result?.data ?? result?.user ?? result;
 
   if (!customer || typeof customer.email !== "string") {
-    throw new Error("Your account information could not be loaded.");
+    throw new Error(loadFailedMessage);
   }
 
   return customer as Customer;
 }
 
 export default function CustomerSettingsPage() {
+  const t = useTexts();
+  const locale = useLocale();
+  const sidebarItems = useCustomerNavItems();
+
   const [customer, setCustomer] = useState<Customer | null>(null);
   const [displayName, setDisplayName] = useState("");
   const [loading, setLoading] = useState(true);
@@ -76,8 +73,14 @@ export default function CustomerSettingsPage() {
         cache: "no-store",
       });
 
-      const result = await readResponse(response);
-      const account = extractCustomer(result);
+      const result = await readResponse(
+        response,
+        t.dash.common.requestFailed,
+      );
+      const account = extractCustomer(
+        result,
+        t.dash.profileSettings.loadFailed,
+      );
 
       setCustomer(account);
       setDisplayName(account.displayName ?? account.name ?? "");
@@ -85,12 +88,12 @@ export default function CustomerSettingsPage() {
       setError(
         err instanceof Error
           ? err.message
-          : "Failed to load your account.",
+          : t.dash.profileSettings.loadFailed,
       );
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     void loadCustomer();
@@ -104,7 +107,7 @@ export default function CustomerSettingsPage() {
     const trimmedName = displayName.trim();
 
     if (!trimmedName) {
-      setError("Display name cannot be empty.");
+      setError(t.dash.profileSettings.nameEmpty);
       return;
     }
 
@@ -119,16 +122,19 @@ export default function CustomerSettingsPage() {
         body: JSON.stringify({ displayName: trimmedName }),
       });
 
-      const result = await readResponse(response);
+      const result = await readResponse(
+        response,
+        t.dash.common.requestFailed,
+      );
       const updated = result?.data?.user ?? result?.data ?? result?.user;
 
       setCustomer((previous) =>
         previous
           ? {
-              ...previous,
-              ...(updated && typeof updated === "object" ? updated : {}),
-              displayName: trimmedName,
-            }
+            ...previous,
+            ...(updated && typeof updated === "object" ? updated : {}),
+            displayName: trimmedName,
+          }
           : previous,
       );
       setDisplayName(trimmedName);
@@ -137,7 +143,7 @@ export default function CustomerSettingsPage() {
       setError(
         err instanceof Error
           ? err.message
-          : "Failed to save your profile.",
+          : t.dash.profileSettings.saveFailed,
       );
     } finally {
       setSaving(false);
@@ -145,7 +151,7 @@ export default function CustomerSettingsPage() {
   }
 
   const accountName =
-    customer?.displayName || customer?.name || "Customer";
+    customer?.displayName || customer?.name || t.dash.common.account;
 
   return (
     <AppShell
@@ -153,114 +159,124 @@ export default function CustomerSettingsPage() {
       user={customer ? { name: accountName, email: customer.email } : null}
       fullBleed
     >
-      <PageFrame
-        eyebrow="Your preferences"
-        icon={Settings}
-        title="Settings"
-        description="Manage your account, profile, history, and payments."
-      >
-        {error && (
-          <div role="alert" className="mb-6 rounded-3xl bg-danger-soft p-5 text-sm text-danger">
-            {error}
-          </div>
-        )}
-
-        {saved && (
-          <div role="status" className="mb-6 rounded-3xl bg-ok-soft p-5 text-sm text-ok">
-            Profile updated successfully.
-          </div>
-        )}
-
-        <div className="mb-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          <LinkTile href="/profile/customer" icon={UserRound} title="My profile" description="View your customer profile and account details." action="View profile" />
-          <LinkTile href="/profile/customer/history" icon={History} title="Customer history" description="Review your previous activity and account history." action="View history" />
-          <LinkTile href="/profile/customer/payments" icon={CreditCard} title="Payments" description="Manage billing and review your payment information." action="View payments" />
+      <div className="relative isolate min-h-screen w-full overflow-hidden">
+        <div aria-hidden="true" className="ovelora-hero absolute inset-0 -z-10">
+          <span className="ovelora-wash" />
+          <span className="ovelora-mountain ovelora-mountain-left" />
+          <span className="ovelora-mountain ovelora-mountain-right" />
+          <span className="ovelora-valley" />
         </div>
+        <div className="pt-20 sm:pt-24 lg:pt-28">
 
-        <section className="mx-auto max-w-[720px] rounded-[28px] border border-line bg-surface p-6 shadow-composer sm:p-8">
-          <h2 className="text-xl font-semibold tracking-tight text-ink">Profile settings</h2>
-          <p className="mb-6 mt-1 text-[15px] leading-6 text-muted">
-            Update your display name. Your email address is managed by your account and cannot be changed here.
-          </p>
+          <PageFrame
+            eyebrow={t.dash.profileSettings.eyebrow}
+            icon={Settings}
+            title={t.dash.profileSettings.title}
+            description={t.dash.profileSettings.description}
+          >
+            {error && (
+              <div role="alert" className="mb-6 rounded-3xl bg-danger-soft p-5 text-sm text-danger">
+                {error}
+              </div>
+            )}
 
-          {loading ? (
-            <div className="flex items-center gap-2 py-6 text-sm text-muted">
-              <Loader2 className="h-4 w-4 animate-spin" />
-              Loading account information...
+            {saved && (
+              <div role="status" className="mb-6 rounded-3xl bg-ok-soft p-5 text-sm text-ok">
+                {t.dash.profileSettings.saved}
+              </div>
+            )}
+
+            <div className="mb-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <LinkTile href={localizedHref("/profile/customer", locale)} icon={UserRound} title={t.dash.profileSettings.tileProfileTitle} description={t.dash.profileSettings.tileProfileDescription} action={t.dash.profileSettings.tileProfileAction} />
+              <LinkTile href={localizedHref("/profile/customer/history", locale)} icon={History} title={t.dash.profileSettings.tileHistoryTitle} description={t.dash.profileSettings.tileHistoryDescription} action={t.dash.profileSettings.tileHistoryAction} />
+              <LinkTile href={localizedHref("/profile/customer/payments", locale)} icon={CreditCard} title={t.dash.profileSettings.tilePaymentsTitle} description={t.dash.profileSettings.tilePaymentsDescription} action={t.dash.profileSettings.tilePaymentsAction} />
             </div>
-          ) : (
-            <form onSubmit={handleSave} className="space-y-5">
-              <div className="space-y-2">
-                <label
-                  htmlFor="displayName"
-                  className="text-sm font-medium text-ink"
-                >
-                  Display name
-                </label>
-                <Input
-                  id="displayName"
-                  name="displayName"
-                  autoComplete="name"
-                  value={displayName}
-                  onChange={(event) => {
-                    setDisplayName(event.target.value);
-                    setSaved(false);
-                  }}
-                  maxLength={100}
-                  required
-                  disabled={saving}
-                  placeholder="Your name"
-                  className="h-11 rounded-full px-4"
-                />
-              </div>
 
-              <div className="space-y-2">
-                <label
-                  htmlFor="email"
-                  className="text-sm font-medium text-ink"
-                >
-                  Email
-                </label>
-                <Input
-                  id="email"
-                  type="email"
-                  value={customer?.email ?? ""}
-                  disabled
-                  readOnly
-                  className="h-11 rounded-full px-4"
-                />
-              </div>
+            <section className="mx-auto max-w-[720px] rounded-[28px] border border-line bg-surface p-6 shadow-composer sm:p-8">
+              <h2 className="text-xl font-semibold tracking-tight text-ink">{t.dash.profileSettings.formTitle}</h2>
+              <p className="mb-6 mt-1 text-[15px] leading-6 text-muted">
+                {t.dash.profileSettings.formDescription}
+              </p>
 
-              {customer?.role && (
-                <div className="text-sm text-muted">
-                  Account type:{" "}
-                  <span className="font-medium capitalize">
-                    {customer.role}
-                  </span>
+              {loading ? (
+                <div className="flex items-center gap-2 py-6 text-sm text-muted">
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  {t.dash.profileSettings.loading}
                 </div>
+              ) : (
+                <form onSubmit={handleSave} className="space-y-5">
+                  <div className="space-y-2">
+                    <label
+                      htmlFor="displayName"
+                      className="text-sm font-medium text-ink"
+                    >
+                      {t.dash.profileSettings.displayName}
+                    </label>
+                    <Input
+                      id="displayName"
+                      name="displayName"
+                      autoComplete="name"
+                      value={displayName}
+                      onChange={(event) => {
+                        setDisplayName(event.target.value);
+                        setSaved(false);
+                      }}
+                      maxLength={100}
+                      required
+                      disabled={saving}
+                      placeholder={t.dash.profileSettings.namePlaceholder}
+                      className="h-11 rounded-full px-4"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label
+                      htmlFor="email"
+                      className="text-sm font-medium text-ink"
+                    >
+                      {t.dash.profileSettings.email}
+                    </label>
+                    <Input
+                      id="email"
+                      type="email"
+                      value={customer?.email ?? ""}
+                      disabled
+                      readOnly
+                      className="h-11 rounded-full px-4"
+                    />
+                  </div>
+
+                  {customer?.role && (
+                    <div className="text-sm text-muted">
+                      {t.dash.profileSettings.accountType}{" "}
+                      <span className="font-medium capitalize">
+                        {customer.role}
+                      </span>
+                    </div>
+                  )}
+
+                  <Button type="submit" disabled={saving} className={`h-11 px-6 ${PRIMARY_PILL}`}>
+                    {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    {saving ? t.dash.profileSettings.saving : t.dash.profileSettings.save}
+                  </Button>
+                </form>
               )}
+            </section>
 
-              <Button type="submit" disabled={saving} className={`h-11 px-6 ${PRIMARY_PILL}`}>
-                {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                {saving ? "Saving..." : "Save changes"}
+            <section className={`${PANEL} mx-auto mt-4 flex max-w-[720px] flex-col gap-4 border-danger/25 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8`}>
+              <div>
+                <h2 className="text-base font-semibold text-danger">{t.dash.profileSettings.dangerTitle}</h2>
+                <p className="mt-1 max-w-md text-sm leading-6 text-muted">
+                  {t.dash.profileSettings.dangerDescription}
+                </p>
+              </div>
+              <Button variant="destructive" size="sm" className="shrink-0 rounded-full px-4" disabled>
+                {t.dash.profileSettings.deleteAccount}
               </Button>
-            </form>
-          )}
-        </section>
-
-        <section className={`${PANEL} mx-auto mt-4 flex max-w-[720px] flex-col gap-4 border-danger/25 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8`}>
-          <div>
-            <h2 className="text-base font-semibold text-danger">Danger zone</h2>
-            <p className="mt-1 max-w-md text-sm leading-6 text-muted">
-              Account deletion is permanent. Contact support if you need your account deleted until a verified
-              account-deletion endpoint is available.
-            </p>
-          </div>
-          <Button variant="destructive" size="sm" className="shrink-0 rounded-full px-4" disabled>
-            Delete account
-          </Button>
-        </section>
-      </PageFrame>
+            </section>
+          </PageFrame>
+        </div>
+      </div>
     </AppShell>
   );
 }

@@ -11,23 +11,21 @@ import {
   List,
   RefreshCw,
   ArrowUpRight,
+  Rocket,
 } from "lucide-react";
 
-import { AppShell, type NavItem } from "@/components/layout/app-shell";
+import { AppShell } from "@/components/layout/app-shell";
+import { useCustomerNavItems } from "@/components/layout/use-nav-items";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { EmptyPanel, GLASS_PILL, PageFrame, PANEL, PRIMARY_PILL } from "@/components/layout/page-hero";
 import { useSessionUser } from "@/lib/use-session-user";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-
-const sidebarItems: NavItem[] = [
-  { label: "Dashboard", href: "/dashboard/customer" },
-  { label: "Projects", href: "/projects" },
-  { label: "Deployments", href: "/deployments" },
-  { label: "Domains", href: "/domains" },
-  { label: "Settings", href: "/profile/customer/settings" },
-];
+import { PublishDialog } from "@/components/dashboard/publish-dialog";
+import { useLocale, useTexts } from "@/lib/i18n/provider";
+import { localizedHref } from "@/lib/i18n/routes";
+import { format } from "@/lib/i18n/texts";
 
 type Project = {
   id: string;
@@ -44,23 +42,14 @@ type Project = {
 
 const STATUS_BADGE: Record<
   string,
-  {
-    variant:
-      | "default"
-      | "secondary"
-      | "destructive"
-      | "outline"
-      | "success"
-      | "warning";
-    label: string;
-  }
+  "default" | "secondary" | "destructive" | "outline" | "success" | "warning"
 > = {
-  draft: { variant: "secondary", label: "Draft" },
-  generating: { variant: "warning", label: "Generating" },
-  ready: { variant: "success", label: "Ready" },
-  published: { variant: "default", label: "Published" },
-  archived: { variant: "secondary", label: "Archived" },
-  failed: { variant: "destructive", label: "Failed" },
+  draft: "secondary",
+  generating: "warning",
+  ready: "success",
+  published: "default",
+  archived: "secondary",
+  failed: "destructive",
 };
 
 function normalizeProjects(response: unknown): Project[] {
@@ -84,7 +73,7 @@ function normalizeProjects(response: unknown): Project[] {
 
     return {
       id: String(project.id ?? ""),
-      name: String(project.name ?? "Untitled project"),
+      name: String(project.name ?? ""),
       slug: String(project.slug ?? project.id ?? ""),
       description:
         typeof project.description === "string"
@@ -100,9 +89,9 @@ function normalizeProjects(response: unknown): Project[] {
             : null,
       version: Number(
         project.current_version_number ??
-          project.currentVersionNumber ??
-          project.version ??
-          0,
+        project.currentVersionNumber ??
+        project.version ??
+        0,
       ),
       subdomain:
         typeof project.platform_subdomain === "string"
@@ -143,14 +132,14 @@ function formatFramework(value: unknown): string {
   return names[framework.toLowerCase()] ?? framework;
 }
 
-function formatDate(value: string | null): string {
+function formatDate(value: string | null, locale: string): string {
   if (!value) return "—";
 
   const date = new Date(value);
 
   if (Number.isNaN(date.getTime())) return "—";
 
-  return new Intl.DateTimeFormat(undefined, {
+  return new Intl.DateTimeFormat(locale, {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -159,11 +148,15 @@ function formatDate(value: string | null): string {
 
 export default function ProjectsPage() {
   const sessionUser = useSessionUser();
+  const t = useTexts();
+  const locale = useLocale();
+  const sidebarItems = useCustomerNavItems();
   const [view, setView] = useState<"grid" | "list">("grid");
   const [search, setSearch] = useState("");
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [publishTarget, setPublishTarget] = useState<Project | null>(null);
 
   const loadProjects = useCallback(async () => {
     try {
@@ -186,8 +179,8 @@ export default function ProjectsPage() {
         throw new Error(
           String(
             details.message ??
-              errorBody.message ??
-              `Could not load projects (${response.status}).`,
+            errorBody.message ??
+            format(t.dash.projects.loadFailedStatus, { status: response.status }),
           ),
         );
       }
@@ -197,12 +190,12 @@ export default function ProjectsPage() {
       setError(
         err instanceof Error
           ? err.message
-          : "An unexpected error occurred while loading projects.",
+          : t.dash.projects.loadUnexpected,
       );
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     void loadProjects();
@@ -226,109 +219,136 @@ export default function ProjectsPage() {
 
   return (
     <AppShell sidebarItems={sidebarItems} user={sessionUser} fullBleed>
-      <PageFrame
-        eyebrow="Your workspace"
-        icon={FolderGit2}
-        title="Projects"
-        description="Manage and monitor your generated websites."
-        actions={
-          <Button asChild size="sm" className={`gap-2 ${PRIMARY_PILL}`}>
-            <Link href="/dashboard/customer">
-              <Plus className="h-4 w-4" aria-hidden="true" />
-              New project
-            </Link>
-          </Button>
-        }
-      >
-        <div className="mb-6 flex flex-wrap items-center gap-3">
-          <div className="relative min-w-52 max-w-sm flex-1">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-            <Input
-              aria-label="Search projects"
-              placeholder="Search projects..."
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              className="h-10 rounded-full bg-surface pl-10 shadow-panel"
-            />
-          </div>
-
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            onClick={() => void loadProjects()}
-            disabled={loading}
-            aria-label="Refresh projects"
-            title="Refresh projects"
-            className={`ml-auto h-10 w-10 ${GLASS_PILL}`}
-          >
-            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
-          </Button>
-
-          <Tabs
-            value={view}
-            onValueChange={(value) => {
-              if (value === "grid" || value === "list") setView(value);
-            }}
-          >
-            <TabsList className="h-10 rounded-full border border-line bg-surface p-1">
-              <TabsTrigger value="grid" aria-label="Grid view" className="rounded-full data-[state=active]:bg-ink data-[state=active]:text-white">
-                <LayoutGrid className="h-4 w-4" />
-              </TabsTrigger>
-              <TabsTrigger value="list" aria-label="List view" className="rounded-full data-[state=active]:bg-ink data-[state=active]:text-white">
-                <List className="h-4 w-4" />
-              </TabsTrigger>
-            </TabsList>
-          </Tabs>
+      <div className="relative isolate min-h-screen w-full overflow-hidden">
+        <div aria-hidden="true" className="ovelora-hero absolute inset-0 -z-10">
+          <span className="ovelora-wash" />
+          <span className="ovelora-mountain ovelora-mountain-left" />
+          <span className="ovelora-mountain ovelora-mountain-right" />
+          <span className="ovelora-valley" />
         </div>
+        <div className="pt-20 sm:pt-24 lg:pt-28">
+          <PageFrame
+            eyebrow={t.dash.projects.eyebrow}
+            icon={FolderGit2}
+            title={t.dash.projects.title}
+            description={t.dash.projects.description}
+            actions={
+              <Button asChild size="sm" className={`gap-2 ${PRIMARY_PILL}`}>
+                <Link href={localizedHref("/dashboard/customer", locale)}>
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                  {t.dash.projects.newProject}
+                </Link>
+              </Button>
+            }
+          >
+            <div className="mb-6 flex flex-wrap items-center gap-3">
+              <div className="relative min-w-52 max-w-sm flex-1">
+                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+                <Input
+                  aria-label={t.dash.projects.searchAria}
+                  placeholder={t.dash.projects.searchPlaceholder}
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                  className="h-10 rounded-full bg-surface pl-10 shadow-panel"
+                />
+              </div>
 
-        {loading ? (
-          <div className={`${PANEL} p-16 text-center`}>
-            <RefreshCw className="mx-auto mb-3 h-6 w-6 animate-spin text-cobalt" />
-            <p className="text-sm text-muted">Loading your projects...</p>
-          </div>
-        ) : error ? (
-          <div role="alert" className="rounded-3xl bg-danger-soft p-6">
-            <h3 className="font-medium text-danger">Could not load projects</h3>
-            <p className="mt-2 text-sm text-danger">{error}</p>
-            <Button type="button" variant="outline" className="mt-4 rounded-full" onClick={() => void loadProjects()}>
-              Try again
-            </Button>
-          </div>
-        ) : filtered.length === 0 ? (
-          <EmptyProjects search={search} />
-        ) : (
-          <div className={view === "grid" ? "grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" : "space-y-3"}>
-            {filtered.map((project) =>
-              view === "grid" ? (
-                <ProjectCardGrid key={project.id} project={project} />
-              ) : (
-                <ProjectCardList key={project.id} project={project} />
-              ),
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                onClick={() => void loadProjects()}
+                disabled={loading}
+                aria-label={t.dash.projects.refreshAria}
+                title={t.dash.projects.refreshAria}
+                className={`ml-auto h-10 w-10 ${GLASS_PILL}`}
+              >
+                <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
+              </Button>
+
+              <Tabs
+                value={view}
+                onValueChange={(value) => {
+                  if (value === "grid" || value === "list") setView(value);
+                }}
+              >
+                <TabsList className="h-10 rounded-full border border-line bg-surface p-1">
+                  <TabsTrigger value="grid" aria-label={t.dash.projects.gridView} className="rounded-full data-[state=active]:bg-ink data-[state=active]:text-white">
+                    <LayoutGrid className="h-4 w-4" />
+                  </TabsTrigger>
+                  <TabsTrigger value="list" aria-label={t.dash.projects.listView} className="rounded-full data-[state=active]:bg-ink data-[state=active]:text-white">
+                    <List className="h-4 w-4" />
+                  </TabsTrigger>
+                </TabsList>
+              </Tabs>
+            </div>
+
+            {loading ? (
+              <div className={`${PANEL} p-16 text-center`}>
+                <RefreshCw className="mx-auto mb-3 h-6 w-6 animate-spin text-cobalt" />
+                <p className="text-sm text-muted">{t.dash.projects.loading}</p>
+              </div>
+            ) : error ? (
+              <div role="alert" className="rounded-3xl bg-danger-soft p-6">
+                <h3 className="font-medium text-danger">{t.dash.projects.loadFailed}</h3>
+                <p className="mt-2 text-sm text-danger">{error}</p>
+                <Button type="button" variant="outline" className="mt-4 rounded-full" onClick={() => void loadProjects()}>
+                  {t.dash.common.tryAgain}
+                </Button>
+              </div>
+            ) : filtered.length === 0 ? (
+              <EmptyProjects search={search} />
+            ) : (
+              <div className={view === "grid" ? "grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" : "space-y-3"}>
+                {filtered.map((project) =>
+                  view === "grid" ? (
+                    <ProjectCardGrid key={project.id} project={project} onPublish={setPublishTarget} />
+                  ) : (
+                    <ProjectCardList key={project.id} project={project} onPublish={setPublishTarget} />
+                  ),
+                )}
+              </div>
             )}
-          </div>
-        )}
 
-        {!loading && !error && projects.length > 0 && (
-          <p className="mt-6 text-center text-xs text-muted">
-            Showing {filtered.length} of {projects.length} projects
-          </p>
-        )}
-      </PageFrame>
+            {!loading && !error && projects.length > 0 && (
+              <p className="mt-6 text-center text-xs text-muted">
+                {format(t.dash.projects.showing, { shown: filtered.length, total: projects.length })}
+              </p>
+            )}
+          </PageFrame>
+        </div>
+      </div>
+      {publishTarget ? (
+        <PublishDialog
+          project={{
+            id: publishTarget.id,
+            name: publishTarget.name,
+            slug: publishTarget.slug,
+            subdomain: publishTarget.subdomain,
+          }}
+          open
+          onOpenChange={(open) => {
+            if (!open) setPublishTarget(null);
+          }}
+        />
+      ) : null}
     </AppShell>
   );
 }
 
 function EmptyProjects({ search }: { search: string }) {
+  const t = useTexts();
+  const locale = useLocale();
+
   return (
     <EmptyPanel
       icon={FolderGit2}
-      title={search ? "No matching projects" : "No projects yet"}
-      description={search ? "Try a different search term." : "Create your first project and generate a website with AI."}
+      title={search ? t.dash.projects.noMatches : t.dash.projects.emptyTitle}
+      description={search ? t.dash.projects.noMatchesHint : t.dash.projects.emptyDescription}
       action={
         search ? undefined : (
           <Button asChild className={PRIMARY_PILL}>
-            <Link href="/projects/new">Create project</Link>
+            <Link href={localizedHref("/dashboard", locale)}>{t.dash.projects.createProject}</Link>
           </Button>
         )
       }
@@ -336,8 +356,20 @@ function EmptyProjects({ search }: { search: string }) {
   );
 }
 
-function ProjectCardGrid({ project }: { project: Project }) {
+function ProjectCardGrid({
+  project,
+  onPublish,
+}: {
+  project: Project;
+  onPublish: (project: Project) => void;
+}) {
+  const t = useTexts();
+  const locale = useLocale();
   const badge = STATUS_BADGE[project.status] ?? STATUS_BADGE.draft;
+  const statusLabels = t.dash.projects.status;
+  const statusLabel =
+    statusLabels[project.status as keyof typeof statusLabels] ??
+    statusLabels.draft;
 
   return (
     <article className={`${PANEL} group relative flex h-full flex-col overflow-hidden p-2 transition-all hover:-translate-y-0.5 hover:border-cobalt/40 hover:shadow-composer`}>
@@ -356,20 +388,30 @@ function ProjectCardGrid({ project }: { project: Project }) {
       <div className="flex flex-1 flex-col px-4 pb-3 pt-4">
         <div className="flex items-start justify-between gap-2">
           <h3 className="min-w-0 flex-1 truncate text-lg font-semibold tracking-tight text-ink">
-            <Link href={`/editor/${encodeURIComponent(project.slug)}`} className="after:absolute after:inset-0 group-hover:text-cobalt">
+            <Link href={localizedHref(`/editor/${encodeURIComponent(project.slug)}`, locale)} className="after:absolute after:inset-0 group-hover:text-cobalt">
               {project.name}
             </Link>
           </h3>
-          <Badge variant={badge.variant as never}>{badge.label}</Badge>
+          <Badge variant={badge as never}>{statusLabel}</Badge>
         </div>
 
-        <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted">{project.description || "No description provided."}</p>
+        <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted">{project.description || t.dash.projects.noDescription}</p>
 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4 text-xs text-muted">
           <span>
             {project.framework}
-            {project.version > 0 ? ` · v${project.version}` : ""} · {formatDate(project.updatedAt)}
+            {project.version > 0 ? ` · v${project.version}` : ""} · {formatDate(project.updatedAt, locale)}
           </span>
+          <Button
+            type="button"
+            size="sm"
+            variant="secondary"
+            className="relative z-10"
+            onClick={() => onPublish(project)}
+          >
+            <Rocket className="h-3.5 w-3.5" aria-hidden="true" />
+            {t.publish.button}
+          </Button>
           {project.websiteUrl && (
             <a
               href={project.websiteUrl}
@@ -377,7 +419,7 @@ function ProjectCardGrid({ project }: { project: Project }) {
               rel="noopener noreferrer"
               className="relative z-10 inline-flex items-center gap-1 rounded-full bg-ok-soft px-2.5 py-1 font-medium text-ok"
             >
-              Visit site <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              {t.dash.projects.visitSite} <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
             </a>
           )}
         </div>
@@ -386,8 +428,20 @@ function ProjectCardGrid({ project }: { project: Project }) {
   );
 }
 
-function ProjectCardList({ project }: { project: Project }) {
+function ProjectCardList({
+  project,
+  onPublish,
+}: {
+  project: Project;
+  onPublish: (project: Project) => void;
+}) {
+  const t = useTexts();
+  const locale = useLocale();
   const badge = STATUS_BADGE[project.status] ?? STATUS_BADGE.draft;
+  const statusLabels = t.dash.projects.status;
+  const statusLabel =
+    statusLabels[project.status as keyof typeof statusLabels] ??
+    statusLabels.draft;
 
   return (
     <article className="group relative flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-surface px-5 py-4 shadow-panel transition-colors hover:border-cobalt/40">
@@ -396,11 +450,11 @@ function ProjectCardList({ project }: { project: Project }) {
       </span>
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-semibold text-ink">
-          <Link href={`/editor/${encodeURIComponent(project.slug)}`} className="after:absolute after:inset-0 group-hover:text-cobalt">
+          <Link href={localizedHref(`/editor/${encodeURIComponent(project.slug)}`, locale)} className="after:absolute after:inset-0 group-hover:text-cobalt">
             {project.name}
           </Link>
         </p>
-        <p className="truncate text-xs text-muted">{project.description || "No description provided."}</p>
+        <p className="truncate text-xs text-muted">{project.description || t.dash.projects.noDescription}</p>
         {project.websiteUrl && (
           <a
             href={project.websiteUrl}
@@ -408,17 +462,27 @@ function ProjectCardList({ project }: { project: Project }) {
             rel="noopener noreferrer"
             className="relative z-10 mt-1 inline-block break-all text-xs text-ok hover:underline"
           >
-            Visit published site
+            {t.dash.projects.visitPublished}
           </a>
         )}
       </div>
 
-      <Badge variant={badge.variant as never}>{badge.label}</Badge>
+      <Button
+        type="button"
+        size="sm"
+        variant="secondary"
+        className="relative z-10"
+        onClick={() => onPublish(project)}
+      >
+        <Rocket className="h-3.5 w-3.5" aria-hidden="true" />
+        {t.publish.button}
+      </Button>
+      <Badge variant={badge as never}>{statusLabel}</Badge>
       <span className="hidden text-xs text-muted sm:block">
         {project.framework}
         {project.version > 0 ? ` · v${project.version}` : ""}
       </span>
-      <span className="hidden text-xs text-muted sm:block">{formatDate(project.updatedAt)}</span>
+      <span className="hidden text-xs text-muted sm:block">{formatDate(project.updatedAt, locale)}</span>
     </article>
   );
 }

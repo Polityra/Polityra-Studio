@@ -4,6 +4,7 @@
 import { Router, Request, Response, NextFunction } from "express";
 import { getPool } from "../../lib/db";
 import { recordAuditLog } from "../../lib/audit-log";
+import { getPublishReadiness } from "../../lib/publish-readiness";
 
 const router = Router();
 
@@ -42,6 +43,18 @@ router.post("/:projectId", async (req: Request, res: Response, next: NextFunctio
     const [project] = await getPool().query("SELECT id FROM projects WHERE id = ? AND owner_user_id = ?", [projectId, userId]);
     if (!(project as Array<any>).length) return res.status(404).json({ error: { code: "NOT_FOUND", message: "Project not found.", requestId: (req as any).requestId } });
 
+    // Publish gate — account verification and provider connections required.
+    const readiness = await getPublishReadiness(getPool(), userId);
+    if (!readiness.canPublish) {
+      return res.status(403).json({
+        error: {
+          code: "VERIFICATION_REQUIRED",
+          message: "Complete account verification and connect the required providers before publishing.",
+          requestId: (req as any).requestId,
+          requirements: readiness.requirements.filter((item) => !item.met),
+        },
+      });
+    }
     const result = await getPool().query("INSERT INTO domains (project_id, domain_name, status) VALUES (?, ?, 'pending')", [projectId, domainName.slice(0, 253)]);
     await recordAuditLog({
       actorUserId: userId,

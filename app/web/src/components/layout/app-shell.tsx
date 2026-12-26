@@ -6,7 +6,10 @@ import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 
 import { cn } from "@/lib/utils/cn";
+import { useTexts } from "@/lib/i18n/provider";
+import { canonicalPath } from "@/lib/i18n/routes";
 import { Button } from "@/components/ui/button";
+import { LanguageSwitcher } from "@/components/marketing/language-switcher";
 import { SidebarNav } from "./sidebar-nav";
 import type { NavItem as NavItemType, SidebarUser } from "./sidebar-nav";
 
@@ -20,24 +23,31 @@ interface AppShellProps {
   children: React.ReactNode;
 }
 
-/** Finds the label of the nav item that best matches the current route. */
-function getPageTitle(items: NavItemType[], pathname: string) {
+/** Finds the label of the nav item that best matches the current route.
+ *  The pathname may carry a localized slug (/projektit), so it is compared
+ *  in canonical English space (/projects). */
+function getPageTitle(
+  items: NavItemType[],
+  pathname: string,
+  fallback: string,
+) {
   const match = [...items]
     .sort((a, b) => b.href.length - a.href.length)
     .find(
       (item) => pathname === item.href || pathname.startsWith(`${item.href}/`),
     );
 
-  return match?.label ?? "Workspace";
+  return match?.label ?? fallback;
 }
 
 export function AppShell({ sidebarItems, user, fullBleed = false, children }: AppShellProps) {
   const pathname = usePathname();
+  const t = useTexts();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const pageTitle = useMemo(
-    () => getPageTitle(sidebarItems, pathname),
-    [sidebarItems, pathname],
+    () => getPageTitle(sidebarItems, canonicalPath(pathname), t.dash.nav.workspace),
+    [sidebarItems, pathname, t],
   );
 
   // Close the drawer whenever the route changes.
@@ -68,7 +78,7 @@ export function AppShell({ sidebarItems, user, fullBleed = false, children }: Ap
       {/* Mobile backdrop */}
       <button
         type="button"
-        aria-label="Close navigation"
+        aria-label={t.dash.nav.closeNavigation}
         tabIndex={mobileNavOpen ? 0 : -1}
         onClick={() => setMobileNavOpen(false)}
         className={cn(
@@ -91,7 +101,7 @@ export function AppShell({ sidebarItems, user, fullBleed = false, children }: Ap
             type="button"
             variant="ghost"
             size="icon"
-            aria-label="Open navigation"
+            aria-label={t.dash.nav.openNavigation}
             aria-expanded={mobileNavOpen}
             onClick={() => setMobileNavOpen(true)}
             className="-ml-2 text-muted hover:text-ink lg:hidden"
@@ -106,6 +116,10 @@ export function AppShell({ sidebarItems, user, fullBleed = false, children }: Ap
             <h1 className="truncate text-sm font-semibold tracking-tight text-ink lg:mt-0.5 lg:text-[15px]">
               {pageTitle}
             </h1>
+          </div>
+
+          <div className="ml-auto shrink-0">
+            <LanguageSwitcher />
           </div>
         </header>
 

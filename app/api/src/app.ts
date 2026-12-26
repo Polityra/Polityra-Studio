@@ -20,7 +20,9 @@ import billingRoutes from "./routes/billing.routes";
 import domainRoutes from "./routes/domains.routes";
 import deploymentRoutes from "./routes/deployments.routes";
 import supportRoutes from "./routes/support.routes";
+import abuseRoutes from "./routes/abuse.routes";
 import customerRoutes from "./routes/customer.routes";
+import verificationRoutes from "./routes/verification.routes";
 import { servePublicSite } from "./routes/public-sites.routes";
 import session from "express-session";
 import { csrfProtection } from "./middleware/csrf";
@@ -110,8 +112,10 @@ app.use("/api/billing", billingRoutes);
 app.use("/api/domains", domainRoutes);
 app.use("/api/deployments", deploymentRoutes);
 app.use("/api/support", supportRoutes);
+app.use("/api/abuse", abuseRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/customer", customerRoutes);
+app.use("/api/verification", verificationRoutes);
 
 // Wildcard project hosts are rendered from the published component document.
 app.use(servePublicSite);

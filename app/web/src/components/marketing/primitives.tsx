@@ -1,9 +1,16 @@
-import type { ReactNode } from "react";
 import { cn } from "@/lib/utils/cn";
+import { ReactNode } from "react";
 
-export function Container({ className, children }: { className?: string; children: ReactNode }) {
+export function Container({
+  className,
+  children,
+}: {
+  className?: string;
+  children: React.ReactNode;
+}) {
   return <div className={cn("mx-auto w-full max-w-6xl px-5 sm:px-8", className)}>{children}</div>;
 }
+
 
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
   return (
@@ -20,34 +27,42 @@ export function SectionHeading({
   className,
 }: {
   eyebrow?: string;
-  title: ReactNode;
-  description?: ReactNode;
+  title: React.ReactNode;
+  description?: React.ReactNode;
   align?: "left" | "center";
   tone?: "light" | "dark";
   className?: string;
 }) {
+  const dark = tone === "dark";
+  const center = align === "center";
   return (
-    <div className={cn(align === "center" && "mx-auto text-center", "max-w-2xl", className)}>
-      {eyebrow && <Eyebrow className={tone === "dark" ? "text-lime" : undefined}>{eyebrow}</Eyebrow>}
+    <div className={cn(center && "mx-auto text-center", "max-w-2xl", className)}>
+      {eyebrow && (
+        <p
+          className={cn(
+            "mb-3 text-sm font-medium uppercase tracking-[0.14em]",
+            dark ? "text-wisteria" : "text-grape",
+          )}
+        >
+          {eyebrow}
+        </p>
+      )}
       <h2
         className={cn(
-          "text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[2.6rem]",
-          eyebrow && "mt-3",
-          tone === "dark" ? "text-white" : "text-ink",
+          "text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-5xl",
+          dark ? "text-white" : "text-ink",
         )}
       >
         {title}
       </h2>
       {description && (
-        <p className={cn("mt-4 text-base leading-7 sm:text-lg", tone === "dark" ? "text-white/65" : "text-muted")}>
+        <p className={cn("mt-4 text-base leading-7 sm:text-lg", dark ? "text-white/70" : "text-muted")}>
           {description}
         </p>
       )}
     </div>
   );
 }
-
-/** Intro block for inner pages: plain, typographic, no gradient. */
 export function PageIntro({
   eyebrow,
   title,
@@ -55,9 +70,9 @@ export function PageIntro({
   children,
 }: {
   eyebrow?: string;
-  title: ReactNode;
-  description?: ReactNode;
-  children?: ReactNode;
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  children?: React.ReactNode;
 }) {
   return (
     <section className="border-b border-line">
@@ -66,7 +81,7 @@ export function PageIntro({
         <h1 className="mt-3 max-w-3xl text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-6xl">
           {title}
         </h1>
-        {description && <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">{description}</p>}
+        {description && <p className="mt-6 max-w-2xl text-m leading-8 text-muted">{description}</p>}
         {children && <div className="mt-8">{children}</div>}
       </Container>
     </section>
@@ -75,12 +90,12 @@ export function PageIntro({
 
 /** Lightweight browser chrome used to present real-looking product previews. */
 export function BrowserFrame({
-  url = "your-project.polityra.app",
+  url = "your-project.ovelora.com",
   children,
   className,
 }: {
   url?: string;
-  children: ReactNode;
+  children: React.ReactNode;
   className?: string;
 }) {
   return (

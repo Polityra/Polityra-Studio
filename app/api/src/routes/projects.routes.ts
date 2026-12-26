@@ -3,6 +3,7 @@
  */
 import { Router, Request, Response, NextFunction } from "express";
 import { getPool } from "../../lib/db";
+import { config } from "../../lib/env";
 import { recordAuditLog } from "../../lib/audit-log";
 import { enqueueGenerationJob } from "../modules/generation/workflow";
 import {
@@ -202,9 +203,15 @@ router.post("/", async (req: Request, res: Response, next: NextFunction) => {
     const baseSubdomain = subdomainFromName(name);
 
     connection = await pool.getConnection();
-    const [lockRows] = await connection.query(
-      "SELECT CASE WHEN pg_try_advisory_lock(727001) THEN 1 ELSE 0 END AS acquired",
-    );
+    // Hostname allocation lock, matched by the RELEASE_LOCK in the finally
+    // block. Postgres uses an advisory lock; MySQL uses a named lock. The
+    // SQLite adapter stubs both (single process, transactions serialized),
+    // so the Postgres-only function must never run against SQLite.
+    const lockSql =
+      config.db.driver === "postgres"
+        ? "SELECT CASE WHEN pg_try_advisory_lock(727001) THEN 1 ELSE 0 END AS acquired"
+        : "SELECT GET_LOCK('cms-project-hostnames', 5) AS acquired";
+    const [lockRows] = await connection.query(lockSql);
     if (Number((lockRows as Array<{ acquired: number | null }>)[0]?.acquired) !== 1) {
       return res.status(503).json({
         error: {

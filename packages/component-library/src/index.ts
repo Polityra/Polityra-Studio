@@ -23,10 +23,10 @@ export {
   type CompleteInput,
   type Turn,
 } from "./generate";
-export { renderPage, renderRoot, exportSite, editorMeta, styleToCss, TAILWIND_CDN, type RenderOptions } from "./render";
+export { renderPage, renderRoot, exportSite, editorMeta, styleToCss, TAILWIND_CDN, EFFECT_CSS, type RenderOptions } from "./render";
 export * from "./ops";
 export { fieldAtPath } from "./paths";
-export { themeCss, fontsHref, tailwindExtend, resolveColors, THEME_PRESETS, FONTS, THEME_OPTIONS, DEFAULT_THEME } from "./theme";
+export { themeCss, tailwindThemeBlock, fontsHref, tailwindExtend, resolveColors, THEME_PRESETS, FONTS, THEME_OPTIONS, DEFAULT_THEME } from "./theme";
 export { ICON_NAMES, SOCIAL_ICONS, icon } from "./icons";
 export { esc, uid, imgSrc, placeholderImage } from "./util";
 export { getPalette, previewDocument, type PaletteGroup, type PaletteItem } from "./editor/palette";

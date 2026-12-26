@@ -4,6 +4,7 @@
 import { Router, Request, Response, NextFunction } from "express";
 import { getPool } from "../../lib/db";
 import { recordAuditLog } from "../../lib/audit-log";
+import { getPublishReadiness } from "../../lib/publish-readiness";
 
 const router = Router();
 
@@ -43,11 +44,23 @@ router.post("/project/:projectId", async (req: Request, res: Response, next: Nex
     const [project] = await getPool().query("SELECT id FROM projects WHERE id = ? AND owner_user_id = ?", [projectId, userId]);
     if (!(project as Array<any>).length) return res.status(404).json({ error: { code: "NOT_FOUND", message: "Project not found.", requestId: (req as any).requestId } });
 
+    // Publish gate — account verification and provider connections required.
+    const readiness = await getPublishReadiness(getPool(), userId);
+    if (!readiness.canPublish) {
+      return res.status(403).json({
+        error: {
+          code: "VERIFICATION_REQUIRED",
+          message: "Complete account verification and connect the required providers before publishing.",
+          requestId: (req as any).requestId,
+          requirements: readiness.requirements.filter((item) => !item.met),
+        },
+      });
+    }
     // Get current version if none specified
     let ver = versionId;
     if (!ver) {
       const [verRows] = await getPool().query("SELECT current_version_number FROM projects WHERE id = ?", [projectId]);
-      ver = ((verRows as any).rows?.[0]?.current_version_number ?? 1) as number;
+      ver = ((verRows as Array<any>)[0]?.current_version_number ?? 1) as number;
     }
 
     const result = await getPool().query("INSERT INTO deployments (project_id, project_version_id, created_by_user_id, target, status) VALUES (?, ?, ?, ?, 'queued')", [projectId, ver, userId, target]);

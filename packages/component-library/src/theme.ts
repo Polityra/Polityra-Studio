@@ -31,6 +31,18 @@ export const THEME_PRESETS: Record<string, { primary: string; accent: string; vi
   orange: { primary: "#ea580c", accent: "#0ea5e9", vibe: "energetic, fitness, events" },
   teal: { primary: "#0d9488", accent: "#f43f5e", vibe: "calm, medical, services" },
   mono: { primary: "#111827", accent: "#6b7280", vibe: "minimal, portfolio, editorial" },
+  lime: { primary: "#65a30d", accent: "#f97316", vibe: "organic, sports, playful" },
+  cyan: { primary: "#0891b2", accent: "#a855f7", vibe: "tech, analytics, fresh" },
+  pink: { primary: "#db2777", accent: "#8b5cf6", vibe: "fashion, beauty, fun" },
+  slate2: { primary: "#475569", accent: "#14b8a6", vibe: "professional, calm, corporate" },
+  midnight: { primary: "#6366f1", accent: "#22d3ee", vibe: "night, premium, tech" },
+  candy: { primary: "#f472b6", accent: "#fbbf24", vibe: "kids, events, sweets" },
+  forest: { primary: "#166534", accent: "#ca8a04", vibe: "outdoors, eco, nature" },
+  sunset: { primary: "#f97316", accent: "#ec4899", vibe: "creative, warm, lifestyle" },
+  ocean: { primary: "#1e40af", accent: "#06b6d4", vibe: "trust, finance, depth" },
+  grape: { primary: "#9333ea", accent: "#84cc16", vibe: "bold, music, nightlife" },
+  gold: { primary: "#b45309", accent: "#78716c", vibe: "luxury, jewelry, premium" },
+  mint: { primary: "#10b981", accent: "#8b5cf6", vibe: "wellness, health, clean" },
 };
 
 /** Whitelisted fonts: name -> Google Fonts family parameter + CSS fallback. */
@@ -118,6 +130,38 @@ export function fontsHref(theme: ThemeInput): string {
   const names = new Set([theme.fontHeading ?? DEFAULT_THEME.fontHeading, theme.fontBody ?? DEFAULT_THEME.fontBody]);
   const fams = [...names].filter((n) => FONTS[n]).map((n) => "family=" + FONTS[n].google);
   return fams.length ? `https://fonts.googleapis.com/css2?${fams.join("&")}&display=swap` : "";
+}
+
+/**
+ * Tailwind v4 `@theme` block for build-time scaffolds (Next.js / Vite).
+ *
+ * Statically resolves the document theme into Tailwind's theme namespaces
+ * (--color-*, --font-*, --radius-*) so every semantic utility used by the
+ * components (bg-primary, text-primary-fg, bg-surface, text-fg, text-muted,
+ * border-line, font-heading, font-body, rounded-theme, rounded-btn) works
+ * without a tailwind.config file. Pair it with `@import "tailwindcss";`.
+ */
+export function tailwindThemeBlock(theme: ThemeInput): string {
+  const colors = resolveColors(theme);
+  const fh = FONTS[theme.fontHeading ?? ""] ?? FONTS[DEFAULT_THEME.fontHeading];
+  const fb = FONTS[theme.fontBody ?? ""] ?? FONTS[DEFAULT_THEME.fontBody];
+  const [r, rb] = RADIUS[theme.radius ?? DEFAULT_THEME.radius] ?? RADIUS.md;
+  const lines = [
+    `  --color-primary: ${colors.primary};`,
+    `  --color-primary-fg: ${colors.primaryFg};`,
+    `  --color-accent: ${colors.accent};`,
+    `  --color-accent-fg: ${colors.accentFg};`,
+    `  --color-bg: ${colors.bg};`,
+    `  --color-surface: ${colors.surface};`,
+    `  --color-fg: ${colors.fg};`,
+    `  --color-muted: ${colors.muted};`,
+    `  --color-line: ${colors.line};`,
+    `  --font-heading: ${fh.stack};`,
+    `  --font-body: ${fb.stack};`,
+    `  --radius-theme: ${r};`,
+    `  --radius-btn: ${rb};`,
+  ];
+  return `@theme {\n${lines.join("\n")}\n}`;
 }
 
 const rgbVar = (name: string) => `rgb(var(--c-${name}) / <alpha-value>)`;

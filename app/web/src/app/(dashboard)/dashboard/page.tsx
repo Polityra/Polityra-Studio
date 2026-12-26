@@ -1,5 +1,7 @@
 
 import { redirect } from "next/navigation";
+import { getLocale } from "@/lib/i18n/server";
+import { localizedHref } from "@/lib/i18n/routes";
 import { ApiError, request } from "@/lib/api/proxy";
 
 interface AuthUser {
@@ -11,14 +13,15 @@ interface AuthUser {
 }
 
 export default async function DashboardRouter() {
+  const locale = await getLocale();
   let user: AuthUser | undefined;
 
   try {
-    const result = await request<AuthUser>("/api/auth/me");
+    const result = await request<AuthUser>("/api/auth/role-check");
     user = result.data;
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
-      redirect("/login");
+      redirect(localizedHref("/login", locale));
     }
 
     // Do not hide backend errors as authentication failures.
@@ -26,21 +29,21 @@ export default async function DashboardRouter() {
   }
 
   if (!user?.userId) {
-    redirect("/login");
+    redirect(localizedHref("/login", locale));
   }
 
   if (user.status && user.status !== "active") {
-    redirect("/login");
+    redirect(localizedHref("/login", locale));
   }
 
   switch (user.role?.toLowerCase()) {
     case "admin":
-      redirect("/dashboard/admin");
+      redirect(localizedHref("/dashboard/admin", locale));
 
     case "customer":
-      redirect("/dashboard/customer");
+      redirect(localizedHref("/dashboard/customer", locale));
 
     default:
-      redirect("/login");
+      redirect(localizedHref("/login", locale));
   }
 }

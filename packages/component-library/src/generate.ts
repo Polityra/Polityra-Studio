@@ -22,6 +22,8 @@ export interface GenerateDocumentOptions {
   complete: (input: CompleteInput) => Promise<string>;
   maxAttempts?: number;
   catalog?: CatalogOptions;
+  /** Framework the project will be scaffolded for (informs page-count guidance). */
+  framework?: string;
   onAttempt?: (attempt: number, previousIssues?: Issue[]) => void;
 }
 
@@ -79,11 +81,12 @@ export function extractJson(text: string): unknown | null {
   return null;
 }
 
-export function buildUserPrompt(prompt: string, current?: PageDocument | null): string {
+export function buildUserPrompt(prompt: string, current?: PageDocument | null, framework?: string): string {
+  const fw = framework ? ` The site will be scaffolded for the ${framework} framework (one document page = one route).` : "";
   if (current) {
-    return `CURRENT SITE DOCUMENT:\n${describeDocumentForAI(current)}\n\nCHANGE REQUEST:\n${prompt}\n\nReturn the complete updated JSON document.`;
+    return `CURRENT SITE DOCUMENT:\n${describeDocumentForAI(current)}\n\nCHANGE REQUEST:\n${prompt}${fw}\n\nReturn the complete updated JSON document.`;
   }
-  return `Create a website for this request:\n\n${prompt}\n\nReturn the JSON document.`;
+  return `Create a website for this request:${fw}\n\n${prompt}\n\nReturn the JSON document.`;
 }
 
 function promoteNestedSections(input: unknown): { document: unknown; warnings: Issue[] } {
@@ -171,7 +174,7 @@ export async function generateDocument(opts: GenerateDocumentOptions): Promise<G
   const max = Math.max(1, opts.maxAttempts ?? 3);
   const system = buildSystemPrompt(opts.catalog);
   const history: Turn[] = [];
-  let prompt = buildUserPrompt(opts.prompt, opts.current);
+  let prompt = buildUserPrompt(opts.prompt, opts.current, opts.framework);
   let lastIssues: Issue[] = [];
   let raw = "";
 

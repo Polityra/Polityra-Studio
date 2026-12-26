@@ -14,18 +14,13 @@ import {
   AlertCircle,
 } from "lucide-react";
 
-import { AppShell, type NavItem } from "@/components/layout/app-shell";
+import { AppShell } from "@/components/layout/app-shell";
+import { useAdminNavItems } from "@/components/layout/use-nav-items";
 import { PageHeader } from "@/components/layout/types";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-
-const sidebarItems: NavItem[] = [
-  { label: "Overview", href: "/dashboard/admin" },
-  { label: "Users", href: "/admin/users" },
-  { label: "Projects", href: "/admin/projects" },
-  { label: "Audit Log", href: "/profile/admin/history" },
-  { label: "Settings", href: "/profile/admin/settings" },
-];
+import { useLocale, useTexts } from "@/lib/i18n/provider";
+import { localizedHref } from "@/lib/i18n/routes";
 
 interface AdminUser {
   userId?: number | string;
@@ -112,7 +107,7 @@ function extractStats(result: any): AdminStats {
   };
 }
 
-function extractActivity(result: any): Activity[] {
+function extractActivity(result: any, activityRecorded: string): Activity[] {
   const value = unwrapData(result);
   const items = Array.isArray(value)
     ? value
@@ -125,7 +120,7 @@ function extractActivity(result: any): Activity[] {
     message:
       item.message ??
       item.description ??
-      [
+      ([
         item.actor,
         typeof item.action === "string"
           ? item.action.replace(/[._]/g, " ")
@@ -133,25 +128,24 @@ function extractActivity(result: any): Activity[] {
         item.resource ? `(${item.resource})` : null,
       ]
         .filter(Boolean)
-        .join(" ") ??
-      "Activity recorded",
+        .join(" ") || activityRecorded),
     createdAt: item.createdAt ?? item.created_at,
     timeAgo: item.timeAgo ?? item.time_ago,
   }));
 }
 
-function formatTime(activity: Activity) {
+function formatTime(activity: Activity, locale: string, recent: string) {
   if (activity.timeAgo) return activity.timeAgo;
-  if (!activity.createdAt) return "Recent";
+  if (!activity.createdAt) return recent;
 
   const date = new Date(activity.createdAt);
-  if (Number.isNaN(date.getTime())) return "Recent";
+  if (Number.isNaN(date.getTime())) return recent;
 
-  return date.toLocaleDateString();
+  return date.toLocaleDateString(locale);
 }
 
-function formatRevenue(value: number) {
-  return new Intl.NumberFormat("en-US", {
+function formatRevenue(value: number, locale: string) {
+  return new Intl.NumberFormat(locale, {
     style: "currency",
     currency: "USD",
     maximumFractionDigits: 2,
@@ -160,6 +154,9 @@ function formatRevenue(value: number) {
 
 export default function AdminDashboardPage() {
   const router = useRouter();
+  const t = useTexts();
+  const locale = useLocale();
+  const sidebarItems = useAdminNavItems();
 
   const [user, setUser] = useState<AdminUser | null>(null);
   const [stats, setStats] = useState<AdminStats>(emptyStats);
@@ -179,17 +176,17 @@ export default function AdminDashboardPage() {
       ]);
 
       setStats(extractStats(statsResult));
-      setActivity(extractActivity(activityResult));
+      setActivity(extractActivity(activityResult, t.dash.adminDashboard.activityRecorded));
     } catch (err) {
       setError(
         err instanceof Error
           ? err.message
-          : "Failed to load admin dashboard data.",
+          : t.dash.adminDashboard.loadFailed,
       );
     } finally {
       setDataLoading(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     let cancelled = false;
@@ -202,7 +199,7 @@ export default function AdminDashboardPage() {
         if (cancelled) return;
 
         if (account.role?.toLowerCase() !== "admin") {
-          router.replace("/dashboard/customer");
+          router.replace(localizedHref("/dashboard/customer", locale));
           return;
         }
 
@@ -217,12 +214,12 @@ export default function AdminDashboardPage() {
         if (cancelled) return;
 
         setStats(extractStats(statsResult));
-        setActivity(extractActivity(activityResult));
+        setActivity(extractActivity(activityResult, t.dash.adminDashboard.activityRecorded));
       } catch {
         if (cancelled) return;
 
         // An unauthenticated or unverifiable session must not see the dashboard.
-        router.replace("/login");
+        router.replace(localizedHref("/login", locale));
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -237,23 +234,23 @@ export default function AdminDashboardPage() {
 
   const statCards = [
     {
-      label: "Total Users",
-      value: stats.totalUsers.toLocaleString(),
+      label: t.dash.adminDashboard.totalUsers,
+      value: stats.totalUsers.toLocaleString(locale),
       icon: <Users className="h-5 w-5" />,
     },
     {
-      label: "Total Projects",
-      value: stats.totalProjects.toLocaleString(),
+      label: t.dash.adminDashboard.totalProjects,
+      value: stats.totalProjects.toLocaleString(locale),
       icon: <FolderGit2 className="h-5 w-5" />,
     },
     {
-      label: "Active Subscriptions",
-      value: stats.activeSubscriptions.toLocaleString(),
+      label: t.dash.adminDashboard.activeSubscriptions,
+      value: stats.activeSubscriptions.toLocaleString(locale),
       icon: <Shield className="h-5 w-5" />,
     },
     {
-      label: "Revenue (MTD)",
-      value: formatRevenue(stats.revenueThisMonth),
+      label: t.dash.adminDashboard.revenueMtd,
+      value: formatRevenue(stats.revenueThisMonth, locale),
       icon: <DollarSign className="h-5 w-5" />,
     },
   ];
@@ -263,14 +260,14 @@ export default function AdminDashboardPage() {
     return (
       <AppShell
         sidebarItems={sidebarItems}
-        user={{ name: "Loading...", email: "" }}
+        user={{ name: t.dash.common.loading, email: "" }}
       >
         <div className="flex min-h-[50vh] flex-col items-center justify-center gap-4">
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cobalt/20 bg-cobalt-50">
             <Loader2 className="h-5 w-5 animate-spin text-cobalt" />
           </div>
           <p className="text-sm text-muted">
-            Verifying administrator access...
+            {t.dash.adminDashboard.verifying}
           </p>
         </div>
       </AppShell>
@@ -283,15 +280,15 @@ export default function AdminDashboardPage() {
     <AppShell
       sidebarItems={sidebarItems}
       user={{
-        name: user.displayName || user.name || "Administrator",
+        name: user.displayName || user.name || t.dash.adminDashboard.administrator,
         email: user.email,
       }}
     >
       <div className="space-y-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <PageHeader
-            title="Admin dashboard"
-            description="Platform overview and management."
+            title={t.dash.adminDashboard.title}
+            description={t.dash.adminDashboard.description}
           />
 
           <Button
@@ -307,7 +304,7 @@ export default function AdminDashboardPage() {
             ) : (
               <RefreshCw className="h-4 w-4" />
             )}
-            Refresh data
+            {t.dash.adminDashboard.refresh}
           </Button>
         </div>
 
@@ -319,7 +316,7 @@ export default function AdminDashboardPage() {
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <div>
               <p className="font-medium text-danger">
-                Could not load all dashboard data
+                {t.dash.adminDashboard.statsFailedTitle}
               </p>
               <p className="mt-1 leading-6">{error}</p>
             </div>
@@ -329,7 +326,7 @@ export default function AdminDashboardPage() {
         <section>
           <div className="mb-4">
             <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
-              Platform overview
+              {t.dash.adminDashboard.platformOverview}
             </p>
           </div>
 
@@ -362,18 +359,18 @@ export default function AdminDashboardPage() {
               <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="text-lg font-semibold tracking-tight text-ink">
-                    Recent activity
+                    {t.dash.adminDashboard.recentActivity}
                   </h2>
                   <p className="mt-1 text-sm text-muted">
-                    Latest recorded platform events.
+                    {t.dash.adminDashboard.latestEvents}
                   </p>
                 </div>
 
                 <Link
-                  href="/profile/admin/history"
+                  href={localizedHref("/profile/admin/history", locale)}
                   className="rounded-full border border-line bg-canvas px-3 py-1.5 text-xs text-muted transition-colors hover:border-cobalt/40 hover:text-cobalt"
                 >
-                  View audit log
+                  {t.dash.adminDashboard.viewAuditLog}
                 </Link>
               </div>
 
@@ -383,7 +380,7 @@ export default function AdminDashboardPage() {
                     <RefreshCw className="h-4 w-4 text-muted" />
                   </div>
                   <p className="text-sm text-muted">
-                    No recent activity is available.
+                    {t.dash.adminDashboard.noActivity}
                   </p>
                 </div>
               ) : (
@@ -401,7 +398,7 @@ export default function AdminDashboardPage() {
                       </div>
 
                       <span className="shrink-0 pl-5 text-xs text-muted sm:pl-0">
-                        {formatTime(item)}
+                        {formatTime(item, locale, t.dash.adminDashboard.recent)}
                       </span>
                     </div>
                   ))}

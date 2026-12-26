@@ -3,7 +3,7 @@
  * Lenient on cosmetic problems (they become warnings and are auto-fixed),
  * strict on structure (unknown components, illegal nesting, empty required lists).
  */
-import type { Field, Node, NodeStyle, Page, PageDocument, PropSchema, ThemeInput } from "./types";
+import type { Field, Node, NodeStyle, Page, PageDocument, PropSchema, SiteIntegrations, ThemeInput } from "./types";
 import { getComponent, registry, defaultProps } from "./registry";
 import { hasIcon } from "./icons";
 import { DEFAULT_THEME, FONTS, HEX, THEME_PRESETS, COLOR_TOKENS } from "./theme";
@@ -304,6 +304,33 @@ export function normalizePagePath(p: unknown): string | null {
   return /^\/[a-z0-9\-_/]*$/.test(s) && s.length <= 80 ? s : null;
 }
 
+/**
+ * Validate the optional integrations block. Lenient: wrong values become
+ * warnings and are dropped; unknown keys are ignored.
+ */
+export function validateIntegrations(raw: any, c: Ctx): SiteIntegrations | undefined {
+  if (raw === undefined || raw === null) return undefined;
+  if (typeof raw !== "object" || Array.isArray(raw)) {
+    warn(c, "integrations", "expected an object; ignored");
+    return undefined;
+  }
+  const out: SiteIntegrations = {};
+  for (const key of ["contact", "commerce"] as const) {
+    const v = raw[key];
+    if (v === undefined) continue;
+    if (typeof v === "boolean") out[key] = v;
+    else if (v === "true") out[key] = true;
+    else if (v === "false") out[key] = false;
+    else warn(c, `integrations.${key}`, "expected a boolean; ignored");
+  }
+  for (const key of Object.keys(raw)) {
+    if (key !== "contact" && key !== "commerce") {
+      warn(c, `integrations.${key}`, "unknown integration; dropped");
+    }
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
 export function validateDocument(input: unknown): ValidationResult {
   const c: Ctx = { errors: [], warnings: [] };
   const raw: any = input;
@@ -316,6 +343,7 @@ export function validateDocument(input: unknown): ValidationResult {
     language: typeof raw.meta?.language === "string" && /^[a-z]{2}(-[A-Za-z]{2})?$/.test(raw.meta.language) ? raw.meta.language : "en",
   };
   const theme = validateTheme(raw.theme, c);
+  const integrations = validateIntegrations(raw.integrations, c);
 
   if (!Array.isArray(raw.pages) || raw.pages.length === 0) {
     fail(c, "pages", "pages must be a non-empty array");
@@ -369,7 +397,12 @@ export function validateDocument(input: unknown): ValidationResult {
   }
   if (c.errors.length) return { ok: false, errors: c.errors, warnings: c.warnings };
   pages.sort((a, b) => (a.path === "/" ? -1 : b.path === "/" ? 1 : 0));
-  return { ok: true, document: { version: 1, meta, theme, pages }, errors: [], warnings: c.warnings };
+  return {
+    ok: true,
+    document: { version: 1, meta, theme, ...(integrations ? { integrations } : {}), pages },
+    errors: [],
+    warnings: c.warnings,
+  };
 }
 
 export function issuesToText(issues: Issue[], limit = 25): string {

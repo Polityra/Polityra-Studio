@@ -280,6 +280,145 @@ export const contentComponents = [
       (p.language ? `<div class="border-b border-white/10 px-4 py-2 text-xs uppercase tracking-wider text-slate-400">${esc(p.language)}</div>` : "") +
       `<pre class="overflow-x-auto p-4 text-sm leading-relaxed"><code ${ctx.e("code")}>${esc(p.code)}</code></pre></div>`,
   }),
+
+  defineComponent({
+    type: "stat",
+    label: "Stat",
+    category: "content",
+    level: "block",
+    description: "Single big number with a label — for inline emphasis inside any section.",
+    props: {
+      value: f.text("Value", "10k+", { max: 14 }),
+      label: f.text("Label", "Happy customers", { max: 50 }),
+      align: f.select("Alignment", ["left", "center"], "left"),
+    },
+    resize: { width: true },
+    render: (p, ctx) =>
+      `<div class="${cx(p.align === "center" && "text-center")}"><p class="font-heading text-4xl font-bold tracking-tight text-primary" ${ctx.e("value")}>${esc(p.value)}</p><p class="mt-1 text-muted" ${ctx.e("label")}>${esc(p.label)}</p></div>`,
+  }),
+
+  defineComponent({
+    type: "icon-list",
+    label: "Icon list",
+    category: "content",
+    level: "block",
+    description: "Vertical list of icon + title + text rows. Great for contact details, specs or mini-features.",
+    props: {
+      items: f.list(
+        "Items",
+        { icon: f.icon("Icon", "check"), title: f.text("Title", "Point", { max: 60 }), text: f.text("Text", "Short description.", { max: 140, optional: true }) },
+        [
+          { icon: "check-circle", title: "Included in every plan", text: "No add-ons or hidden costs." },
+          { icon: "clock", title: "Setup in minutes", text: "No installation required." },
+          { icon: "shield", title: "Secure by default", text: "Encrypted and backed up." },
+        ],
+        { min: 1, max: 8 },
+      ),
+      size: f.select("Size", ["sm", "md"], "md"),
+    },
+    resize: { width: true },
+    render: (p, ctx) => {
+      const box = p.size === "sm" ? "h-8 w-8" : "h-10 w-10";
+      const glyph = p.size === "sm" ? "h-4 w-4" : "h-5 w-5";
+      return `<ul class="space-y-4">${arr<any>(p.items)
+        .map(
+          (it, i) =>
+            `<li class="flex items-start gap-3"><span class="${cx("mt-0.5 flex shrink-0 items-center justify-center rounded-theme bg-primary/10 text-primary", box)}">${icon(it.icon, glyph)}</span><div><p class="font-medium" ${ctx.e(`items.${i}.title`)}>${esc(it.title)}</p>${it.text ? `<p class="text-sm text-muted" ${ctx.e(`items.${i}.text`)}>${esc(it.text)}</p>` : ""}</div></li>`,
+        )
+        .join("")}</ul>`;
+    },
+  }),
+
+  defineComponent({
+    type: "avatar",
+    label: "Avatar",
+    category: "content",
+    level: "block",
+    description: "Round avatar with optional name and role beneath it.",
+    props: {
+      src: f.image("Image", "placeholder:Portrait", { optional: true }),
+      name: f.text("Name", "Jane Doe", { max: 50, optional: true }),
+      role: f.text("Role", "", { max: 50, optional: true }),
+      size: f.select("Size", ["sm", "md", "lg"], "md"),
+      align: f.select("Alignment", ["left", "center"], "left"),
+    },
+    resize: { width: true },
+    render: (p, ctx) => {
+      const box = pick({ sm: "h-10 w-10 text-sm", md: "h-16 w-16 text-lg", lg: "h-24 w-24 text-2xl" }, p.size);
+      const img = p.src
+        ? `<img src="${esc(imgSrc(p.src, 192, 192))}" alt="${esc(p.name)}" class="${box} rounded-full object-cover">`
+        : `<span class="${cx("flex items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent font-bold text-white", box)}">${esc(String(p.name || "?").trim().charAt(0).toUpperCase())}</span>`;
+      return `<div class="${cx("flex flex-col gap-2", p.align === "center" && "items-center text-center")}">${img}${p.name ? `<p class="font-medium" ${ctx.e("name")}>${esc(p.name)}</p>` : ""}${p.role ? `<p class="text-sm text-muted" ${ctx.e("role")}>${esc(p.role)}</p>` : ""}</div>`;
+    },
+  }),
+
+  defineComponent({
+    type: "details",
+    label: "Details disclosure",
+    category: "content",
+    level: "block",
+    description: "Expandable summary/content pair (pure CSS, no JavaScript).",
+    props: {
+      summary: f.text("Summary", "Read more", { max: 80 }),
+      text: f.area("Content", "The hidden content revealed when expanded.", { max: 800 }),
+    },
+    resize: { width: true },
+    render: (p, ctx) => {
+      const open = ctx.mode === "edit" ? " open" : "";
+      return `<details${open} class="group rounded-theme border border-line bg-surface p-4 text-fg"><summary class="flex cursor-pointer list-none items-center justify-between gap-3 font-medium"><span ${ctx.e("summary")}>${esc(p.summary)}</span><span class="shrink-0 transition group-open:rotate-180">${icon("chevron-down", "h-4 w-4")}</span></summary><p class="mt-3 leading-relaxed text-muted" ${ctx.e("text")}>${esc(p.text)}</p></details>`;
+    },
+  }),
+
+  defineComponent({
+    type: "progress-block",
+    label: "Progress bar",
+    category: "content",
+    level: "block",
+    description: "Single labeled progress bar with percentage.",
+    props: {
+      label: f.text("Label", "Design", { max: 40 }),
+      value: f.num("Value (0-100)", 80, 0, 100),
+      variant: f.select("Style", ["solid", "gradient"], "solid"),
+    },
+    resize: { width: true },
+    render: (p, ctx) => {
+      const v = Math.max(0, Math.min(100, Number(p.value) || 0));
+      const fill = p.variant === "gradient" ? "bg-gradient-to-r from-primary to-accent" : "bg-primary";
+      return `<div><div class="mb-2 flex justify-between text-sm font-medium"><span ${ctx.e("label")}>${esc(p.label)}</span><span>${v}%</span></div><div class="h-2.5 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuenow="${v}" aria-valuemin="0" aria-valuemax="100"><div class="${cx("h-full rounded-full", fill)}" style="width:${v}%"></div></div></div>`;
+    },
+  }),
+
+  defineComponent({
+    type: "table-of-contents",
+    label: "Table of contents",
+    category: "content",
+    level: "block",
+    description: "Linked list of anchor jumps for long pages.",
+    aiHint: 'Each item links to a section anchor, e.g. "#" + the target section\'s anchor id.',
+    props: {
+      title: f.text("Title", "On this page", { max: 40, optional: true }),
+      items: f.list(
+        "Links",
+        { label: f.text("Label", "Section", { max: 40 }), href: f.url("Link", "#", { ai: 'anchor link like "#pricing"' }) },
+        [
+          { label: "Features", href: "#features" },
+          { label: "Pricing", href: "#pricing" },
+          { label: "FAQ", href: "#faq" },
+        ],
+        { min: 1, max: 10 },
+      ),
+    },
+    resize: { width: true },
+    render: (p, ctx) =>
+      `<nav class="rounded-theme border border-line bg-surface p-5 text-fg" aria-label="Table of contents">` +
+      (p.title ? `<p class="mb-3 text-sm font-semibold uppercase tracking-wider text-muted" ${ctx.e("title")}>${esc(p.title)}</p>` : "") +
+      `<ul class="space-y-2 text-sm">${arr<any>(p.items)
+        .map(
+          (it, i) =>
+            `<li><a href="${esc(ctx.href(it.href))}" class="flex items-center gap-2 text-primary transition hover:underline"><span class="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true"></span><span ${ctx.e(`items.${i}.label`)}>${esc(it.label)}</span></a></li>`,
+        )
+        .join("")}</ul></nav>`,
+  }),
 ];
 
 void ICON_NAMES;

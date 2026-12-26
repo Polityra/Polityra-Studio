@@ -1,7 +1,8 @@
 import { defineComponent, f } from "../fields";
 import { icon } from "../icons";
 import { arr, cx, esc, imgSrc, pick } from "../util";
-import { btn, header, headerProps, iconBox, isDark, muted, section, sectionProps, bgClass, INPUT_CLS } from "./_shared";
+import { btn, header, headerProps, iconBox, isDark, muted, section, sectionProps, bgClass, glow, INPUT_CLS } from "./_shared";
+import { videoEmbed } from "./media";
 
 const FEATURE_COLS: Record<string, string> = {
   "2": "sm:grid-cols-2",
@@ -436,11 +437,240 @@ export const marketingComponents = [
     },
     render: (p, ctx) => {
       const dark = isDark(p);
-      const form = `<form method="post" action="${esc(ctx.formAction)}" class="mt-6 flex w-full max-w-md flex-col gap-3 sm:flex-row"><input type="hidden" name="_form" value="newsletter"><input type="email" name="email" required placeholder="${esc(p.placeholder)}" aria-label="Email" class="${INPUT_CLS}">${btn(ctx, p.buttonLabel, "#", "primary", dark, "buttonLabel", "md", { submit: true })}</form>`;
+      const form = `<form method="post" action="${esc(ctx.formAction)}" class="mt-6 flex w-full max-w-md flex-col gap-3 sm:flex-row"><input type="hidden" name="_form" value="newsletter"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0"><input type="email" name="email" required placeholder="${esc(p.placeholder)}" aria-label="Email" class="${INPUT_CLS}">${btn(ctx, p.buttonLabel, "#", "primary", dark, "buttonLabel", "md", { submit: true })}</form>`;
       const head = `<h2 class="font-heading text-3xl font-bold tracking-tight" ${ctx.e("heading")}>${esc(p.heading)}</h2>${p.text ? `<p class="${cx("mt-3 text-lg", muted(dark))}" ${ctx.e("text")}>${esc(p.text)}</p>` : ""}`;
       if (p.variant === "card")
         return section(p, `<div class="mx-auto max-w-2xl rounded-3xl border border-line bg-bg p-10 text-center text-fg shadow-sm"><div class="flex flex-col items-center">${head.replace("text-muted", "text-muted")}${form}</div></div>`);
       return section(p, `<div class="flex flex-col items-center text-center">${head}${form}</div>`);
+    },
+  }),
+
+  defineComponent({
+    type: "comparison-table",
+    label: "Comparison table",
+    category: "marketing",
+    level: "section",
+    description: "Feature-by-feature comparison of plans or products with check/cross marks.",
+    aiHint: "2-4 columns. Use \"yes\", \"no\" or a short text as each cell's value.",
+    props: {
+      ...sectionProps(),
+      ...headerProps({ eyebrow: "Compare", heading: "Which plan is right for you?", sub: "" }),
+      columns: f.strs("Columns", ["Basic", "Pro", "Business"], { max: 4, maxItem: 30 }),
+      rows: f.list(
+        "Rows",
+        {
+          feature: f.text("Feature", "Feature", { max: 60 }),
+          values: f.strs("Values", ["yes", "no", "yes"], { max: 4, maxItem: 40, ai: 'one value per column: "yes", "no" or short text' }),
+        },
+        [
+          { feature: "Projects", values: ["3", "Unlimited", "Unlimited"] },
+          { feature: "Analytics", values: ["yes", "yes", "yes"] },
+          { feature: "Custom domain", values: ["no", "yes", "yes"] },
+          { feature: "Priority support", values: ["no", "no", "yes"] },
+        ],
+        { min: 2, max: 12 },
+      ),
+      highlightColumn: f.num("Highlight column (1-based, 0 = none)", 2, 0, 4, { optional: true }),
+    },
+    render: (p, ctx) => {
+      const cols = arr<string>(p.columns);
+      const hl = Number(p.highlightColumn) || 0;
+      const mark = (v: string) => {
+        const s = String(v).trim().toLowerCase();
+        if (s === "yes" || s === "✓" || s === "true") return `<span class="text-emerald-600">${icon("check", "h-5 w-5")}</span>`;
+        if (s === "no" || s === "✗" || s === "false") return `<span class="text-rose-400">${icon("x", "h-5 w-5")}</span>`;
+        return esc(v);
+      };
+      const head = cols
+        .map((c, i) => `<th scope="col" class="px-4 py-3 text-left font-semibold ${i + 1 === hl ? "text-primary" : ""}" ${ctx.e(`columns.${i}`)}>${esc(c)}${i + 1 === hl ? " ★" : ""}</th>`)
+        .join("");
+      const body = arr<any>(p.rows)
+        .map(
+          (r, ri) =>
+            `<tr class="${ri % 2 === 1 ? "bg-surface" : ""}"><td class="border-t border-line px-4 py-3 font-medium" ${ctx.e(`rows.${ri}.feature`)}>${esc(r.feature)}</td>` +
+            cols
+              .map((_, ci) => {
+                const v = arr<string>(r.values)[ci] ?? "";
+                return `<td class="border-t border-line px-4 py-3 ${ci + 1 === hl ? "bg-primary/5" : ""}">${mark(v)}</td>`;
+              })
+              .join("") +
+            `</tr>`,
+        )
+        .join("");
+      return section(
+        p,
+        `${header(p, ctx, isDark(p))}<div class="overflow-x-auto rounded-theme border border-line bg-bg text-fg"><table class="w-full min-w-[32rem] border-collapse text-sm"><thead class="bg-surface"><tr><th scope="col" class="px-4 py-3 text-left font-semibold">Feature</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`,
+      );
+    },
+  }),
+
+  defineComponent({
+    type: "video-feature",
+    label: "Video feature",
+    category: "marketing",
+    level: "section",
+    description: "Embedded video beside text — great for demos, walkthroughs and product tours.",
+    aiHint: "YouTube/Vimeo URL or direct .mp4. Alternate direction with feature-split sections.",
+    props: {
+      ...sectionProps(),
+      reverse: f.bool("Video on right", false),
+      eyebrow: f.text("Eyebrow", "See it in action", { max: 60, optional: true }),
+      heading: f.text("Heading", "Watch how it works", { max: 120 }),
+      text: f.area("Text", "A short paragraph that frames the video and its takeaway.", { max: 400 }),
+      bullets: f.strs("Bullet points", ["No setup required", "Works on any device"], { max: 5, maxItem: 100, optional: true }),
+      ctaLabel: f.text("Button label", "", { max: 30, optional: true }),
+      ctaHref: f.url("Button link", "#", { optional: true }),
+      url: f.url("Video URL", "https://www.youtube.com/watch?v=dQw4w9WgXcQ", { ai: "YouTube/Vimeo page URL or direct .mp4/.webm URL" }),
+      title: f.text("Video title", "Product demo", { max: 100 }),
+    },
+    render: (p, ctx) => {
+      const dark = isDark(p);
+      const v = videoEmbed(p.url);
+      const box = cx("w-full overflow-hidden rounded-theme bg-slate-900 aspect-video");
+      const video = !v
+        ? `<div class="${box} flex items-center justify-center text-sm text-slate-300">Unsupported video URL</div>`
+        : v.kind === "file"
+          ? `<div class="${box}"><video controls preload="metadata" class="h-full w-full" src="${esc(v.src)}" title="${esc(p.title)}"></video></div>`
+          : `<div class="${box}"><iframe src="${esc(v.src)}" title="${esc(p.title)}" loading="lazy" allowfullscreen referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups" class="h-full w-full border-0"></iframe></div>`;
+      const text =
+        (p.eyebrow ? `<p class="${cx("mb-3 text-sm font-semibold uppercase tracking-wider", dark ? "opacity-80" : "text-primary")}" ${ctx.e("eyebrow")}>${esc(p.eyebrow)}</p>` : "") +
+        `<h2 class="font-heading text-3xl font-bold tracking-tight sm:text-4xl" ${ctx.e("heading")}>${esc(p.heading)}</h2>` +
+        `<p class="${cx("mt-4 text-lg leading-relaxed", muted(dark))}" ${ctx.e("text")}>${esc(p.text)}</p>` +
+        (arr(p.bullets).length ? `<ul class="mt-6 space-y-3">${arr<string>(p.bullets).map((b, i) => `<li class="flex items-start gap-3"><span class="mt-0.5 shrink-0 text-primary">${icon("check-circle", "h-5 w-5")}</span><span ${ctx.e(`bullets.${i}`)}>${esc(b)}</span></li>`).join("")}</ul>` : "") +
+        (p.ctaLabel ? `<div class="mt-8">${btn(ctx, p.ctaLabel, p.ctaHref, "primary", dark, "ctaLabel", "md")}</div>` : "");
+      return section(
+        p,
+        `<div class="grid items-center gap-12 md:grid-cols-2 lg:gap-16"><div class="${cx(p.reverse && "md:order-2")}">${text}</div><div class="${cx(p.reverse && "md:order-1")} ${glow(false)} rounded-theme">${video}</div></div>`,
+      );
+    },
+  }),
+
+  defineComponent({
+    type: "benefit-list",
+    label: "Benefit list",
+    category: "marketing",
+    level: "section",
+    description: "Two-column list of benefits with gradient check icons — a scannable value summary.",
+    aiHint: "4-8 short benefits. Complements a features section without repeating it.",
+    props: {
+      ...sectionProps("surface", "lg"),
+      ...headerProps({ eyebrow: "Benefits", heading: "What you get", sub: "" }),
+      columns: f.select("Columns", ["1", "2"], "2"),
+      items: f.strs("Benefits", ["Set up in minutes, no code required", "Works on every device", "Free updates forever", "Cancel anytime"], { max: 8, maxItem: 120 }),
+    },
+    render: (p, ctx) => {
+      const items = arr<string>(p.items);
+      const cols = p.columns === "2" ? "sm:grid-cols-2" : "grid-cols-1";
+      return section(
+        p,
+        `${header(p, ctx, isDark(p))}<ul class="grid max-w-4xl gap-4 ${cols} mx-auto">${items
+          .map(
+            (t, i) =>
+              `<li class="flex items-start gap-3 rounded-theme border border-line bg-bg p-4 text-fg shadow-sm"><span class="mt-0.5 shrink-0 flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent text-white">${icon("check", "h-3.5 w-3.5")}</span><span class="leading-relaxed" ${ctx.e(`items.${i}`)}>${esc(t)}</span></li>`,
+          )
+          .join("")}</ul>`,
+      );
+    },
+  }),
+
+  defineComponent({
+    type: "stat-cards",
+    label: "Stat cards",
+    category: "marketing",
+    level: "section",
+    description: "Key numbers as elevated cards with icons and optional descriptions.",
+    aiHint: "2-4 cards. value includes units, e.g. \"10k+\", \"99.9%\".",
+    props: {
+      ...sectionProps(),
+      ...headerProps({ eyebrow: "", heading: "", sub: "", optionalHeading: true }),
+      items: f.list(
+        "Cards",
+        {
+          icon: f.icon("Icon", "trending-up"),
+          value: f.text("Value", "10k+", { max: 14 }),
+          label: f.text("Label", "Happy customers", { max: 50 }),
+          description: f.text("Description", "", { max: 100, optional: true }),
+        },
+        [
+          { icon: "users", value: "12k+", label: "Active teams", description: "Across 50+ countries" },
+          { icon: "zap", value: "1.2s", label: "Average load time", description: "Measured globally" },
+          { icon: "star", value: "4.9/5", label: "Customer rating", description: "From 2,300 reviews" },
+          { icon: "shield", value: "99.9%", label: "Uptime", description: "Last 12 months" },
+        ],
+        { min: 2, max: 4 },
+      ),
+    },
+    render: (p, ctx) => {
+      const dark = isDark(p);
+      const cards = arr<any>(p.items)
+        .map(
+          (it, i) =>
+            `<div class="rounded-theme border border-line bg-surface p-6 text-fg shadow-sm transition hover:-translate-y-1 hover:shadow-lg">` +
+            `<div class="mb-4">${iconBox(it.icon, false)}</div>` +
+            `<p class="font-heading text-3xl font-bold tracking-tight text-primary" ${ctx.e(`items.${i}.value`)}>${esc(it.value)}</p>` +
+            `<p class="mt-1 font-medium" ${ctx.e(`items.${i}.label`)}>${esc(it.label)}</p>` +
+            (it.description ? `<p class="mt-1 text-sm text-muted" ${ctx.e(`items.${i}.description`)}>${esc(it.description)}</p>` : "") +
+            `</div>`,
+        )
+        .join("");
+      const cols = arr(p.items).length >= 4 ? "sm:grid-cols-2 lg:grid-cols-4" : arr(p.items).length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2";
+      return section(p, `${header(p, ctx, dark)}<div class="grid grid-cols-1 gap-6 ${cols}">${cards}</div>`);
+    },
+  }),
+
+  defineComponent({
+    type: "avatar-wall",
+    label: "Avatar wall",
+    category: "marketing",
+    level: "section",
+    description: "Dense wall of avatars with a headline — social proof at a glance.",
+    aiHint: "Avatars optional; initials are generated from names when no image is given. 6-12 names.",
+    props: {
+      ...sectionProps(),
+      ...headerProps({ eyebrow: "", heading: "Joined by 12,000+ makers", sub: "From solo founders to enterprise teams.", optionalHeading: false }),
+      names: f.strs("Names", ["Sara Lindqvist", "Mikko Aalto", "Emma Clarke", "Jonas Weber", "Priya Nair", "Alex Morgan", "Lucia Rossi", "Tom Baker"], { max: 12, maxItem: 40 }),
+    },
+    render: (p, ctx) => {
+      const names = arr<string>(p.names);
+      const avatars = names
+        .map((n, i) => {
+          const initial = esc(String(n).trim().charAt(0).toUpperCase() || "?");
+          return `<span class="flex h-11 w-11 items-center justify-center rounded-full border-2 border-bg bg-gradient-to-br from-primary to-accent text-sm font-bold text-white shadow" title="${esc(n)}" ${ctx.e(`names.${i}`)}>${initial}</span>`;
+        })
+        .join("");
+      return section(
+        p,
+        `${header(p, ctx, isDark(p))}<div class="flex flex-wrap justify-center gap-2">${avatars}</div>`,
+      );
+    },
+  }),
+
+  defineComponent({
+    type: "big-quote",
+    label: "Big quote",
+    category: "marketing",
+    level: "section",
+    description: "One oversized quote with gradient quotation marks — a punchy social-proof moment.",
+    aiHint: "Use once between sections. Keep the quote under 25 words.",
+    props: {
+      ...sectionProps("surface", "lg"),
+      quote: f.area("Quote", "The best tool I've adopted this year. It simply disappears and lets me work.", { max: 300 }),
+      name: f.text("Name", "Jane Doe", { max: 50 }),
+      role: f.text("Role", "Head of Product, Acme", { max: 60, optional: true }),
+      avatar: f.image("Avatar", "", { optional: true }),
+    },
+    render: (p, ctx) => {
+      const dark = isDark(p);
+      const who = p.avatar
+        ? `<img src="${esc(imgSrc(p.avatar, 96, 96))}" alt="" class="h-12 w-12 rounded-full object-cover">`
+        : `<span class="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent text-base font-bold text-white">${esc(String(p.name || "?").trim().charAt(0).toUpperCase())}</span>`;
+      return section(
+        p,
+        `<div class="mx-auto max-w-3xl text-center">` +
+          `<span class="font-heading text-6xl leading-none bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent" aria-hidden="true">“</span>` +
+          `<blockquote class="font-heading text-2xl font-medium leading-snug sm:text-3xl" ${ctx.e("quote")}>${esc(p.quote)}</blockquote>` +
+          `<div class="mt-8 flex items-center justify-center gap-3">${who}<div class="text-left"><p class="text-sm font-semibold" ${ctx.e("name")}>${esc(p.name)}</p>${p.role ? `<p class="text-sm text-muted" ${ctx.e("role")}>${esc(p.role)}</p>` : ""}</div></div></div>`,
+      );
     },
   }),
 ];

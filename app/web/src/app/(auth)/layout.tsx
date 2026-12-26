@@ -1,5 +1,7 @@
 
 import { redirect } from "next/navigation";
+import { getLocale } from "@/lib/i18n/server";
+import { localizedPath } from "@/lib/i18n/routes";
 import type { Metadata } from "next";
 import { request } from "@/lib/api/proxy";
 
@@ -24,7 +26,7 @@ export default async function AuthLayout({
     const result = await request<AuthUser>("/api/auth/me");
 
     if (result.data?.userId) {
-      redirect("/dashboard");
+      redirect(localizedPath("dashboard", await getLocale()));
     }
   } catch (error) {
     // redirect() throws internally; don't swallow its redirect signal.

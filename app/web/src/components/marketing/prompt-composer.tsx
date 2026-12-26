@@ -10,8 +10,12 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { clearDraft, projectNameFromPrompt, readDraft, saveDraft } from "@/lib/project-draft";
+import { useLocale, useTexts } from "@/lib/i18n/provider";
+import { localizedHref } from "@/lib/i18n/routes";
+import { format } from "@/lib/i18n/texts";
 import { cn } from "@/lib/utils/cn";
 
+/** English defaults; the labels and hints shown in the UI come from the selected language. */
 export const BUILD_MODES = [
   { label: "Next.js", value: "nextjs", hint: "App Router site" },
   { label: "React", value: "react", hint: "Single-page app" },
@@ -53,7 +57,7 @@ export function PromptComposer({
   size = "hero",
   restoreDraft = false,
   signupHref = "/signup",
-  placeholder = "Describe what you want to build...",
+  placeholder,
   className,
   id = "prompt-composer",
   onDark = false,
@@ -61,12 +65,14 @@ export function PromptComposer({
   onValueChange,
   onSubmit,
   busy = false,
-  busyMessage = "Generating your new version…",
+  busyMessage,
   errorMessage = "",
   disabled = false,
   submitLabel,
 }: PromptComposerProps) {
   const router = useRouter();
+  const locale = useLocale();
+  const t = useTexts();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [ownPrompt, setOwnPrompt] = useState("");
   const external = Boolean(onSubmit);
@@ -99,7 +105,8 @@ export function PromptComposer({
     el.style.height = `${Math.min(el.scrollHeight, size === "hero" ? 220 : 160)}px`;
   }, [prompt, size]);
 
-  const mode = BUILD_MODES.find((m) => m.value === framework) ?? BUILD_MODES[0];
+  const modeValue = (BUILD_MODES.find((m) => m.value === framework) ?? BUILD_MODES[0]).value;
+  const modeLabel = t.composer.modes[modeValue].label;
   const trimmed = prompt.trim();
 
   async function submit() {
@@ -111,12 +118,12 @@ export function PromptComposer({
     }
 
     if (trimmed.length < MIN_LENGTH) {
-      setError("Add a little more detail so the first draft has something to work with.");
+      setError(t.composer.tooShort);
       textareaRef.current?.focus();
       return;
     }
     if (trimmed.length > MAX_LENGTH) {
-      setError(`Keep the description under ${MAX_LENGTH.toLocaleString()} characters.`);
+      setError(format(t.composer.tooLong, { max: MAX_LENGTH.toLocaleString() }));
       return;
     }
 
@@ -141,7 +148,7 @@ export function PromptComposer({
       if (response.status === 401) {
         // Not signed in: keep the idea, then continue after authentication.
         saveDraft({ prompt: trimmed, framework });
-        router.push(signupHref);
+        router.push(localizedHref(signupHref, locale));
         return;
       }
 
@@ -150,7 +157,7 @@ export function PromptComposer({
         setError(
           typeof apiError === "string"
             ? apiError
-            : apiError?.message || result?.message || "The project could not be created. Please try again.",
+            : apiError?.message || result?.message || t.composer.createFailed,
         );
         setLoading(false);
         return;
@@ -163,13 +170,13 @@ export function PromptComposer({
         // The API queued the generation workflow automatically; hand the job id
         // to the editor so it can show live progress while the project builds.
         const query = generationJobId != null ? `?job=${encodeURIComponent(String(generationJobId))}` : "";
-        router.push(`/editor/${encodeURIComponent(String(projectId))}${query}`);
+        router.push(localizedHref(`/editor/${encodeURIComponent(String(projectId))}${query}`, locale));
       } else {
-        router.push("/dashboard/customer");
+        router.push(localizedHref("/dashboard/customer", locale));
       }
       router.refresh();
     } catch {
-      setError("Could not reach the server. Check your connection and try again.");
+      setError(t.composer.network);
       setLoading(false);
     }
   }
@@ -185,7 +192,7 @@ export function PromptComposer({
         }}
         noValidate
         className={cn(
-          "bg-surface text-left transition-shadow focus-within:ring-4 focus-within:ring-cobalt/20",
+          "bg-surface text-left transition-shadow focus-within:ring-4 focus-within:ring-grape/20",
           hero
             ? "rounded-[28px] border border-line p-4 shadow-composer sm:p-5"
             : "rounded-2xl border border-line-strong p-3 shadow-panel",
@@ -193,7 +200,7 @@ export function PromptComposer({
         )}
       >
         <label htmlFor={id} className="sr-only">
-          Describe what you want to build
+          {t.composer.label}
         </label>
         <textarea
           ref={textareaRef}
@@ -202,7 +209,7 @@ export function PromptComposer({
           rows={hero ? 3 : 2}
           maxLength={external ? undefined : MAX_LENGTH + 200}
           disabled={loading}
-          placeholder={placeholder}
+          placeholder={placeholder ?? t.composer.placeholder}
           aria-invalid={Boolean(error) || undefined}
           aria-describedby={error ? `${id}-error` : undefined}
           onChange={(event) => {
@@ -223,41 +230,41 @@ export function PromptComposer({
 
         <div className="mt-1 flex items-center justify-between gap-3">
           {external ? (
-            <span className="px-2 text-[13px] text-muted">Changes create a new version</span>
+            <span className="px-2 text-[13px] text-muted">{t.composer.changesNewVersion}</span>
           ) : (
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              disabled={loading}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line px-3 text-[13px] font-medium text-ink transition-colors hover:bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt disabled:opacity-50"
-              aria-label={`Build mode: ${mode.label}`}
-            >
-              <span className="text-muted">Build</span>
-              {mode.label}
-              <ChevronDown className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" side="bottom" className="w-56 rounded-xl p-1.5">
-              {BUILD_MODES.map((option) => (
-                <DropdownMenuItem
-                  key={option.value}
-                  onSelect={() => setFramework(option.value)}
-                  className="rounded-lg"
-                >
-                  <span className="flex-1">
-                    <span className="block text-sm font-medium">{option.label}</span>
-                    <span className="block text-xs text-muted">{option.hint}</span>
-                  </span>
-                  {option.value === framework && <Check className="h-4 w-4 text-cobalt" aria-hidden="true" />}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                disabled={loading}
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line px-3 text-[13px] font-medium text-ink transition-colors hover:bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grape disabled:opacity-50"
+                aria-label={format(t.composer.buildModeAria, { mode: modeLabel })}
+              >
+                <span className="text-muted">{t.composer.build}</span>
+                {modeLabel}
+                <ChevronDown className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" side="bottom" className="w-56 rounded-xl p-1.5">
+                {BUILD_MODES.map((option) => (
+                  <DropdownMenuItem
+                    key={option.value}
+                    onSelect={() => setFramework(option.value)}
+                    className="rounded-lg"
+                  >
+                    <span className="flex-1">
+                      <span className="block text-sm font-medium">{t.composer.modes[option.value].label}</span>
+                      <span className="block text-xs text-muted">{t.composer.modes[option.value].hint}</span>
+                    </span>
+                    {option.value === framework && <Check className="h-4 w-4 text-grape" aria-hidden="true" />}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
           )}
 
           <button
             type="submit"
             disabled={loading || disabled || trimmed.length === 0}
-            aria-label={submitLabel ?? "Create project"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-cobalt text-white transition-colors hover:bg-cobalt-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 disabled:bg-ink/10 disabled:text-muted"
+            aria-label={submitLabel ?? t.composer.createProject}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-lime text-ink text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grape focus-visible:ring-offset-2 disabled:bg-none disabled:bg-ink/10 disabled:text-muted"
           >
             {loading ? (
               <Loader2 className="h-[18px] w-[18px] animate-spin" aria-hidden="true" />
@@ -279,11 +286,21 @@ export function PromptComposer({
             {error}
           </p>
         ) : loading ? (
-          <p className={cn(onDark ? "text-white/70" : "text-muted")}>{busy ? busyMessage : "Creating your project…"}</p>
+          <p className={cn(onDark ? "text-white/70" : "text-muted")}>{busy ? (busyMessage ?? t.composer.generating) : t.composer.creating}</p>
         ) : restored ? (
-          <p className="text-muted">Welcome back. Your idea is ready to build.</p>
+          <p className="text-muted">{t.composer.welcomeBack}</p>
         ) : null}
       </div>
+
+      {/* EU AI Act Art. 50(1): users are told they are working with AI. */}
+      <p
+        className={cn(
+          "pt-2 text-center text-xs",
+          onDark ? "text-white/50" : "text-muted/80",
+        )}
+      >
+        {t.composer.aiDisclosure}
+      </p>
     </div>
   );
 }

@@ -9,6 +9,7 @@ import { formsComponents } from "./components/forms";
 import { mediaComponents } from "./components/media";
 import { commerceComponents } from "./components/commerce";
 import { dataComponents } from "./components/data";
+import { effectsComponents } from "./components/effects";
 import { clone } from "./util";
 
 const ALL: ComponentDefinition[] = [
@@ -21,6 +22,7 @@ const ALL: ComponentDefinition[] = [
   ...mediaComponents,
   ...commerceComponents,
   ...dataComponents,
+  ...effectsComponents,
 ];
 
 export const registry = new Map<string, ComponentDefinition>();

@@ -2,10 +2,15 @@ import "server-only";
 
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { getLocale } from "@/lib/i18n/server";
+import { localizedPath } from "@/lib/i18n/routes";
 
 export async function verifyDashboardSession() {
   const cookieStore = await cookies();
   const requestHeaders = await headers();
+  const locale = await getLocale();
+  // Keep the sign-in redirect (and its next target) in the visitor's language.
+  const loginHref = `${localizedPath("login", locale)}?next=%2Fdashboard%2Fcustomer`;
 
   const cookieHeader = cookieStore
     .getAll()
@@ -13,7 +18,7 @@ export async function verifyDashboardSession() {
     .join("; ");
 
   if (!cookieHeader) {
-    redirect("/login?next=%2Fdashboard%2Fcustomer");
+    redirect(loginHref);
   }
 
   const appUrl = process.env.APP_URL?.replace(/\/+$/, "");
@@ -51,7 +56,7 @@ export async function verifyDashboardSession() {
   }
 
   if (response.status === 401 || response.status === 403) {
-    redirect("/login?next=%2Fdashboard%2Fcustomer");
+    redirect(loginHref);
   }
 
   if (!response.ok) {
@@ -68,7 +73,7 @@ if (
   typeof user !== "object" ||
   (user.userId == null && user.id == null)
 ) {
-  redirect("/login?next=%2Fdashboard%2Fcustomer");
+  redirect(loginHref);
 }
 
 return user;

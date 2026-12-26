@@ -11,7 +11,8 @@ export type Category =
   | "forms"
   | "media"
   | "commerce"
-  | "data";
+  | "data"
+  | "effects";
 
 export const CATEGORIES: { id: Category; label: string }[] = [
   { id: "layout", label: "Layout" },
@@ -23,6 +24,7 @@ export const CATEGORIES: { id: Category; label: string }[] = [
   { id: "media", label: "Media" },
   { id: "commerce", label: "Commerce" },
   { id: "data", label: "Data" },
+  { id: "effects", label: "Effects & Gradients" },
 ];
 
 // ---------------------------------------------------------------------------
@@ -129,10 +131,25 @@ export interface ThemeInput {
   colors?: Partial<Record<string, string>>;
 }
 
+/**
+ * Optional server-side integrations. The framework scaffolder turns these
+ * flags into real API routes in the generated project:
+ *
+ *   contact  -> a nodemailer-powered contact/newsletter endpoint (app/api/contact)
+ *   commerce -> a working cart page plus Stripe Checkout payment API routes
+ */
+export interface SiteIntegrations {
+  /** Contact and newsletter forms send email through nodemailer. */
+  contact?: boolean;
+  /** Stripe Checkout: cart page + payment API routes. */
+  commerce?: boolean;
+}
+
 export interface PageDocument {
   version: 1;
   meta: { title: string; description: string; language: string };
   theme: ThemeInput;
+  integrations?: SiteIntegrations;
   pages: Page[];
 }
 

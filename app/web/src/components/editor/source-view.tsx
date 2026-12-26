@@ -5,6 +5,7 @@ import { Check, Copy, Download, FileArchive, FileCode2, Folder, LoaderCircle } f
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";
 import { createZip } from "@/lib/zip";
+import { useTexts } from "@/lib/i18n/provider";
 
 const HTML_TOKENS = /<!--[\s\S]*?-->|<!doctype[^>]*>|<\/?[a-zA-Z][^>]*>|[^<]+/gi;
 const VOID_TAGS = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
@@ -55,6 +56,7 @@ interface SourceViewProps {
 }
 
 export function SourceView({ slug, version, fallbackHtml, beforeLoad }: SourceViewProps) {
+  const t = useTexts();
   const [files, setFiles] = useState<Record<string, string> | null>(null);
   const [selected, setSelected] = useState("");
   const [loading, setLoading] = useState(true);
@@ -75,7 +77,7 @@ export function SourceView({ slug, version, fallbackHtml, beforeLoad }: SourceVi
       setLoading(true);
       setNotice("");
       try {
-        if (!(await latest.current.beforeLoad())) throw new Error("Your latest changes could not be saved.");
+        if (!(await latest.current.beforeLoad())) throw new Error(t.dash.editorSource.saveChangesFailed);
         const response = await fetch(`/api/documents/${encodeURIComponent(slug)}/export`, {
           credentials: "include",
           cache: "no-store",
@@ -98,7 +100,7 @@ export function SourceView({ slug, version, fallbackHtml, beforeLoad }: SourceVi
         const reason = error instanceof Error ? error.message : "Could not load the project files.";
         setFiles(html ? { "index.html": html } : null);
         setSelected("index.html");
-        setNotice(html ? `${reason} Showing the current page only.` : reason);
+        setNotice(html ? `${reason} ${t.dash.editorSource.showingCurrentPage}` : reason);
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -108,7 +110,7 @@ export function SourceView({ slug, version, fallbackHtml, beforeLoad }: SourceVi
     return () => {
       cancelled = true;
     };
-  }, [slug, version]);
+  }, [slug, version, t]);
 
   const content = files?.[selected] ?? "";
   const shown = selected.endsWith(".html") ? formatHtml(content) : content;
@@ -119,7 +121,7 @@ export function SourceView({ slug, version, fallbackHtml, beforeLoad }: SourceVi
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1600);
     } catch {
-      setNotice("Could not access the clipboard. Select and copy the code manually.");
+      setNotice(t.dash.editorSource.clipboardFailed);
     }
   }
 
@@ -149,13 +151,13 @@ export function SourceView({ slug, version, fallbackHtml, beforeLoad }: SourceVi
         {loading ? (
           <p role="status" className="m-auto flex items-center gap-2 p-6">
             <LoaderCircle className="h-4 w-4 animate-spin" />
-            Loading project files…
+            {t.dash.editorSource.loading}
           </p>
         ) : !files ? (
-          <p className="m-auto p-6 text-center">No source files yet.</p>
+          <p className="m-auto p-6 text-center">{t.dash.editorSource.empty}</p>
         ) : (
           <>
-            <nav aria-label="Project files" className="max-h-40 shrink-0 overflow-auto border-b border-white/10 p-3 leading-6 md:max-h-none md:w-60 md:border-b-0 md:border-r">
+            <nav aria-label={t.dash.editorSource.filesAria} className="max-h-40 shrink-0 overflow-auto border-b border-white/10 p-3 leading-6 md:max-h-none md:w-60 md:border-b-0 md:border-r">
               {treeRows(Object.keys(files)).map((row) =>
                 row.path === null ? (
                   <p key={row.key} className="flex items-center gap-2 px-2 py-0.5" style={{ paddingLeft: row.depth * 16 + 8 }}>
@@ -184,17 +186,17 @@ export function SourceView({ slug, version, fallbackHtml, beforeLoad }: SourceVi
             <div className="flex min-h-0 min-w-0 flex-1 flex-col">
               <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2">
                 <span className="min-w-0 flex-1 truncate text-white">{selected}</span>
-                <Button type="button" size="sm" onClick={() => void copy()} aria-label="Copy file" className="h-8 gap-1.5 rounded-full px-3 font-sans text-xs bg-white/10 text-white hover:bg-white/20">
+                <Button type="button" size="sm" onClick={() => void copy()} aria-label={t.dash.editorSource.copyFileAria} className="h-8 gap-1.5 rounded-full px-3 font-sans text-xs bg-white/10 text-white hover:bg-white/20">
                   {copied ? <Check className="h-3.5 w-3.5 text-lime" /> : <Copy className="h-3.5 w-3.5" />}
-                  <span className="hidden sm:inline">{copied ? "Copied" : "Copy"}</span>
+                  <span className="hidden sm:inline">{copied ? t.dash.editorSource.copied : t.dash.editorSource.copy}</span>
                 </Button>
-                <Button type="button" size="sm" onClick={download} aria-label="Download this file" title="Download this file" className="h-8 gap-1.5 rounded-full px-3 font-sans text-xs bg-white/10 text-white hover:bg-white/20">
+                <Button type="button" size="sm" onClick={download} aria-label={t.dash.editorSource.downloadFileAria} title={t.dash.editorSource.downloadFileAria} className="h-8 gap-1.5 rounded-full px-3 font-sans text-xs bg-white/10 text-white hover:bg-white/20">
                   <Download className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">File</span>
+                  <span className="hidden sm:inline">{t.dash.editorSource.file}</span>
                 </Button>
-                <Button type="button" size="sm" onClick={downloadAll} aria-label="Download all files as ZIP" title="Download all files as ZIP" className="h-8 gap-1.5 rounded-full px-3 font-sans text-xs bg-lime text-ink hover:bg-lime/85">
+                <Button type="button" size="sm" onClick={downloadAll} aria-label={t.dash.editorSource.downloadAllAria} title={t.dash.editorSource.downloadAllAria} className="h-8 gap-1.5 rounded-full px-3 font-sans text-xs bg-lime text-ink hover:bg-lime/85">
                   <FileArchive className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Download all</span>
+                  <span className="hidden sm:inline">{t.dash.editorSource.downloadAll}</span>
                 </Button>
               </div>
               <pre className="min-h-0 flex-1 overflow-auto p-4 leading-5">

@@ -572,3 +572,95 @@ CREATE TABLE IF NOT EXISTS audit_logs (
     FOREIGN KEY (project_id) REFERENCES projects(id)
     ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- =========================================================
+-- 15. ABUSE / ILLEGAL CONTENT REPORTS (DSA Art. 16 intake)
+-- =========================================================
+
+CREATE TABLE IF NOT EXISTS abuse_reports (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  reference_id VARCHAR(32) NOT NULL,
+  target_url VARCHAR(2048) NOT NULL,
+  reason VARCHAR(40) NOT NULL,
+  description TEXT NOT NULL,
+  reporter_name VARCHAR(120) NULL,
+  reporter_email VARCHAR(320) NULL,
+  status VARCHAR(24) NOT NULL DEFAULT 'received',
+  urgency VARCHAR(16) NOT NULL DEFAULT 'normal',
+  resolution TEXT NULL,
+  handled_by_user_id BIGINT UNSIGNED NULL,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+    ON UPDATE CURRENT_TIMESTAMP(3),
+
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_abuse_reports_reference (reference_id),
+  KEY idx_abuse_reports_status_time (status, created_at),
+
+  CONSTRAINT fk_abuse_reports_handler
+    FOREIGN KEY (handled_by_user_id) REFERENCES users(id)
+    ON DELETE SET NULL,
+
+  CONSTRAINT chk_abuse_reports_status
+    CHECK (
+      status IN (
+        'received',
+        'triage',
+        'investigating',
+        'action_taken',
+        'no_action',
+        'appealed',
+        'closed'
+      )
+    ),
+
+  CONSTRAINT chk_abuse_reports_urgency
+    CHECK (urgency IN ('low', 'normal', 'high', 'urgent'))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- =========================================================
+-- 16. MERCHANT STRIPE ACCOUNTS + WEBHOOK IDEMPOTENCY
+--     (Stripe Connect, see docs/adr/ADR-001-stripe-connect.md)
+--     Never store KYC documents, tax IDs or bank data here.
+-- =========================================================
+
+CREATE TABLE IF NOT EXISTS merchant_stripe_accounts (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id BIGINT UNSIGNED NOT NULL,
+  stripe_account_id VARCHAR(64) NOT NULL,
+  charges_enabled TINYINT(1) NOT NULL DEFAULT 0,
+  payouts_enabled TINYINT(1) NOT NULL DEFAULT 0,
+  details_submitted TINYINT(1) NOT NULL DEFAULT 0,
+  requirements_currently_due TEXT NULL,
+  requirements_eventually_due TEXT NULL,
+  requirements_disabled_reason VARCHAR(120) NULL,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+    ON UPDATE CURRENT_TIMESTAMP(3),
+
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_merchant_stripe_accounts_account (stripe_account_id),
+  KEY idx_merchant_stripe_accounts_user (user_id),
+
+  CONSTRAINT fk_merchant_stripe_accounts_user
+    FOREIGN KEY (user_id) REFERENCES users(id)
+    ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS stripe_webhook_events (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  stripe_event_id VARCHAR(64) NOT NULL,
+  event_type VARCHAR(80) NOT NULL,
+  api_version VARCHAR(40) NULL,
+  processing_status VARCHAR(16) NOT NULL DEFAULT 'pending',
+  retry_count INT NOT NULL DEFAULT 0,
+  received_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  processed_at DATETIME(3) NULL,
+
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_stripe_webhook_events_event (stripe_event_id),
+  KEY idx_stripe_webhook_events_status (processing_status, received_at),
+
+  CONSTRAINT chk_stripe_webhook_events_status
+    CHECK (processing_status IN ('pending', 'processed', 'failed', 'skipped'))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

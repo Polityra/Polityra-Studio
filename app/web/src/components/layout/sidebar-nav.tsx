@@ -20,10 +20,15 @@ import {
   Zap,
   Loader2,
   Plus,
+  PanelLeft,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
-import { Logo } from "@/components/brand/logo";
+import { useLocale, useTexts } from "@/lib/i18n/provider";
+import { canonicalPath, localizedHref } from "@/lib/i18n/routes";
+
+import { Logo } from "@/components/marketing/logo";
+import { LanguageSwitcher } from "@/components/marketing/language-switcher";
 import { Avatar } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils/cn";
 
@@ -58,6 +63,39 @@ let cachedUser: SidebarUser | null = null;
 
 export function clearSidebarUserCache() {
   cachedUser = null;
+}
+
+/* Collapsed state, remembered across remounts and page reloads. */
+const COLLAPSED_KEY = "sidebar-collapsed";
+const collapsedListeners = new Set<() => void>();
+let collapsedCache: boolean | null = null;
+
+function getCollapsed() {
+  if (collapsedCache === null) {
+    try {
+      collapsedCache = localStorage.getItem(COLLAPSED_KEY) === "1";
+    } catch {
+      collapsedCache = false;
+    }
+  }
+  return collapsedCache;
+}
+
+function toggleCollapsed() {
+  collapsedCache = !getCollapsed();
+  try {
+    localStorage.setItem(COLLAPSED_KEY, collapsedCache ? "1" : "0");
+  } catch {
+    // Storage unavailable: keep the state in memory only.
+  }
+  collapsedListeners.forEach((listener) => listener());
+}
+
+function subscribeCollapsed(listener: () => void) {
+  collapsedListeners.add(listener);
+  return () => {
+    collapsedListeners.delete(listener);
+  };
 }
 
 const SIDEBAR_ICONS: Record<string, React.ElementType> = {
@@ -128,9 +166,39 @@ export function SidebarNav({
 }: SidebarNavProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const t = useTexts();
+  const locale = useLocale();
 
   const [loggingOut, setLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState("");
+
+  // Only affects large screens. The mobile drawer always shows in full.
+  const collapsed = useSyncExternalStore(
+    subscribeCollapsed,
+    getCollapsed,
+    () => false,
+  );
+  const toggleLabel = collapsed
+    ? t.dash.nav.openSidebar
+    : t.dash.nav.closeSidebar;
+
+  // Press "[" to toggle, except while typing.
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "[" || event.repeat || event.metaKey) return;
+      // Ctrl + Alt is how AltGr arrives on some keyboards, so allow it.
+      if (event.ctrlKey && !event.altKey) return;
+
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable='true']")) {
+        return;
+      }
+      toggleCollapsed();
+    }
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   // Keep the cache fresh whenever a real user is passed in, and fall back to
   // it while the user is still loading after a remount.
@@ -161,21 +229,20 @@ export function SidebarNav({
 
       if (!response.ok) {
         throw new Error(
-          result?.error?.message ||
-          "Failed to sign out. Please try again.",
+          result?.error?.message || t.dash.nav.signOutFailed,
         );
       }
 
       // Don't leak the previous account into the next session on this tab.
       clearSidebarUserCache();
 
-      router.replace("/login");
+      router.replace("/");
       router.refresh();
     } catch (error) {
       setLogoutError(
         error instanceof Error
           ? error.message
-          : "Failed to sign out. Please try again.",
+          : t.dash.nav.signOutFailed,
       );
     } finally {
       setLoggingOut(false);
@@ -185,28 +252,51 @@ export function SidebarNav({
   return (
     <aside
       className={cn(
-        "fixed inset-y-0 left-0 z-50 flex h-screen w-64 shrink-0 flex-col overflow-hidden border-r border-line bg-surface text-ink transition-transform duration-200 lg:sticky lg:top-0 lg:translate-x-0",
+        "fixed inset-y-0 left-0 z-50 flex h-screen w-64 shrink-0 flex-col overflow-hidden border-r border-line bg-surface text-ink transition-[width,transform] duration-200 lg:sticky lg:top-0 lg:translate-x-0",
+        collapsed && "lg:w-16",
         mobileOpen ? "translate-x-0" : "-translate-x-full",
       )}
     >
-      {/* Brand */}
-      <div className="shrink-0 px-5 pb-1 pt-4">
-        <Logo href="/" markClassName="h-6 w-6" />
+      {/* Brand and toggle */}
+      <div
+        className={cn(
+          "flex shrink-0 items-center justify-between gap-2 px-5 pb-2 pt-4",
+          collapsed && "lg:justify-center lg:px-0",
+        )}
+      >
+        <div className={cn(collapsed && "lg:hidden")}>
+          <Logo href="/" markClassName="h-8 w-auto" />
+        </div>
+
+        <button
+          type="button"
+          onClick={toggleCollapsed}
+          aria-label={toggleLabel}
+          aria-expanded={!collapsed}
+          title={`${toggleLabel}  [`}
+          className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-ink/[0.06] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt lg:flex"
+        >
+          <PanelLeft className="h-4 w-4" aria-hidden="true" />
+        </button>
       </div>
 
       {/* Workspace switcher */}
       <Link
-        href={profileHref ?? "/billing"}
-        aria-label="Open account"
+        href={localizedHref(profileHref ?? "/billing", locale)}
+        aria-label={t.dash.nav.openAccount}
+        title={collapsed ? resolvedUser?.name : undefined}
         onClick={(event) => {
           onNavigate?.();
           if (!profileHref) event.preventDefault();
         }}
-        className="mx-3 mt-3 flex shrink-0 items-center gap-2.5 rounded-xl border border-line bg-canvas px-3 py-2.5 transition-colors hover:border-line-strong"
+        className={cn(
+          "mx-3 mt-3 flex shrink-0 items-center gap-2.5 rounded-xl border border-line bg-canvas px-3 py-2.5 transition-colors hover:border-line-strong",
+          collapsed && "lg:justify-center lg:border-0 lg:bg-transparent lg:p-0",
+        )}
       >
-        <Avatar src={null} alt={resolvedUser?.name ?? "Account"} />
+        <Avatar src={null} alt={resolvedUser?.name ?? t.dash.common.account} />
 
-        <div className="min-w-0 flex-1">
+        <div className={cn("min-w-0 flex-1", collapsed && "lg:hidden")}>
           {resolvedUser ? (
             <>
               <p className="truncate text-[13px] font-medium text-ink">
@@ -224,43 +314,58 @@ export function SidebarNav({
           )}
         </div>
 
-        <ChevronDown className="h-4 w-4 shrink-0 text-muted/60" aria-hidden="true" />
+        <ChevronDown
+          className={cn("h-4 w-4 shrink-0 text-muted/60", collapsed && "lg:hidden")}
+          aria-hidden="true"
+        />
       </Link>
 
       {/* Quick action */}
       <div className="mx-3 mt-3 shrink-0">
         <Link
-          href="/dashboard/customer"
+          href={localizedHref("/dashboard/customer", locale)}
           onClick={onNavigate}
+          aria-label={t.dash.nav.newProject}
+          title={collapsed ? t.dash.nav.newProject : undefined}
           className="flex h-9 w-full items-center justify-center gap-2 rounded-xl bg-cobalt text-[13px] font-medium text-white transition-colors hover:bg-cobalt-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
         >
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          New project
+          <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className={cn("truncate", collapsed && "lg:hidden")}>
+            {t.dash.nav.newProject}
+          </span>
         </Link>
       </div>
 
       {/* Navigation */}
       <nav
-        aria-label="Main navigation"
+        aria-label={t.dash.nav.mainNavigation}
         className="mt-4 flex-1 space-y-0.5 overflow-y-auto px-3 pb-4"
       >
-        <p className="px-3 pb-1.5 pt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted/60">
-          Menu
+        <p
+          className={cn(
+            "px-3 pb-1.5 pt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted/60",
+            collapsed && "lg:hidden",
+          )}
+        >
+          {t.dash.nav.menu}
         </p>
 
         {items.map((item) => {
-          const isActive = isNavItemActive(pathname, item.href);
+          const isActive = isNavItemActive(canonicalPath(pathname), item.href);
           const IconComponent =
             SIDEBAR_ICONS[item.href] ?? item.icon ?? User;
 
           return (
             <Link
               key={item.href}
-              href={item.href}
+              href={localizedHref(item.href, locale)}
               onClick={onNavigate}
               aria-current={isActive ? "page" : undefined}
+              aria-label={item.label}
+              title={collapsed ? item.label : undefined}
               className={cn(
                 "flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium transition-colors duration-150",
+                collapsed && "lg:h-9 lg:justify-center lg:px-0",
                 isActive
                   ? "bg-ink/[0.06] text-ink"
                   : "text-muted hover:bg-ink/[0.04] hover:text-ink",
@@ -268,7 +373,7 @@ export function SidebarNav({
             >
               <NavIcon Icon={IconComponent} />
 
-              <span className="min-w-0 flex-1 truncate">
+              <span className={cn("min-w-0 flex-1 truncate", collapsed && "lg:hidden")}>
                 {item.label}
               </span>
             </Link>
@@ -276,29 +381,53 @@ export function SidebarNav({
         })}
       </nav>
 
-
       {/* Account footer */}
       <div className="shrink-0 px-3 pb-3">
         {logoutError && (
           <div
             role="alert"
-            className="mb-2 rounded-xl bg-danger-soft px-3 py-2.5 text-xs leading-5 text-danger"
+            title={logoutError}
+            className={cn(
+              "mb-2 rounded-xl bg-danger-soft px-3 py-2.5 text-xs leading-5 text-danger",
+              collapsed && "lg:px-0 lg:text-center",
+            )}
           >
-            {logoutError}
+            <span className={cn(collapsed && "lg:sr-only")}>{logoutError}</span>
+            {collapsed && (
+              <span aria-hidden="true" className="hidden font-bold lg:inline">!</span>
+            )}
           </div>
         )}
 
-        <Link
-          href="/billing"
-          onClick={onNavigate}
-          className="mb-2 flex items-center gap-3 rounded-xl border border-line bg-canvas p-3 transition-colors hover:border-line-strong"
+        {/* Language */}
+        <div
+          className={cn(
+            "mb-2 flex items-center justify-between gap-2 rounded-xl border border-line bg-canvas p-1.5 pl-3",
+            collapsed && "lg:hidden",
+          )}
         >
-          <div className="min-w-0 flex-1">
+          <span className="text-[12px] font-medium text-muted">
+            {t.nav.languageLabel}
+          </span>
+          <LanguageSwitcher align="right" dropUp />
+        </div>
+
+        <Link
+          href={localizedHref("/billing", locale)}
+          onClick={onNavigate}
+          aria-label={t.dash.nav.upgradeToPlan}
+          title={collapsed ? t.dash.nav.upgradeToPlan : undefined}
+          className={cn(
+            "mb-2 flex items-center gap-3 rounded-xl border border-line bg-canvas p-3 transition-colors hover:border-line-strong",
+            collapsed && "lg:justify-center lg:border-0 lg:bg-transparent lg:p-0",
+          )}
+        >
+          <div className={cn("min-w-0 flex-1", collapsed && "lg:hidden")}>
             <p className="text-[13px] font-semibold text-ink">
-              Upgrade to plan
+              {t.dash.nav.upgradeToPlan}
             </p>
             <p className="mt-0.5 text-[11px] text-muted">
-              Unlock more features
+              {t.dash.nav.unlockFeatures}
             </p>
           </div>
 
@@ -308,23 +437,33 @@ export function SidebarNav({
         </Link>
 
         {/* Profile and logout */}
-        <div className="flex items-center gap-2 rounded-xl border border-line bg-canvas p-2">
+        <div
+          className={cn(
+            "flex items-center gap-2 rounded-xl border border-line bg-canvas p-2",
+            collapsed && "lg:justify-center lg:border-0 lg:bg-transparent lg:p-0",
+          )}
+        >
           <Link
-            href={profileHref ?? "/billing"}
+            href={localizedHref(profileHref ?? "/billing", locale)}
+            title={collapsed ? resolvedUser?.name : undefined}
+            aria-label={t.dash.nav.openAccount}
             onClick={(event) => {
               onNavigate?.();
               if (!profileHref) event.preventDefault();
             }}
-            className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-1 py-1 transition-colors hover:bg-ink/[0.04]"
+            className={cn(
+              "flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-1 py-1 transition-colors hover:bg-ink/[0.04]",
+              collapsed && "lg:hidden",
+            )}
           >
             <Avatar
               src={null}
-              alt={resolvedUser?.name ?? "Account"}
+              alt={resolvedUser?.name ?? t.dash.common.account}
             />
 
-            <div className="min-w-0 flex-1">
+            <div className={cn("min-w-0 flex-1", collapsed && "lg:hidden")}>
               <p className="truncate text-[12px] font-medium text-ink">
-                {resolvedUser?.name ?? "Loading account..."}
+                {resolvedUser?.name ?? t.dash.nav.loadingAccount}
               </p>
               <p className="truncate text-[10px] text-muted">
                 {resolvedUser?.email ?? ""}
@@ -334,8 +473,8 @@ export function SidebarNav({
 
           <button
             type="button"
-            aria-label={loggingOut ? "Signing out..." : "Sign out"}
-            title="Sign out"
+            aria-label={loggingOut ? t.dash.nav.signingOut : t.dash.nav.signOut}
+            title={t.dash.nav.signOut}
             onClick={handleLogout}
             disabled={loggingOut}
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-danger-soft hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger disabled:opacity-50"
@@ -348,7 +487,6 @@ export function SidebarNav({
           </button>
         </div>
       </div>
-
     </aside>
   );
 }

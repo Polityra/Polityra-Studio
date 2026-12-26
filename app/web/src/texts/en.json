@@ -1,0 +1,2226 @@
+{
+  "seo": {
+    "home": {
+      "title": "Polityra Studio | Build websites and apps with AI",
+      "description": "Turn your ideas into complete websites and applications. Create, edit and export real code with AI, and own everything you build."
+    }
+  },
+  "nav": {
+    "homeAria": "Polityra Studio home",
+    "mainLabel": "Main",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "login": "Log in",
+    "getStarted": "Get started",
+    "languageLabel": "Language",
+    "dashboard": "Dashboard",
+    "links": [
+      {
+        "label": "Features",
+        "href": "/features"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing"
+      },
+      {
+        "label": "Templates",
+        "href": "/templates"
+      },
+      {
+        "label": "Docs",
+        "href": "/docs"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      }
+    ]
+  },
+  "hero": {
+    "title": "Build something extraordinary.",
+    "subtitle": "Describe what you want and Polityra Studio builds a real, editable website or app. Host it with us, or run it on your own server.",
+    "placeholder": "Ask Polityra Studio to create...",
+    "typingPrefix": "Ask Polityra Studio to create ",
+    "typingPrompts": [
+      "a portfolio for a photographer...",
+      "a booking site for a barbershop...",
+      "an online store for handmade candles...",
+      "a dashboard to track my sales..."
+    ],
+    "examples": [
+      {
+        "label": "Portfolio",
+        "prompt": "A portfolio for a freelance photographer with a gallery and a contact form."
+      },
+      {
+        "label": "Online store",
+        "prompt": "An online store for handmade candles with a product catalog and a cart."
+      },
+      {
+        "label": "Booking site",
+        "prompt": "A booking site for a barbershop with a services list and an appointment form."
+      }
+    ],
+    "loop": [
+      {
+        "title": "Describe",
+        "text": "Write what you want in plain language."
+      },
+      {
+        "title": "Build",
+        "text": "Polityra Studio generates real, readable code."
+      },
+      {
+        "title": "Edit",
+        "text": "Ask for changes and watch them land."
+      },
+      {
+        "title": "Publish",
+        "text": "Ship to a subdomain or your own domain."
+      }
+    ]
+  },
+  "composer": {
+    "label": "Describe what you want to build",
+    "placeholder": "Describe what you want to build...",
+    "build": "Build",
+    "buildModeAria": "Build mode: {mode}",
+    "createProject": "Create project",
+    "tooShort": "Add a little more detail so the first draft has something to work with.",
+    "tooLong": "Keep the description under {max} characters.",
+    "createFailed": "The project could not be created. Please try again.",
+    "network": "Could not reach the server. Check your connection and try again.",
+    "creating": "Creating your project…",
+    "generating": "Generating your new version…",
+    "welcomeBack": "Welcome back. Your idea is ready to build.",
+    "changesNewVersion": "Changes create a new version",
+    "aiDisclosure": "AI can make mistakes — review generated sites and code before publishing.",
+    "modes": {
+      "nextjs": {
+        "label": "Next.js",
+        "hint": "App Router site"
+      },
+      "react": {
+        "label": "React",
+        "hint": "Single-page app"
+      },
+      "static": {
+        "label": "Static site",
+        "hint": "Plain HTML, CSS, JS"
+      },
+      "node": {
+        "label": "Node.js API",
+        "hint": "Backend service"
+      }
+    }
+  },
+  "intro": {
+    "titleLine1": "One platform.",
+    "titleLine2": "Endless possibilities.",
+    "description": "Everything you need to bring digital products to life.",
+    "explore": "Explore features",
+    "getStarted": "Get started"
+  },
+  "technologies": {
+    "heading": "Built on, and working with, tools you already know"
+  },
+  "companies": {
+    "eyebrow": "Companies",
+    "aboutTitle": "About",
+    "roleTitle": "How Polityra Studio uses it",
+    "visitWebsite": "Visit website",
+    "moreTitle": "Explore the rest of the stack",
+    "moreText": "Every logo on the home page has its own page. See what else Polityra Studio is built on.",
+    "backHome": "Back to home"
+  },
+  "capabilities": {
+    "title": "Everything you need to build and grow.",
+    "aiCreation": {
+      "title": "AI-powered creation",
+      "text": "Describe a website in plain language. Get a structured first draft with pages, sections and content you can refine.",
+      "examplePrompt": "A calm, modern site about the history of Finland, with a timeline, a gallery and a contact page.",
+      "pages": [
+        "Home",
+        "Timeline",
+        "Gallery"
+      ],
+      "generated": "Generated"
+    },
+    "livePreview": {
+      "title": "Live preview",
+      "text": "See every change on a real canvas, on desktop and mobile."
+    },
+    "editing": {
+      "title": "AI-assisted editing",
+      "text": "Ask for a change. Each result becomes a new version of your site.",
+      "user": "Make the hero calmer and add a timeline.",
+      "reply": "Done. Saved as a new version."
+    },
+    "history": {
+      "title": "Version history",
+      "text": "Every generation is kept. Restore an earlier version at any point.",
+      "versionLabel": "Version",
+      "current": "Current"
+    },
+    "export": {
+      "title": "Source code export",
+      "text": "Download the complete project and keep building anywhere."
+    },
+    "github": {
+      "title": "GitHub integration",
+      "text": "Connect your account and export a project to a repository."
+    },
+    "deploy": {
+      "title": "Deployment and domains",
+      "text": "Publish to a platform subdomain and connect a domain you own.",
+      "verified": "Verified"
+    },
+    "providers": {
+      "title": "Configurable AI providers",
+      "text": "Use a hosted model such as Claude, or run locally with Ollama."
+    }
+  },
+  "workflow": {
+    "title": "From idea to reality.",
+    "steps": [
+      {
+        "title": "Describe your idea",
+        "text": "Write what you want in plain language."
+      },
+      {
+        "title": "Build and refine with AI",
+        "text": "Preview the draft and ask for changes until it fits."
+      },
+      {
+        "title": "Export and own your project",
+        "text": "Take the source code and host it wherever you like."
+      }
+    ]
+  },
+  "ownership": {
+    "eyebrow": "Ownership",
+    "title": "Your code. Your project. Your freedom.",
+    "description": "Polityra Studio is open source under Apache-2.0. What you build is plain code you can read, change and run anywhere.",
+    "points": [
+      "Exportable source code",
+      "GitHub integration",
+      "Independent hosting possibilities",
+      "Configurable AI providers",
+      "Local AI support where available"
+    ],
+    "terminalComment": "// the code is yours."
+  },
+  "finalCta": {
+    "title": "Ready to bring your idea to life?",
+    "link": "See what the studio can do"
+  },
+  "footer": {
+    "navLabel": "Footer",
+    "tagline": "Turn ideas into real websites and apps with AI. Open source, and the code is always yours.",
+    "copyright": "© {year} Polityra Studio. Open source under Apache-2.0.",
+    "columns": [
+      {
+        "title": "Product",
+        "links": [
+          {
+            "label": "Features",
+            "href": "/features"
+          },
+          {
+            "label": "Pricing",
+            "href": "/pricing"
+          },
+          {
+            "label": "Templates",
+            "href": "/templates"
+          },
+          {
+            "label": "Changelog",
+            "href": "/changelog"
+          },
+          {
+            "label": "Status",
+            "href": "/status"
+          }
+        ]
+      },
+      {
+        "title": "Build",
+        "links": [
+          {
+            "label": "Websites",
+            "href": "/features#websites"
+          },
+          {
+            "label": "Web apps",
+            "href": "/features#apps"
+          },
+          {
+            "label": "Dashboards",
+            "href": "/features#dashboards"
+          },
+          {
+            "label": "Source export",
+            "href": "/features#export"
+          },
+          {
+            "label": "GitHub integration",
+            "href": "/features#github"
+          }
+        ]
+      },
+      {
+        "title": "Resources",
+        "links": [
+          {
+            "label": "Documentation",
+            "href": "/docs"
+          },
+          {
+            "label": "Guides",
+            "href": "/guides"
+          },
+          {
+            "label": "FAQ",
+            "href": "/faq"
+          },
+          {
+            "label": "Self-hosting",
+            "href": "/self-hosting"
+          },
+          {
+            "label": "AI providers",
+            "href": "/providers"
+          },
+          {
+            "label": "GitHub",
+            "href": "https://github.com/Polityra"
+          }
+        ]
+      },
+      {
+        "title": "Company",
+        "links": [
+          {
+            "label": "About",
+            "href": "/about"
+          },
+          {
+            "label": "Contact",
+            "href": "/contact"
+          },
+          {
+            "label": "Security",
+            "href": "/security"
+          },
+          {
+            "label": "Brand",
+            "href": "/brand"
+          }
+        ]
+      }
+    ],
+    "legal": [
+      {
+        "label": "Privacy policy",
+        "href": "/privacy"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies"
+      },
+      {
+        "label": "Report abuse",
+        "href": "/report"
+      }
+    ]
+  },
+  "productionNotice": {
+    "banner": "Polityra Studio is the open-source AI website builder maintained by the Polityra organization.",
+    "linkLabel": "Read more about the project"
+  },
+  "about": {
+    "seo": {
+      "title": "About | Polityra Studio",
+      "description": "Polityra Studio is a technology company: an AI website platform, custom web development, cloud hosting and tailored business solutions — your code, your AI, your server."
+    },
+    "eyebrow": "About Polityra Studio",
+    "title": "We build the platform — and the websites on it.",
+    "description": "Polityra Studio is a technology company. We build AI-powered website tools, custom web projects and the hosting behind them. Describe your idea and watch it become a working website — the code, the AI choice and the server stay in your hands.",
+    "whyTitle": "Why we are building it",
+    "whyParagraphs": [
+      "AI can turn a sentence into a working website. But too often the result lives inside someone else's platform, and the code is out of reach.",
+      "Polityra Studio is an open-source AI website builder maintained by the Polityra organization and released under Apache-2.0. The work stays yours: readable code, exportable files and your choice of AI provider.",
+      "Beyond the platform we take on client work — business sites, online stores, booking flows and custom tools — so the product keeps getting shaped by projects we deliver ourselves.",
+      "The project is under active development. Publishing, custom domains and billing are in place, and new workflows ship regularly — watch the changelog."
+    ],
+    "offeringsTitle": "What we offer",
+    "offeringsText": "Four ways to work with us — whether you build it yourself or hand it to us.",
+    "offerings": [
+      {
+        "title": "AI website platform",
+        "text": "The Polityra Studio builder: describe your site, generate it with your own AI provider, refine it in the editor and publish to a Polityra Studio subdomain or your own domain.",
+        "bullets": [
+          "Prompt-to-website generation",
+          "Visual editor with version history",
+          "Polityra Studio subdomain or custom domain",
+          "Stripe payments and contact forms"
+        ]
+      },
+      {
+        "title": "Website development",
+        "text": "Custom, responsive websites for businesses, organisations and individuals.",
+        "bullets": [
+          "Business and marketing sites",
+          "Portfolios and personal sites",
+          "Online stores",
+          "SEO and redesigns"
+        ]
+      },
+      {
+        "title": "Cloud hosting",
+        "text": "Hosting and deployment handled for you, with performance and maintenance included.",
+        "bullets": [
+          "Managed hosting and deployment",
+          "Domain and SSL configuration",
+          "Performance optimization",
+          "Ongoing technical support"
+        ]
+      },
+      {
+        "title": "Custom business solutions",
+        "text": "Tailored digital systems that make everyday operations easier.",
+        "bullets": [
+          "Custom web applications",
+          "Internal tools and dashboards",
+          "APIs and integrations",
+          "Automation workflows"
+        ]
+      }
+    ],
+    "howTitle": "How a website gets made",
+    "howSteps": [
+      {
+        "title": "Describe",
+        "text": "Type what you want — a portfolio, a store, a booking site — or pick a template."
+      },
+      {
+        "title": "Build",
+        "text": "Your AI provider generates a real, working project with readable source code."
+      },
+      {
+        "title": "Edit",
+        "text": "Refine the design and content. Every change is versioned and can be restored."
+      },
+      {
+        "title": "Publish",
+        "text": "Deploy to an Polityra Studio subdomain or connect your own domain once your account is verified."
+      }
+    ],
+    "principlesTitle": "What guides the work",
+    "principles": [
+      {
+        "n": "01",
+        "title": "Make the first step easier",
+        "text": "Use an idea or prompt to get a starting point, then shape it into a website that fits your needs."
+      },
+      {
+        "n": "02",
+        "title": "Keep the work inspectable",
+        "text": "An AI-assisted workflow should leave room to understand, edit and continue working with the project code."
+      },
+      {
+        "n": "03",
+        "title": "Build in the open",
+        "text": "Polityra Studio is open source. Its features and documentation evolve alongside development."
+      }
+    ],
+    "openTitle": "Your code. Your AI. Your server.",
+    "openText": "Polityra Studio is not a closed garden. The platform is open source, and everything you build with it belongs to you.",
+    "openBullets": [
+      "Apache-2.0 licensed — read the code and run it yourself.",
+      "Bring your own AI keys; nothing is locked to one vendor.",
+      "Export the full source to GitHub or download it.",
+      "Self-host the entire platform on your own database and storage."
+    ],
+    "openCtaDocs": "Read the docs",
+    "openCtaHosting": "Self-hosting guide",
+    "openCtaProviders": "AI providers",
+    "ctaTitle": "Explore the code and community.",
+    "ctaText": "Follow the project and its updates on GitHub.",
+    "ctaGithub": "Polityra on GitHub",
+    "ctaFeatures": "Features",
+    "ctaPricing": "Pricing"
+  },
+  "report": {
+    "seo": {
+      "title": "Report content or a shop | Polityra Studio",
+      "description": "Report illegal content, intellectual property infringement or a scam shop hosted on a site built with Polityra Studio. Our trust & safety team reviews every report."
+    },
+    "eyebrow": "Trust & Safety",
+    "title": "Report content or a shop",
+    "description": "Found illegal content, infringing material or a scam shop on a website built with Polityra Studio? Tell us what you found and we will review the report and act when needed.",
+    "note": "Reports are reviewed in the order they arrive. If you leave your contact details we can answer by email when we need more information.",
+    "privacyNote": "We use the information in your report only to investigate and act on it. The privacy policy explains how long reports are kept.",
+    "form": {
+      "targetUrl": "Where is the problem?",
+      "targetUrlPlaceholder": "https://example.com/page",
+      "targetUrlHint": "The full web address of the page, shop or listing.",
+      "reason": "Reason",
+      "reasonPlaceholder": "Choose a reason",
+      "reasons": {
+        "illegal_content": "Illegal content",
+        "ip_infringement": "Intellectual property infringement",
+        "fraud_scam": "Fraud or scam",
+        "defamation_hate": "Defamation or hate speech",
+        "privacy_violation": "Privacy violation",
+        "other": "Something else"
+      },
+      "description": "What is wrong?",
+      "descriptionPlaceholder": "Describe the problem and, if you can, why it is illegal or harmful.",
+      "descriptionHint": "Between {min} and {max} characters.",
+      "name": "Your name (optional)",
+      "email": "Your email (optional)",
+      "emailHint": "Only used to answer your report.",
+      "submit": "Send report",
+      "submitting": "Sending…",
+      "successTitle": "Report received",
+      "successBody": "Your reference ID is {reference}. Keep it if you follow up about this report.",
+      "another": "Send another report",
+      "errors": {
+        "targetUrl": "Please enter a valid http or https address.",
+        "description": "Please describe the problem, {min}–{max} characters.",
+        "email": "That email address does not look valid.",
+        "server": "The report could not be validated. Check the fields and try again.",
+        "rateLimit": "Too many reports from your network. Please try again later.",
+        "network": "Could not send the report. Please try again."
+      }
+    }
+  },
+  "contact": {
+    "seo": {
+      "title": "Contact | Polityra Studio",
+      "description": "Get in touch with the people building Polityra Studio."
+    },
+    "eyebrow": "Contact",
+    "title": "Talk to the people building it.",
+    "description": "We are a small team and we read everything. Email us directly, or use the public channels — the issue tracker is the fastest route for bugs and ideas.",
+    "channels": [
+      {
+        "title": "Email us",
+        "text": "For account help, billing questions or anything private, write to us and we will answer within a few days.",
+        "label": "security@ovelora.com",
+        "href": "mailto:security@ovelora.com"
+      },
+      {
+        "title": "Questions, bugs and ideas",
+        "text": "Open an issue in the Polityra Studio project. It is the fastest way to reach the maintainers and the community.",
+        "label": "Open the issue tracker",
+        "href": "https://github.com/Polityra"
+      },
+      {
+        "title": "Security reports",
+        "text": "Follow our security policy and avoid posting sensitive details publicly.",
+        "label": "Read the security policy",
+        "href": "/security"
+      }
+    ],
+    "note": "Please never include passwords, API keys or other secrets in public discussions."
+  },
+  "faq": {
+    "seo": {
+      "title": "FAQ | Polityra Studio",
+      "description": "Frequently asked questions about the Polityra Studio project."
+    },
+    "eyebrow": "FAQ",
+    "title": "Clear answers for an evolving project.",
+    "description": "What to know about Polityra Studio and its current capabilities.",
+    "categories": [
+      {
+        "category": "The project",
+        "questions": [
+          {
+            "q": "What is Polityra Studio?",
+            "a": "Polityra Studio is an AI-assisted website builder. Describe your idea and get a real, editable website or app — hosted for you, or self-hosted from the open-source Polityra Studio project."
+          },
+          {
+            "q": "Is it open source?",
+            "a": "Yes. The project is licensed under Apache-2.0. Read the license text for its permissions and conditions."
+          },
+          {
+            "q": "Where can I find the source code?",
+            "a": "Visit the Polityra organization on GitHub to explore its projects. Setup instructions and current requirements are maintained with the repository."
+          }
+        ]
+      },
+      {
+        "category": "Using the studio",
+        "questions": [
+          {
+            "q": "How does AI generation work?",
+            "a": "The workflow uses a server-configured AI provider to help generate or update project files from a prompt. Which provider is available depends on the deployment configuration."
+          },
+          {
+            "q": "Do I need coding experience?",
+            "a": "You can begin with a natural-language description. Technical knowledge can help when configuring integrations or working directly with generated project code."
+          },
+          {
+            "q": "Can I host the result or connect a custom domain?",
+            "a": "Yes. Publish to an Polityra Studio subdomain or connect your own domain with automatic DNS verification and TLS. Publishing asks for a verified account."
+          }
+        ]
+      },
+      {
+        "category": "Development and data",
+        "questions": [
+          {
+            "q": "Is the product finished?",
+            "a": "No. Polityra Studio is under active development, and capabilities can change. Some roadmap features are not available in every build."
+          },
+          {
+            "q": "Where is my project data stored?",
+            "a": "Polityra Studio stores project data in its managed database. If you self-host the open-source project, all data stays on your own infrastructure."
+          },
+          {
+            "q": "Does this project have paid plans?",
+            "a": "The hosted service has a free plan and a Pro plan at $19 per month. Self-hosting the open-source project is always free."
+          }
+        ]
+      }
+    ],
+    "jumpTitle": "Jump to a topic",
+    "contactTitle": "Still have questions?",
+    "contactText": "If the answer is not here, send us a message — a person reads every one.",
+    "contactCta": "Contact us"
+  },
+  "features": {
+    "seo": {
+      "title": "Features | Polityra Studio",
+      "description": "AI-powered creation, live preview, version history, source code export, GitHub integration and configurable AI providers."
+    },
+    "eyebrow": "Features",
+    "title": "A website builder, built in the open.",
+    "description": "Polityra Studio turns prompts into real, editable websites and apps — with publishing, custom domains and source export included.",
+    "ctaStart": "Start building",
+    "ctaSource": "View source",
+    "create": {
+      "eyebrow": "AI-powered creation",
+      "title": "From a sentence to a first draft.",
+      "text": "Describe the site you want. A configured AI provider generates a structured project you can preview straight away.",
+      "bullets": [
+        "Plain-language prompts",
+        "Choose Next.js, React, static or Node.js",
+        "Starts from a platform subdomain"
+      ],
+      "samplePrompt": "A portfolio for a freelance photographer with a gallery and a contact form.",
+      "sampleMode": "Build Next.js"
+    },
+    "build": {
+      "eyebrow": "Live preview and AI editing",
+      "title": "Refine it by asking.",
+      "text": "Watch changes land on a real canvas, switch between desktop and mobile, and ask the AI for the next edit.",
+      "bullets": [
+        "Desktop, tablet and mobile preview",
+        "AI edits create a new version",
+        "Component and page structure panels"
+      ]
+    },
+    "own": {
+      "eyebrow": "Ownership",
+      "title": "Take the code and go.",
+      "text": "Every project is plain source code. Download it, push it to GitHub or run it on infrastructure you control.",
+      "bullets": [
+        "Source code export",
+        "GitHub integration",
+        "Version history with restore",
+        "Configurable AI providers, including local models"
+      ]
+    },
+    "deploy": {
+      "eyebrow": "Deployment and domains",
+      "title": "Publish when you are ready.",
+      "text": "Publish to an Polityra Studio subdomain or connect your own domain — verification and TLS are handled for you.",
+      "bullets": [
+        "Platform subdomain publishing",
+        "Custom domains with automatic TLS",
+        "Ownership verification"
+      ],
+      "status": "Publishing requires a verified account.",
+      "verified": "Verified",
+      "pendingDns": "Pending DNS"
+    },
+    "openSource": {
+      "title": "Open source. Apache-2.0.",
+      "text": "Follow the project as it develops.",
+      "cta": "Polityra on GitHub"
+    }
+  },
+  "pricing": {
+    "seo": {
+      "title": "Pricing | Polityra Studio",
+      "description": "Polityra Studio pricing: start free, then upgrade to Pro for publishing, custom domains and heavier AI use."
+    },
+    "eyebrow": "Pricing",
+    "title": "Start free. Upgrade when you publish.",
+    "description": "Building with Polityra Studio is free. Pro adds publishing, custom domains and more AI generations — cancel any time.",
+    "plans": [
+      {
+        "name": "Free",
+        "price": "$0",
+        "period": "forever",
+        "description": "For trying Polityra Studio and building your first sites.",
+        "highlight": false,
+        "ctaLabel": "Create an account",
+        "ctaHref": "/signup",
+        "features": [
+          "1 project",
+          "5 generations per month",
+          "Platform subdomain",
+          "Basic templates"
+        ]
+      },
+      {
+        "name": "Pro",
+        "price": "$19",
+        "period": "per month",
+        "description": "For publishing real sites and growing them.",
+        "highlight": true,
+        "ctaLabel": "Create an account",
+        "ctaHref": "/signup",
+        "features": [
+          "Unlimited projects",
+          "50 generations per month",
+          "Custom domains with TLS",
+          "Source code export",
+          "Priority support"
+        ]
+      }
+    ],
+    "compareTitle": "At a glance",
+    "compare": [
+      {
+        "label": "Source code",
+        "value": "Open, Apache-2.0"
+      },
+      {
+        "label": "Self-hosting",
+        "value": "Free, your infrastructure"
+      },
+      {
+        "label": "AI provider",
+        "value": "Choose per project"
+      },
+      {
+        "label": "Payments",
+        "value": "Handled by Stripe"
+      },
+      {
+        "label": "Your projects",
+        "value": "Exportable as plain code"
+      }
+    ],
+    "footnote": "Self-hosting Polityra Studio from source is always free — the plans above apply to the hosted service.",
+    "footnoteLink": "Read the FAQ"
+  },
+  "terms": {
+    "seo": {
+      "title": "Terms | Polityra Studio",
+      "description": "Terms of service for using Polityra Studio."
+    },
+    "eyebrow": "Terms",
+    "title": "Terms of service",
+    "updated": "December 26, 2026",
+    "intro": "These terms cover the Polityra Studio hosted service, operated by the Polityra organization. The software behind it is open source under Apache-2.0; if you self-host it, you operate your own deployment under its own terms.",
+    "sections": [
+      {
+        "title": "Open-source license",
+        "paragraphs": [
+          "The Polityra Studio source code is distributed under the Apache License 2.0. That license governs use of the code; these terms govern the hosted service."
+        ]
+      },
+      {
+        "title": "Using the service",
+        "paragraphs": [
+          "By creating an account you agree to these terms. Publishing, custom domains and payments require a verified account and may require connecting third-party providers such as Stripe.",
+          "If you run the software yourself, you are responsible for operating your deployment and complying with applicable laws and third-party service terms."
+        ]
+      },
+      {
+        "title": "Your projects and generated content",
+        "paragraphs": [
+          "You are responsible for the prompts, source material, and other content you provide, and for reviewing generated output before using or publishing it. Make sure you have the rights and permissions needed for your use.",
+          "AI providers, hosting services and other integrations are configured by Polityra Studio and have their own terms."
+        ]
+      },
+      {
+        "title": "Availability and development",
+        "paragraphs": [
+          "Polityra Studio is under active development. Features may change or be temporarily unavailable. Do not rely on roadmap items as contractual commitments."
+        ]
+      },
+      {
+        "title": "Acceptable use and restrictions",
+        "paragraphs": [
+          "You may not use Polityra Studio to build or host content that is illegal where the service is operated, infringes other people's rights, deceives or harms users, or violates the terms of the AI, email, or payment providers used by the service.",
+          "Polityra Studio may restrict or close accounts that are used for repeated abuse, fraud, or clearly illegal material. Restrictions follow the moderation process described below."
+        ]
+      },
+      {
+        "title": "AI-generated output",
+        "paragraphs": [
+          "Parts of the service are powered by AI. AI-generated websites, code, and text can be inaccurate, incomplete, or infringe third-party rights, and you are responsible for reviewing output before publishing or commercial use.",
+          "AI must not be the sole basis for decisions that have significant legal effects or other similarly significant effects on individuals. Where such decisions are made, a person must review them."
+        ]
+      },
+      {
+        "title": "Reporting and moderation",
+        "paragraphs": [
+          "Anyone can report illegal content or a shop through our public report form. Reports are reviewed in the order they arrive, and actions such as removing content, restricting features, or closing accounts are tracked with a reference ID.",
+          "Moderation follows our published principles: necessity, proportionality, and the least restrictive means available. Urgent reports are triaged first."
+        ]
+      },
+      {
+        "title": "Notices and appeals",
+        "paragraphs": [
+          "When content or an account is restricted, the affected person receives a statement of reasons explaining what was done, why, and which legal or contractual basis was relied on.",
+          "Affected users can appeal a decision through the contact channels listed on the report and contact pages. Appeals are reviewed by a person, and the outcome is communicated in writing."
+        ]
+      }
+    ],
+    "footerLink": {
+      "href": "/pricing",
+      "label": "Read about pricing and plans"
+    }
+  },
+  "privacy": {
+    "seo": {
+      "title": "Privacy | Polityra Studio",
+      "description": "How Polityra Studio handles your data."
+    },
+    "eyebrow": "Privacy",
+    "title": "Privacy policy",
+    "updated": "December 26, 2026",
+    "intro": "This policy covers the Polityra Studio hosted service. It explains what the service processes and how to reach us. If you self-host the open-source software, you are the operator of your own deployment.",
+    "sections": [
+      {
+        "title": "Scope of this policy",
+        "paragraphs": [
+          "Polityra Studio is a hosted service: we run the application, the database and the infrastructure it needs.",
+          "If you self-host Polityra Studio, data from your deployment is not processed by us; your own deployment defines your practices."
+        ]
+      },
+      {
+        "title": "Information processed by the application",
+        "paragraphs": [
+          "Depending on the features you use, the application may process account details, project information, prompts, generated files, and technical data needed to operate the service.",
+          "AI prompts are sent to the provider configured for the project. Review that provider's terms and privacy practices before including personal information or confidential material in a prompt."
+        ]
+      },
+      {
+        "title": "Questions and privacy requests",
+        "paragraphs": [
+          "Contact us through the contact page for questions, access or deletion requests, or details about retention."
+        ]
+      }
+    ],
+    "footerLink": {
+      "href": "/contact",
+      "label": "Find our contact channels"
+    }
+  },
+  "cookies": {
+    "seo": {
+      "title": "Cookies | Polityra Studio",
+      "description": "How Polityra Studio uses cookies."
+    },
+    "eyebrow": "Cookies",
+    "title": "Cookie policy",
+    "updated": "December 26, 2026",
+    "intro": "This policy covers cookies and similar storage used by the Polityra Studio hosted service.",
+    "sections": [
+      {
+        "title": "Cookies we set",
+        "paragraphs": [
+          "The Polityra Studio hosted service uses session cookies to keep you signed in and remembers your language preference. We do not set advertising or third-party tracking cookies."
+        ]
+      },
+      {
+        "title": "Self-hosting",
+        "paragraphs": [
+          "If you self-host Polityra Studio, cookies depend on your own configuration and the integrations you enable."
+        ]
+      },
+      {
+        "title": "Browser controls",
+        "paragraphs": [
+          "Most browsers let you review, block, or remove cookies. Blocking cookies or site storage may affect sign-in and other features."
+        ]
+      }
+    ],
+    "footerLink": {
+      "href": "/privacy",
+      "label": "Read the privacy policy"
+    }
+  },
+  "auth": {
+    "email": "Email address",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "invalidCredentials": "Invalid email or password.",
+    "sessionMissing": "Your login was accepted, but no valid session was found. Check your session cookie configuration.",
+    "sessionVerifyStatus": "Unable to verify your session (HTTP {status}).",
+    "sessionVerifyFailed": "Your session could not be verified. Please try again.",
+    "connection": "Unable to connect to the server. Please check your connection and try again.",
+    "login": {
+      "title": "Welcome back.",
+      "description": "Log in to continue building.",
+      "passwordPlaceholder": "Enter your password",
+      "submit": "Log in",
+      "submitting": "Logging in...",
+      "newToOvelora": "New to Polityra Studio?",
+      "createAccount": "Create an account"
+    },
+    "signup": {
+      "title": "Start with an idea.",
+      "description": "Create your account and turn your first prompt into a project.",
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "passwordHint": "At least 8 characters.",
+      "confirmPassword": "Confirm password",
+      "passwordMismatch": "Passwords do not match.",
+      "passwordsMatch": "Passwords match",
+      "passwordPlaceholder": "Create a password",
+      "tooShort": "Password must be at least 8 characters.",
+      "emailExists": "An account with this email already exists.",
+      "createFailed": "Failed to create your account. Please try again.",
+      "submit": "Create account",
+      "submitting": "Creating account...",
+      "haveAccount": "Already have an account?",
+      "termsBefore": "By continuing you agree to the",
+      "terms": "Terms",
+      "termsAnd": "and",
+      "privacy": "Privacy policy.",
+      "promptKept": "Your idea is saved — it will be waiting for you after you sign up."
+    }
+  },
+  "dash": {
+    "common": {
+      "tryAgain": "Try again",
+      "loading": "Loading...",
+      "account": "Account",
+      "requestFailed": "Request failed",
+      "dateUnavailable": "Date unavailable",
+      "open": "Open"
+    },
+    "nav": {
+      "menu": "Menu",
+      "mainNavigation": "Main navigation",
+      "newProject": "New project",
+      "workspace": "Workspace",
+      "openAccount": "Open account",
+      "loadingAccount": "Loading account...",
+      "signOut": "Sign out",
+      "signingOut": "Signing out...",
+      "signOutFailed": "Failed to sign out. Please try again.",
+      "upgradeToPlan": "Upgrade to Pro",
+      "unlockFeatures": "Unlock more features",
+      "closeNavigation": "Close navigation",
+      "openNavigation": "Open navigation",
+      "openSidebar": "Open",
+      "closeSidebar": "Close",
+      "customer": {
+        "dashboard": "Dashboard",
+        "projects": "Projects",
+        "deployments": "Deployments",
+        "domains": "Domains",
+        "settings": "Settings"
+      },
+      "admin": {
+        "overview": "Overview",
+        "users": "Users",
+        "projects": "Projects",
+        "auditLog": "Audit Log",
+        "settings": "Settings"
+      }
+    },
+    "customerDashboard": {
+      "eyebrow": "Your AI website workspace",
+      "greeting": "Let's build something, {name}",
+      "subtitle": "What would you like to create today?",
+      "there": "there",
+      "quickNewProject": "New project",
+      "quickYourProjects": "Your projects",
+      "quickDeployments": "Deployments",
+      "quickDomains": "Domains",
+      "sessionExpired": "Your session has expired. Please sign in again.",
+      "noPermission": "Your account does not have permission to access this dashboard.",
+      "loadFailed": "Unable to load your dashboard.",
+      "recentTitle": "Recent projects",
+      "recentViewAll": "View all"
+    },
+    "adminDashboard": {
+      "title": "Admin dashboard",
+      "description": "Platform overview and management.",
+      "verifying": "Verifying administrator access...",
+      "administrator": "Administrator",
+      "refresh": "Refresh data",
+      "statsFailedTitle": "Could not load all dashboard data",
+      "platformOverview": "Platform overview",
+      "totalUsers": "Total Users",
+      "totalProjects": "Total Projects",
+      "activeSubscriptions": "Active Subscriptions",
+      "revenueMtd": "Revenue (MTD)",
+      "recentActivity": "Recent activity",
+      "latestEvents": "Latest recorded platform events.",
+      "viewAuditLog": "View audit log",
+      "noActivity": "No recent activity is available.",
+      "recent": "Recent",
+      "activityRecorded": "Activity recorded",
+      "verifyFailed": "Could not verify your account.",
+      "loadFailed": "Failed to load admin dashboard data."
+    },
+    "projects": {
+      "eyebrow": "Your workspace",
+      "title": "Projects",
+      "description": "Manage and monitor your generated websites.",
+      "newProject": "New project",
+      "createProject": "Create project",
+      "searchAria": "Search projects",
+      "searchPlaceholder": "Search projects...",
+      "refreshAria": "Refresh projects",
+      "gridView": "Grid view",
+      "listView": "List view",
+      "loading": "Loading your projects...",
+      "loadFailed": "Could not load projects",
+      "loadFailedStatus": "Could not load projects ({status}).",
+      "loadUnexpected": "An unexpected error occurred while loading projects.",
+      "emptyTitle": "No projects yet",
+      "emptyDescription": "Create your first project and generate a website with AI.",
+      "noMatches": "No matching projects",
+      "noMatchesHint": "Try a different search term.",
+      "untitled": "Untitled project",
+      "noDescription": "No description provided.",
+      "visitSite": "Visit site",
+      "visitPublished": "Visit published site",
+      "showing": "Showing {shown} of {total} projects",
+      "status": {
+        "draft": "Draft",
+        "generating": "Generating",
+        "ready": "Ready",
+        "published": "Published",
+        "archived": "Archived",
+        "failed": "Failed"
+      }
+    },
+    "deployments": {
+      "eyebrow": "Build history",
+      "title": "Deployments",
+      "description": "View build and deployment history for your projects.",
+      "refresh": "Refresh",
+      "searchAria": "Search deployments",
+      "searchPlaceholder": "Search deployments...",
+      "clearSearch": "Clear search",
+      "filters": {
+        "all": "All",
+        "building": "Building",
+        "succeeded": "Succeeded",
+        "failed": "Failed"
+      },
+      "status": {
+        "building": "Building",
+        "succeeded": "Succeeded",
+        "failed": "Failed",
+        "cancelled": "Cancelled",
+        "queued": "Queued"
+      },
+      "loadFailed": "Could not load deployments",
+      "loadUnexpected": "Unable to load deployments.",
+      "loading": "Loading deployments...",
+      "emptyTitle": "No deployments yet",
+      "emptyDescription": "Deploy a project to see its status here.",
+      "noMatches": "No matching deployments",
+      "noMatchesHint": "Try changing your search or status filter.",
+      "projectFallback": "Project",
+      "deploymentId": "Deployment {id}",
+      "projectId": "Project {id}"
+    },
+    "domains": {
+      "eyebrow": "Your addresses",
+      "title": "Domains",
+      "description": "Manage platform subdomains and custom domain connections.",
+      "refresh": "Refresh",
+      "requestFailed": "Could not complete domain request",
+      "connectTitle": "Connect a custom domain",
+      "connectDescription": "Add a domain and associate it with one of your projects.",
+      "needsProject": "You need to create a project before connecting a custom domain.",
+      "projectLabel": "Project",
+      "domainPlaceholder": "Enter your domain (e.g., mysite.com)",
+      "domainNameAria": "Domain name",
+      "connecting": "Connecting...",
+      "connect": "Connect domain",
+      "dnsNote": "DNS verification and TLS provisioning depend on your backend's domain configuration.",
+      "selectedProject": "Selected project:",
+      "platformTitle": "Platform subdomains",
+      "platformDescription": "Platform addresses associated with your projects.",
+      "platformEmptyTitle": "No platform subdomains available",
+      "platformEmptyDescription": "Your projects may not have a platform subdomain assigned yet.",
+      "platformBadge": "Platform",
+      "customTitle": "Custom domains",
+      "connectedOne": "{count} connected domain.",
+      "connectedMany": "{count} connected domains.",
+      "emptyTitle": "No custom domains yet",
+      "emptyDescription": "Connect a domain above to get started.",
+      "projectName": "Project: {name}",
+      "unknownProject": "Unknown project",
+      "dnsConfigured": "DNS configured",
+      "dnsPending": "DNS pending",
+      "openDomain": "Open {domain}",
+      "loading": "Loading domains...",
+      "unnamed": "Unnamed domain",
+      "loadFailed": "Unable to load your domains.",
+      "connectFailed": "Unable to connect this domain.",
+      "createProjectFirst": "Create a project before connecting a domain.",
+      "invalidDomain": "Enter a valid domain, for example mysite.com.",
+      "submitted": "{domain} was submitted. Check its status below for verification progress.",
+      "status": {
+        "active": "Active",
+        "verified": "Verified",
+        "pending": "Pending",
+        "failed": "Failed",
+        "removed": "Removed"
+      },
+      "tls": {
+        "active": "TLS Active",
+        "provisioning": "Provisioning",
+        "failed": "TLS Failed",
+        "inactive": "TLS Inactive"
+      }
+    },
+    "billing": {
+      "eyebrow": "Plans and payments",
+      "title": "Billing",
+      "description": "Manage your subscription and view payment history.",
+      "plansAria": "Plans",
+      "current": "Current",
+      "forever": "forever",
+      "perMonth": "/month",
+      "freeFeatures": [
+        "1 project",
+        "5 generations/mo",
+        "Platform subdomain",
+        "Basic templates"
+      ],
+      "proFeatures": [
+        "Unlimited projects",
+        "50 generations/mo",
+        "Custom domains with TLS",
+        "Export source code",
+        "Priority support"
+      ],
+      "paymentHistory": "Payment history",
+      "descriptionHeader": "Description",
+      "amountHeader": "Amount",
+      "dateHeader": "Date",
+      "statusHeader": "Status",
+      "freePlan": "Free Plan",
+      "proPlanMonthly": "Pro Plan - Monthly",
+      "succeeded": "Succeeded"
+    },
+    "users": {
+      "title": "Users",
+      "description": "Manage platform users.",
+      "loading": "Loading users...",
+      "loadFailed": "Failed to load users.",
+      "loadUnexpected": "An unexpected error occurred.",
+      "empty": "No users found.",
+      "nameHeader": "Name",
+      "emailHeader": "Email",
+      "roleStatusHeader": "Role / Status",
+      "projectsHeader": "Projects",
+      "joinedHeader": "Joined",
+      "unnamed": "Unnamed user"
+    },
+    "profileHome": {
+      "eyebrow": "Your account",
+      "title": "Profile",
+      "description": "Manage your account and review account activity.",
+      "loading": "Loading your profile...",
+      "loadFailed": "Could not load your account.",
+      "invalidResponse": "The account response was invalid.",
+      "yourAccount": "Your account",
+      "adminSettingsTitle": "Account settings",
+      "adminSettingsDescription": "Manage your profile details.",
+      "adminAuditTitle": "Audit log",
+      "adminAuditDescription": "Review platform-wide activity.",
+      "adminPaymentsTitle": "Payments",
+      "adminPaymentsDescription": "View platform billing information.",
+      "customerSettingsTitle": "Account settings",
+      "customerSettingsDescription": "Manage your profile details.",
+      "customerHistoryTitle": "Activity history",
+      "customerHistoryDescription": "Review activity on your account.",
+      "customerPaymentsTitle": "Payments",
+      "customerPaymentsDescription": "View your payment information."
+    },
+    "profileSettings": {
+      "eyebrow": "Your preferences",
+      "title": "Settings",
+      "description": "Manage your account, profile, history, and payments.",
+      "tileProfileTitle": "My profile",
+      "tileProfileDescription": "View your customer profile and account details.",
+      "tileProfileAction": "View profile",
+      "tileHistoryTitle": "Customer history",
+      "tileHistoryDescription": "Review your previous activity and account history.",
+      "tileHistoryAction": "View history",
+      "tilePaymentsTitle": "Payments",
+      "tilePaymentsDescription": "Manage billing and review your payment information.",
+      "tilePaymentsAction": "View payments",
+      "saved": "Profile updated successfully.",
+      "formTitle": "Profile settings",
+      "formDescription": "Update your display name. Your email address is managed by your account and cannot be changed here.",
+      "loading": "Loading account information...",
+      "displayName": "Display name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "accountType": "Account type:",
+      "saving": "Saving...",
+      "save": "Save changes",
+      "nameEmpty": "Display name cannot be empty.",
+      "saveFailed": "Failed to save your profile.",
+      "loadFailed": "Failed to load your account.",
+      "dangerTitle": "Danger zone",
+      "dangerDescription": "Account deletion is permanent. Contact support if you need your account deleted until a verified account-deletion endpoint is available.",
+      "deleteAccount": "Delete account"
+    },
+    "customerHistory": {
+      "eyebrow": "Your timeline",
+      "title": "Activity history",
+      "description": "Track your recent actions.",
+      "loading": "Loading activity...",
+      "loadFailed": "Failed to load activity history.",
+      "emptyTitle": "No activity yet",
+      "emptyDescription": "No activity has been recorded yet.",
+      "types": {
+        "generation": "Generation",
+        "deployment": "Deployment",
+        "domain": "Domain",
+        "project": "Project",
+        "account": "Account"
+      }
+    },
+    "customerPayments": {
+      "eyebrow": "Your transactions",
+      "title": "Payment history",
+      "description": "View your past transactions.",
+      "emptyTitle": "No payment history",
+      "emptyDescription": "No payment history available. You are currently on the Free plan.",
+      "viewPlans": "View plans"
+    },
+    "adminHistory": {
+      "title": "Audit log",
+      "description": "Platform-wide activity audit trail.",
+      "loading": "Loading audit logs...",
+      "loadFailed": "Failed to load audit logs.",
+      "empty": "No activity has been recorded yet.",
+      "activityFallback": "Activity",
+      "unknownActor": "Unknown actor"
+    },
+    "adminPayments": {
+      "title": "Revenue",
+      "description": "Platform revenue and payment overview.",
+      "monthlyRevenue": "Monthly Revenue",
+      "activeSubscriptions": "Active Subscriptions",
+      "avgPerUser": "Avg. Revenue per User",
+      "recentPayments": "Recent payments",
+      "userHeader": "User",
+      "amountHeader": "Amount",
+      "dateHeader": "Date"
+    },
+    "adminSettings": {
+      "title": "Platform settings",
+      "description": "Configure platform-wide settings.",
+      "emailTitle": "Email",
+      "emailDescription": "SMTP configuration for transactional emails. Configure with your email provider.",
+      "aiTitle": "AI Provider",
+      "aiDescription": "Select the production AI provider for website generation. Currently set to Ollama (local)."
+    },
+    "editor": {
+      "tabs": {
+        "design": "Design",
+        "preview": "Preview",
+        "code": "Code",
+        "review": "Review",
+        "history": "History"
+      },
+      "viewports": {
+        "desktop": "Desktop",
+        "tablet": "Tablet",
+        "mobile": "Mobile"
+      },
+      "backToProjects": "Back to projects",
+      "loadingProject": "Loading project…",
+      "viewsAria": "Editor views",
+      "liveSite": "Live site",
+      "buildingProject": "Building your project",
+      "takesTime": "This usually takes a minute or two.",
+      "loadingPreview": "Loading preview",
+      "previewTitle": "{name} website preview",
+      "generatedFallback": "Generated",
+      "done": "Done. Saved as a new version.",
+      "dismiss": "Dismiss",
+      "promptPlaceholder": "Describe the changes you want…",
+      "buildingPrompt": "Building your project from the prompt…",
+      "generatingVersion": "Generating your new version…",
+      "generate": "Generate",
+      "saveBeforeGenerate": "Your latest editor changes could not be saved. Resolve the save error before generating.",
+      "reviewSaveFirst": "Save or discard your pending editor changes before reviewing.",
+      "reviewTitle": "Code review",
+      "reviewDescription": "Check every exported page for document structure, page titles, image accessibility, and broken internal routes.",
+      "reviewing": "Reviewing…",
+      "runReview": "Run review",
+      "checksPassed": "{count} checks passed",
+      "reviewEmpty": "Run a review to check the latest saved version of your site.",
+      "issueParserError": "HTML could not be parsed.",
+      "issueTitleMissing": "Page title is missing.",
+      "issueMainMissing": "Main page content is missing.",
+      "issueImageAlt": "An image is missing its alt attribute.",
+      "issueImageSrc": "An image has no source.",
+      "issueBrokenLink": "Link target \"{path}\" has no exported page.",
+      "exportTitle": "Export to your GitHub repository",
+      "exportDescription": "Push the generated project files (source code, pages and styles) as a single commit — to a repository you own or a brand-new one created for you.",
+      "connectGithub": "Connect GitHub",
+      "githubAria": "GitHub repository",
+      "createNewRepo": "Create new repository…",
+      "newRepoNameAria": "New repository name",
+      "private": "Private",
+      "exporting": "Exporting…",
+      "export": "Export",
+      "repoNameRequired": "Enter a name for the new repository.",
+      "exported": "Exported, view commit",
+      "noReposHint": "No owned repositories with write access were found yet. Use \"Create new repository…\" above to generate one straight from Polityra Studio.",
+      "exportSaveFirst": "Save or discard your pending editor changes before exporting.",
+      "versionHistory": "Version history",
+      "versionHistoryDescription": "Review previous generations of your website.",
+      "versionsOne": "{count} version",
+      "versionsMany": "{count} versions",
+      "noVersionsTitle": "No versions yet",
+      "noVersionsDescription": "Your saved website generations will appear here.",
+      "versionNumber": "Version {number}",
+      "websiteVersionFallback": "Website version",
+      "current": "Current",
+      "restoring": "Restoring…",
+      "restore": "Restore",
+      "listItemHint": "One item per line",
+      "githubNotConfigured": "GitHub export is not configured. Set GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET for the web app.",
+      "githubConnectionFailed": "GitHub connection failed. Try connecting again."
+    },
+    "editorCanvas": {
+      "loadingDocument": "Loading editable document…",
+      "unavailable": "Visual editor unavailable",
+      "noDocument": "This project does not have an editable document yet.",
+      "noDocumentHint": "Describe a site in the box below, then open Design again. Older HTML-only project versions cannot be edited with components.",
+      "close": "Close",
+      "add": "Add",
+      "pageAria": "Page",
+      "saving": "Saving…",
+      "notSaved": "Not saved",
+      "saved": "Saved",
+      "undo": "Undo",
+      "redo": "Redo",
+      "retrySave": "Retry save",
+      "discardReload": "Discard edits & reload",
+      "paletteHint": "Click or drag onto the page.",
+      "canvasTitle": "{title} editor canvas",
+      "closeSettings": "Close settings",
+      "size": "Size",
+      "width": "Width",
+      "height": "Height",
+      "auto": "Auto",
+      "removeItem": "Remove item",
+      "addItem": "Add item",
+      "chooseImage": "Choose image from computer",
+      "readingImage": "Reading image…",
+      "imageTooBigFile": "Choose an image smaller than 1 MB.",
+      "imageType": "Use a PNG, JPEG, WebP, or GIF image.",
+      "imageTooLarge": "This image is too large to store in the document.",
+      "imageReadFailed": "Could not read this image file.",
+      "imagePreviewAlt": "Selected image preview",
+      "imageStorageNote": "Uploaded images are stored with this project (max 1 MB each).",
+      "saveFailed": "Could not save your document."
+    },
+    "editorSource": {
+      "loading": "Loading project files…",
+      "empty": "No source files yet.",
+      "filesAria": "Project files",
+      "copyFileAria": "Copy file",
+      "copied": "Copied",
+      "copy": "Copy",
+      "downloadFileAria": "Download this file",
+      "file": "File",
+      "downloadAllAria": "Download all files as ZIP",
+      "downloadAll": "Download all",
+      "clipboardFailed": "Could not access the clipboard. Select and copy the code manually.",
+      "saveChangesFailed": "Your latest changes could not be saved.",
+      "showingCurrentPage": "Showing the current page only."
+    }
+  },
+  "templates": {
+    "seo": {
+      "title": "Templates | Polityra Studio",
+      "description": "Curated starting prompts for Polityra Studio: portfolios, business sites, products and community hubs — pick one and let AI build the first draft."
+    },
+    "eyebrow": "Templates",
+    "title": "Start from a prompt that works.",
+    "description": "Templates are curated starting prompts for Polityra Studio. Pick a category, copy the prompt into the composer, and let AI build the first draft — then make it yours.",
+    "ctaStart": "Start building",
+    "ctaDocs": "See how it works",
+    "categories": [
+      {
+        "category": "Portfolio & personal",
+        "templates": [
+          {
+            "name": "Freelance portfolio",
+            "description": "A clean personal site with projects, an about page and contact.",
+            "mode": "Next.js",
+            "prompt": "A calm, modern portfolio for a freelance designer with a projects grid, an about page and a contact form."
+          },
+          {
+            "name": "Photography gallery",
+            "description": "An image-first site with a gallery layout.",
+            "mode": "Static",
+            "prompt": "A minimal photography gallery with full-width images, lightbox previews and a contact page."
+          }
+        ]
+      },
+      {
+        "category": "Business & services",
+        "templates": [
+          {
+            "name": "Local business site",
+            "description": "Hours, services and location for a shop or studio.",
+            "mode": "Next.js",
+            "prompt": "A warm one-page site for a neighbourhood bakery with menu, opening hours, story and location sections."
+          },
+          {
+            "name": "Agency landing page",
+            "description": "A focused landing page with services and proof.",
+            "mode": "Static",
+            "prompt": "A confident landing page for a two-person design studio with services, selected work and an enquiry form."
+          }
+        ]
+      },
+      {
+        "category": "Products & startups",
+        "templates": [
+          {
+            "name": "SaaS landing page",
+            "description": "Feature story, pricing hint and call to action.",
+            "mode": "Next.js",
+            "prompt": "A crisp SaaS landing page for a habit tracker with hero, three feature blocks, a pricing teaser and a signup call to action."
+          },
+          {
+            "name": "Product dashboard",
+            "description": "An internal-style app shell for data and tools.",
+            "mode": "React",
+            "prompt": "A dashboard app for tracking sales with a sidebar, stat cards, a filterable table and a settings page."
+          }
+        ]
+      },
+      {
+        "category": "Community & content",
+        "templates": [
+          {
+            "name": "Blog & newsletter",
+            "description": "Article list, tags and a subscribe panel.",
+            "mode": "Next.js",
+            "prompt": "A readable blog for a research group with an article index, tag pages and a newsletter signup."
+          },
+          {
+            "name": "Event & community hub",
+            "description": "Schedule, speakers and sign-up links.",
+            "mode": "React",
+            "prompt": "A single-page event hub for a local hackathon with schedule, speakers, venue and a sign-up section."
+          }
+        ]
+      }
+    ],
+    "tipTitle": "Every template is a starting point.",
+    "tipText": "Prompts are written to be specific: audience, structure and tone. Change any of it — describe the site you actually want and Polityra Studio builds around your words.",
+    "useCta": "Use this template"
+  },
+  "changelog": {
+    "seo": {
+      "title": "Changelog | Polityra Studio",
+      "description": "Release highlights from Polityra Studio — the AI website builder you can also host yourself."
+    },
+    "eyebrow": "Changelog",
+    "title": "Shipping in the open.",
+    "description": "Polityra Studio moves fast. Here are the highlights — the full history lives in the repository.",
+    "latest": "Latest",
+    "releases": [
+      {
+        "version": "0.6.0",
+        "date": "December 2026",
+        "title": "Providers you can pick",
+        "summary": "AI provider selection lands in the dashboard, and Ollama joins the list of supported local providers.",
+        "changes": [
+          {
+            "type": "New",
+            "text": "Choose the AI provider for each project from the dashboard."
+          },
+          {
+            "type": "New",
+            "text": "Local generation through Ollama for self-managed setups."
+          },
+          {
+            "type": "Improved",
+            "text": "Clearer generation status while a job is queued or running."
+          }
+        ]
+      },
+      {
+        "version": "0.5.0",
+        "date": "November 2026",
+        "title": "Domains and deployments",
+        "summary": "Publish on a platform subdomain or your own domain, with verification and TLS handled for you.",
+        "changes": [
+          {
+            "type": "New",
+            "text": "Custom domains with DNS verification and automatic TLS."
+          },
+          {
+            "type": "New",
+            "text": "Deployment history with build status for every release."
+          },
+          {
+            "type": "Improved",
+            "text": "Faster preview rebuilds after editor saves."
+          }
+        ]
+      },
+      {
+        "version": "0.4.0",
+        "date": "October 2026",
+        "title": "Version history in the editor",
+        "summary": "Every generation is saved as a restorable version, side by side with your edits.",
+        "changes": [
+          {
+            "type": "New",
+            "text": "Restore any previous generation in one click."
+          },
+          {
+            "type": "Improved",
+            "text": "Editor autosave now coalesces rapid changes."
+          },
+          {
+            "type": "Fixed",
+            "text": "Rare mismatch between canvas and saved document after fast edits."
+          }
+        ]
+      },
+      {
+        "version": "0.3.0",
+        "date": "September 2026",
+        "title": "Export everywhere",
+        "summary": "Take your project with you: download the full source or push it straight to GitHub.",
+        "changes": [
+          {
+            "type": "New",
+            "text": "One-click ZIP export of pages, styles and assets."
+          },
+          {
+            "type": "New",
+            "text": "Export to an existing or brand-new GitHub repository."
+          },
+          {
+            "type": "Improved",
+            "text": "Exported projects include the project prompt as context."
+          }
+        ]
+      },
+      {
+        "version": "0.2.0",
+        "date": "August 2026",
+        "title": "The visual editor",
+        "summary": "A component-based editor arrives, so generated sites stop being flat HTML.",
+        "changes": [
+          {
+            "type": "New",
+            "text": "Visual editing canvas with drag-to-add components."
+          },
+          {
+            "type": "New",
+            "text": "Undo, redo and per-page documents."
+          },
+          {
+            "type": "Improved",
+            "text": "Generation produces editable documents, not just HTML."
+          }
+        ]
+      },
+      {
+        "version": "0.1.0",
+        "date": "July 2026",
+        "title": "First prompts, first sites",
+        "summary": "The public beta of Polityra Studio opens: describe a site and watch it get built.",
+        "changes": [
+          {
+            "type": "New",
+            "text": "Prompt-to-website generation with live preview."
+          },
+          {
+            "type": "New",
+            "text": "Project list and accounts with email login."
+          },
+          {
+            "type": "New",
+            "text": "Open-source release of the Polityra Studio codebase."
+          }
+        ]
+      }
+    ],
+    "repoTitle": "Want the full history?",
+    "repoText": "Polityra Studio is built in the open. Every change above traces back to commits and issues in the Polityra organization.",
+    "repoCta": "Browse the repository"
+  },
+  "status": {
+    "seo": {
+      "title": "Status | Polityra Studio",
+      "description": "Service status for the Polityra Studio hosted platform."
+    },
+    "eyebrow": "Status",
+    "title": "All systems operational.",
+    "description": "An overview of the services behind Polityra Studio, kept up to date by the team.",
+    "operational": "Operational",
+    "badge": "All systems operational",
+    "overviewBadge": "Updated by the team",
+    "reportEyebrow": "Support & feedback",
+    "footerStatus": "Polityra Studio status",
+    "services": [
+      {
+        "name": "Web app",
+        "description": "The site, accounts and dashboard you are using right now."
+      },
+      {
+        "name": "API",
+        "description": "Projects, documents, versions and the account service."
+      },
+      {
+        "name": "AI generation",
+        "description": "Prompt-to-website generation jobs."
+      },
+      {
+        "name": "Live preview",
+        "description": "Real-time previews of your project as it builds."
+      },
+      {
+        "name": "Export & GitHub",
+        "description": "ZIP exports and repository sync."
+      },
+      {
+        "name": "Deployments",
+        "description": "Subdomains, custom domains and TLS."
+      },
+      {
+        "name": "Payments",
+        "description": "Billing and subscriptions through Stripe."
+      },
+      {
+        "name": "Contact forms",
+        "description": "Form submissions from your published sites, delivered over email."
+      }
+    ],
+    "note": "Polityra Studio is an early, actively developed project. If a service above shows trouble, check the repository for known issues before contacting support.",
+    "reportTitle": "Seeing something wrong?",
+    "reportText": "Open an issue in the repository and include what you were doing. Reports from users are the fastest way to find problems.",
+    "reportCta": "Report an issue",
+    "statsMonitored": "Services tracked",
+    "statsIncidents": "Active incidents",
+    "statsSystem": "System status",
+    "infraEyebrow": "Infrastructure",
+    "availabilityTitle": "Service availability",
+    "availabilityText": "An overview of the services and infrastructure powering Polityra Studio."
+  },
+  "guides": {
+    "seo": {
+      "title": "Guides | Polityra Studio",
+      "description": "Practical guides for Polityra Studio: your first site, AI editing, versions, GitHub export and custom domains."
+    },
+    "eyebrow": "Guides",
+    "title": "Learn Polityra Studio, step by step.",
+    "description": "Short, practical guides for the things people ask about most — from your first prompt to your own domain.",
+    "guides": [
+      {
+        "id": "first-site",
+        "title": "Create your first website",
+        "description": "From an empty account to a site you can preview in minutes.",
+        "steps": [
+          "Sign in and open a new project.",
+          "Describe the site in plain language — audience, pages, tone.",
+          "Watch the first draft build in the live preview.",
+          "Open the editor to see the structure Polityra Studio prepared."
+        ]
+      },
+      {
+        "id": "ai-editing",
+        "title": "Edit with AI",
+        "description": "Iterate on a generated site without touching the code.",
+        "steps": [
+          "Open a project in the editor.",
+          "Describe the change you want in the prompt box.",
+          "Review the new version in the preview.",
+          "Keep iterating until it feels right."
+        ]
+      },
+      {
+        "id": "versions",
+        "title": "Understand versions",
+        "description": "Every generation and save becomes a restoreable version.",
+        "steps": [
+          "Open the History tab in the editor.",
+          "Compare prompts to see what changed and when.",
+          "Restore an earlier version when you change your mind.",
+          "Export at any point — versions travel with the project."
+        ]
+      },
+      {
+        "id": "export-github",
+        "title": "Export to GitHub",
+        "description": "Put the source code where you already work.",
+        "steps": [
+          "Connect your GitHub account from the editor.",
+          "Choose an existing repository or create a new one.",
+          "Export — Polityra Studio pushes the project as a single commit.",
+          "Continue building locally or on GitHub, your way."
+        ]
+      },
+      {
+        "id": "custom-domain",
+        "title": "Add your own domain",
+        "description": "Serve your site from yourname.com instead of a subdomain.",
+        "steps": [
+          "Open the Domains page from your dashboard.",
+          "Add the domain and copy the DNS records shown.",
+          "Create the records at your registrar.",
+          "Wait for verification — TLS is provisioned automatically."
+        ]
+      }
+    ],
+    "ctaTitle": "Ready to try it?",
+    "ctaText": "The fastest way to learn Polityra Studio is to give it a prompt.",
+    "ctaSignup": "Create an account",
+    "ctaDocs": "Read the docs"
+  },
+  "docs": {
+    "seo": {
+      "title": "Documentation | Polityra Studio",
+      "description": "Documentation for Polityra Studio: getting started, the editor, versions, export, deployment, AI providers, self-hosting and billing."
+    },
+    "eyebrow": "Documentation",
+    "title": "Everything about Polityra Studio.",
+    "description": "Polityra Studio turns a plain-language prompt into a working website or app. This page covers the core concepts — go deeper with the guides, or run it yourself.",
+    "quickstartTitle": "Quick start",
+    "quickstartText": "From zero to a live preview in four steps:",
+    "quickstartSteps": [
+      "Create an account and open a new project.",
+      "Describe the site or app in plain language.",
+      "Watch the first draft build in the live preview.",
+      "Edit with more prompts, then export or deploy."
+    ],
+    "sections": [
+      {
+        "id": "getting-started",
+        "title": "Getting started",
+        "description": "Create an account, start a project and get your first draft.",
+        "bullets": [
+          "Sign in with your email — no setup required.",
+          "Every project starts from a prompt you write.",
+          "The first draft appears in the live preview within minutes."
+        ],
+        "href": "/guides"
+      },
+      {
+        "id": "editor",
+        "title": "The editor",
+        "description": "The editor is where you shape a generated project.",
+        "bullets": [
+          "Describe changes in the prompt box and review them in the preview.",
+          "Browse the structure Polityra Studio prepared for your project.",
+          "Everything you generate stays editable — by you and by AI."
+        ]
+      },
+      {
+        "id": "versions",
+        "title": "Versions & history",
+        "description": "Every generation and save becomes a restorable version.",
+        "bullets": [
+          "Compare prompts to see what changed and when.",
+          "Restore an earlier version at any time.",
+          "Versions travel with the project on export."
+        ]
+      },
+      {
+        "id": "export",
+        "title": "Export & GitHub",
+        "description": "Your code is always yours — export it whenever you want.",
+        "bullets": [
+          "Download the full source code as a ZIP.",
+          "Push the project straight to a GitHub repository.",
+          "Continue building locally or anywhere else."
+        ],
+        "href": "/guides"
+      },
+      {
+        "id": "deploy",
+        "title": "Deployment",
+        "description": "Publish on an Polityra Studio subdomain or your own domain.",
+        "bullets": [
+          "One click gives your project an Polityra Studio subdomain.",
+          "Bring your own domain — DNS is verified automatically.",
+          "TLS certificates are provisioned for you."
+        ]
+      },
+      {
+        "id": "providers",
+        "title": "AI providers",
+        "description": "Choose the AI service that generates your projects.",
+        "bullets": [
+          "Managed providers run the AI for you through Polityra Studio.",
+          "Ollama and custom endpoints keep generation on your own machine.",
+          "You can switch providers per project."
+        ],
+        "href": "/providers"
+      },
+      {
+        "id": "self-hosting",
+        "title": "Self-hosting",
+        "description": "Run the whole stack yourself from open source.",
+        "bullets": [
+          "The full platform is open source under Apache-2.0.",
+          "Requires Node.js and an AI provider key — with SQLite, MySQL or PostgreSQL.",
+          "Follow the step-by-step self-hosting guide."
+        ],
+        "href": "/self-hosting"
+      },
+      {
+        "id": "billing",
+        "title": "Billing",
+        "description": "Free to start, with a Pro plan for heavy use.",
+        "bullets": [
+          "The free plan covers building, previewing and exporting.",
+          "Pro adds higher AI usage limits and more projects.",
+          "Payments are handled securely by Stripe."
+        ]
+      }
+    ],
+    "openLabel": "Apache-2.0",
+    "moreTitle": "Go deeper",
+    "more": [
+      {
+        "label": "Guides",
+        "href": "/guides",
+        "text": "Step-by-step walkthroughs for the most common tasks."
+      },
+      {
+        "label": "Self-hosting",
+        "href": "/self-hosting",
+        "text": "Run Polityra Studio on your own infrastructure from source."
+      },
+      {
+        "label": "Contact",
+        "href": "/contact",
+        "text": "Questions we didn't cover? Ask us directly."
+      }
+    ],
+    "learnMore": "Learn more",
+    "searchPlaceholder": "Search the docs…",
+    "searchAria": "Search the docs",
+    "noResults": "Nothing matches that search.",
+    "onThisPage": "On this page"
+  },
+  "selfHosting": {
+    "seo": {
+      "title": "Self-hosting | Polityra Studio",
+      "description": "Run the Polityra Studio platform on your own infrastructure. Open source under Apache-2.0."
+    },
+    "eyebrow": "Self-hosting",
+    "title": "Run Polityra Studio yourself.",
+    "description": "The same platform you use here is yours to run — from source, under Apache-2.0.",
+    "requirementsTitle": "Requirements",
+    "requirements": [
+      "Node.js 20 or newer with npm.",
+      "A database: SQLite, MySQL or PostgreSQL.",
+      "An AI provider API key — or a local Ollama instance.",
+      "About 15 minutes for the first setup."
+    ],
+    "stepsTitle": "Setup steps",
+    "steps": [
+      {
+        "title": "Clone the repository",
+        "text": "Pull the open-source Polityra Studio source from GitHub.",
+        "code": "git clone https://github.com/Polityra/polityra-studio.git\ncd polityra-studio"
+      },
+      {
+        "title": "Install dependencies",
+        "text": "Install the workspace dependencies for the API and the web app.",
+        "code": "npm install"
+      },
+      {
+        "title": "Create the database",
+        "text": "Create a database for the platform — or use the built-in SQLite mode on a single machine.",
+        "code": "CREATE DATABASE ovelora;"
+      },
+      {
+        "title": "Configure the environment",
+        "text": "Copy the example environment file and fill in your values.",
+        "code": "cp .env.example .env"
+      },
+      {
+        "title": "Start the platform",
+        "text": "Run the API and the web app together — migrations run automatically.",
+        "code": "npm run dev"
+      }
+    ],
+    "envTitle": "Environment variables",
+    "envText": "The values your .env file needs. Everything except the AI provider key is self-explanatory.",
+    "env": [
+      {
+        "name": "DB_DRIVER",
+        "description": "Database driver: sqlite (default), mysql or postgres."
+      },
+      {
+        "name": "DB_HOST / DB_PORT / DB_NAME / DB_USER / DB_PASSWORD",
+        "description": "MySQL or PostgreSQL connection settings (not needed for sqlite)."
+      },
+      {
+        "name": "SESSION_SECRET",
+        "description": "A long random string (32+ characters) used to sign session cookies."
+      },
+      {
+        "name": "AI_PROVIDER",
+        "description": "Which provider generates projects: ollama, anthropic, groq, gemini, cerebras, mistral or openrouter."
+      },
+      {
+        "name": "Provider API key",
+        "description": "e.g. ANTHROPIC_API_KEY when AI_PROVIDER=anthropic. Never sent to the browser."
+      },
+      {
+        "name": "CORS_ORIGIN",
+        "description": "Allowed browser origins, comma-separated (e.g. http://localhost:3000)."
+      },
+      {
+        "name": "NEXT_PUBLIC_SITE_URL",
+        "description": "The public URL your instance is reachable at."
+      }
+    ],
+    "productionTitle": "Going to production",
+    "production": [
+      "Set NODE_ENV=production and generate a fresh SESSION_SECRET.",
+      "Run database migrations as part of your deploy pipeline.",
+      "Put the app behind a reverse proxy that handles TLS.",
+      "Point NEXT_PUBLIC_SITE_URL at your public domain."
+    ],
+    "ctaTitle": "Prefer the managed version?",
+    "ctaText": "Use Polityra Studio directly instead of running it yourself — same platform, zero setup.",
+    "ctaProviders": "Compare AI providers",
+    "ctaDocs": "Read the docs"
+  },
+  "providers": {
+    "seo": {
+      "title": "AI providers | Polityra Studio",
+      "description": "Choose the AI service behind Polityra Studio: managed Claude or OpenAI, local Ollama, or any custom OpenAI-compatible endpoint."
+    },
+    "eyebrow": "AI providers",
+    "title": "You pick the AI.",
+    "description": "Polityra Studio is not locked to one model vendor. Choose a managed provider for convenience, or keep generation entirely on your own infrastructure.",
+    "providers": [
+      {
+        "name": "Claude",
+        "badge": "Managed",
+        "description": "Anthropic's Claude models, run for you through Polityra Studio.",
+        "bullets": [
+          "No API keys or accounts to manage.",
+          "Strong at structure and multi-file projects.",
+          "Usage is included in your Polityra Studio plan."
+        ]
+      },
+      {
+        "name": "OpenAI",
+        "badge": "Managed",
+        "description": "OpenAI's GPT models, run for you through Polityra Studio.",
+        "bullets": [
+          "No API keys or accounts to manage.",
+          "Fast drafts for landing pages and simple sites.",
+          "Usage is included in your Polityra Studio plan."
+        ]
+      },
+      {
+        "name": "Ollama",
+        "badge": "Local",
+        "description": "Run open-weight models on your own machine.",
+        "bullets": [
+          "Generation never leaves your network.",
+          "Works offline once models are downloaded.",
+          "Point Polityra Studio at your local Ollama server."
+        ]
+      },
+      {
+        "name": "Custom endpoint",
+        "badge": "Bring your own",
+        "description": "Any OpenAI-compatible endpoint you already use.",
+        "bullets": [
+          "Set a base URL and API key — that's it.",
+          "Works with gateways, proxies and private models.",
+          "Your key stays on the server, never in the browser."
+        ]
+      }
+    ],
+    "setupTitle": "How to choose and switch",
+    "setup": [
+      "Pick a provider when you create the project — or change it later.",
+      "Managed providers need nothing from you; local and custom options need a server and a key.",
+      "Every generation runs through the provider you picked for that project."
+    ],
+    "compareTitle": "Compare providers",
+    "compareLabels": {
+      "name": "Provider",
+      "runs": "Where it runs",
+      "cost": "Cost",
+      "privacy": "Data stays"
+    },
+    "compare": [
+      {
+        "name": "Claude",
+        "runs": "Polityra Studio",
+        "cost": "Included in plan",
+        "privacy": "Polityra Studio"
+      },
+      {
+        "name": "OpenAI",
+        "runs": "Polityra Studio",
+        "cost": "Included in plan",
+        "privacy": "Polityra Studio"
+      },
+      {
+        "name": "Ollama",
+        "runs": "Your machine",
+        "cost": "Free",
+        "privacy": "Your network"
+      },
+      {
+        "name": "Custom endpoint",
+        "runs": "Wherever you host it",
+        "cost": "Your contract",
+        "privacy": "Your infrastructure"
+      }
+    ],
+    "note": "Prompts and generated code are sent only to the provider you chose for that project. Self-hosters can read exactly what is sent in the open-source code."
+  },
+  "security": {
+    "seo": {
+      "title": "Security | Polityra Studio",
+      "description": "How Polityra Studio handles security: open source, least privilege, server-side secrets and Stripe payments — plus how to report issues."
+    },
+    "eyebrow": "Security",
+    "title": "Security, in the open.",
+    "description": "Polityra Studio is open source. Being open source means security is reviewable by anyone, not just us.",
+    "principles": [
+      {
+        "title": "Open source",
+        "text": "The full platform is Apache-2.0 licensed. Read the code, audit the requests, verify the claims."
+      },
+      {
+        "title": "Least privilege",
+        "text": "Services run with the minimum access they need. AI provider keys are scoped and never exposed to visitors."
+      },
+      {
+        "title": "Secrets stay server-side",
+        "text": "API keys and database credentials never reach the browser. Only the generated code ships to clients."
+      },
+      {
+        "title": "Payments via Stripe",
+        "text": "Card data is handled by Stripe. Polityra Studio never sees or stores your full card details."
+      }
+    ],
+    "reportTitle": "Report a vulnerability",
+    "reportText": "Found something that looks like a security issue? We would like to hear from you before anything else.",
+    "reportSteps": [
+      "Email security@ovelora.com with a clear description.",
+      "Include reproduction steps and the impact you can demonstrate.",
+      "We acknowledge reports and keep you updated while we fix the issue."
+    ],
+    "scopeTitle": "Scope",
+    "scopeText": "This page covers the Polityra Studio web platform and API. The open-source code can be audited directly in the Polityra organization's repositories.",
+    "disclosureTitle": "Disclosure",
+    "disclosureText": "We prefer coordinated disclosure: please give us a reasonable chance to fix an issue before making it public.",
+    "ctaText": "Questions about security beyond a report?",
+    "ctaContact": "Contact us"
+  },
+  "brand": {
+    "seo": {
+      "title": "Brand | Polityra Studio",
+      "description": "Polityra Studio brand assets: logos, colors, typography and usage guidelines."
+    },
+    "eyebrow": "Brand",
+    "title": "The Polityra Studio brand.",
+    "description": "Logos, colors and typography for Polityra Studio. Everything here is free to use when representing the project.",
+    "logoTitle": "Logos",
+    "logoText": "Use the long logo when there is room for it, and the symbol where space is limited. Don't redraw, recolor or stretch them.",
+    "assets": [
+      {
+        "name": "Logo symbol",
+        "src": "/img/Brand_logo_symbol.png",
+        "note": "The mark on its own — favicons, avatars, app icons."
+      },
+      {
+        "name": "Logo long",
+        "src": "/img/Brand_logo_dark.png",
+        "note": "The full wordmark — headers, documents, about pages."
+      },
+      {
+        "name": "Color palette",
+        "src": "/img/Brand_colors.png",
+        "note": "The full palette with values."
+      },
+      {
+        "name": "Banner",
+        "src": "/img/Brand_banner.png",
+        "note": "Social and repository banner."
+      }
+    ],
+    "download": "Download",
+    "colorsTitle": "Colors",
+    "colorsText": "Cobalt is the primary color; grape and bubblegum support it. Lime is the accent that signals action. Ink and night carry the text.",
+    "colors": [
+      {
+        "name": "Cobalt",
+        "hex": "#4F5EFF",
+        "usage": "Primary — buttons, links, focus"
+      },
+      {
+        "name": "Grape",
+        "hex": "#8763F2",
+        "usage": "Supporting accent"
+      },
+      {
+        "name": "Bubblegum",
+        "hex": "#C855DE",
+        "usage": "Supporting accent"
+      },
+      {
+        "name": "Wisteria",
+        "hex": "#C198BC",
+        "usage": "Muted supporting tone"
+      },
+      {
+        "name": "Lime",
+        "hex": "#D7F36A",
+        "usage": "Action accent on dark backgrounds"
+      },
+      {
+        "name": "Ink",
+        "hex": "#151827",
+        "usage": "Primary text and footer"
+      },
+      {
+        "name": "Night",
+        "hex": "#0A1F4D",
+        "usage": "Dark feature panels"
+      }
+    ],
+    "typeTitle": "Typography",
+    "typeText": "Sora is the display and interface typeface. Geist Mono appears where code and prompts are shown.",
+    "fonts": [
+      {
+        "name": "Sora",
+        "role": "Headings & interface",
+        "sample": "Digital experiences, built better."
+      },
+      {
+        "name": "Geist Mono",
+        "role": "Code & prompts",
+        "sample": "prompt → website"
+      }
+    ],
+    "usageTitle": "Usage",
+    "dos": [
+      "Do use the assets as downloaded, at their original proportions.",
+      "Do keep enough clear space around the logo.",
+      "Do use the official name — Polityra Studio."
+    ],
+    "donts": [
+      "Don't recolor the logos or apply effects to them.",
+      "Don't place the logo on busy backgrounds without contrast.",
+      "Don't imply endorsement of third-party products by Polityra Studio."
+    ],
+    "trademark": "The Polityra Studio name and mark identify the open-source project maintained by the Polityra organization. Questions? Contact us.",
+    "paletteCard": {
+      "title": "Full palette",
+      "text": "Every color above in one download.",
+      "src": "/img/Brand_colors.png"
+    }
+  },
+  "errors": {
+    "notFound": {
+      "title": "This page doesn't exist",
+      "description": "The page you're looking for was moved, removed, or never existed. Double-check the address, or head back to somewhere familiar.",
+      "backHome": "Back to home",
+      "contact": "Contact us"
+    },
+    "error": {
+      "title": "Something went wrong",
+      "description": "An unexpected error occurred while rendering this page. Try again — if the problem persists, get in touch.",
+      "retry": "Try again",
+      "backHome": "Back to home"
+    },
+    "globalError": {
+      "title": "Something went wrong",
+      "description": "An unexpected error occurred in the app. Try again.",
+      "retry": "Try again"
+    }
+  },
+  "publish": {
+    "button": "Publish",
+    "title": "Publish your site",
+    "description": "Connect this website to an Polityra Studio subdomain or your own domain.",
+    "loading": "Checking your account...",
+    "checkFailed": "We couldn't check your account. Please try again.",
+    "verificationTitle": "Verification required",
+    "verificationDescription": "Finish these steps before publishing so your account and payment provider are ready for launch.",
+    "requirementAccount": "Activate your account",
+    "requirementEmail": "Verify your email address",
+    "requirementStripe": "Connect Stripe for payments",
+    "actionProfile": "Open account settings",
+    "actionBilling": "Open billing",
+    "recheck": "Re-check",
+    "readyTitle": "Your account is ready",
+    "readyDescription": "Choose where to publish {name}.",
+    "tabPlatform": "Polityra Studio subdomain",
+    "tabCustom": "Your own domain",
+    "subdomainLabel": "Choose your subdomain",
+    "subdomainPlaceholder": "your-business",
+    "subdomainChecking": "Checking availability...",
+    "subdomainAvailable": "{url} is available",
+    "subdomainTaken": "That subdomain is already taken.",
+    "subdomainInvalid": "Use 3-40 letters, numbers or dashes.",
+    "customDomainLabel": "Domain name",
+    "customDomainPlaceholder": "www.yourbusiness.com",
+    "customDomainHint": "After adding the domain you'll finish DNS verification on the domains page.",
+    "addDomain": "Add domain",
+    "addingDomain": "Adding domain...",
+    "domainAdded": "Domain added. Finish DNS setup on the domains page to go live.",
+    "domainInvalid": "Enter a valid domain name.",
+    "publishNow": "Publish site",
+    "publishing": "Publishing...",
+    "publishedPlatform": "Deployment queued. Your site will be live at {url} shortly.",
+    "publishedCustom": "Domain saved. The site goes live once DNS is verified.",
+    "publishFailed": "Publishing failed. Please try again.",
+    "viewDomains": "Manage domains",
+    "close": "Close"
+  }
+}

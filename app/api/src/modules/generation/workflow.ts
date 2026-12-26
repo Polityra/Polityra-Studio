@@ -122,9 +122,15 @@ export async function runGeneration(
     const existing = await loadDocument(projectId);
     const provider = createProvider();
 
+    // The framework informs the AI (multi-page business sites become one route
+    // per document page), so read it before generating.
+    const [frameworkRows] = await getPool().query("SELECT framework FROM projects WHERE id = ?", [projectId]);
+    const framework = String((frameworkRows as Array<{ framework: string }>)[0]?.framework ?? "nextjs");
+
     const result = await generateDocument({
       prompt,
       current: existing?.document ?? null,
+      framework,
       maxAttempts: MAX_ATTEMPTS,
       onAttempt: (attempt) => {
         console.info("[Generation] Attempt", { jobId, attempt, modifying: !!existing });

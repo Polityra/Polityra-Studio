@@ -1,32 +1,29 @@
 "use client";
 
-import { AppShell, type NavItem } from "@/components/layout/app-shell";
+import { AppShell } from "@/components/layout/app-shell";
+import { useAdminNavItems } from "@/components/layout/use-nav-items";
 import { PageHeader } from "@/components/layout/types";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-
-const sidebarItems: NavItem[] = [
-  { label: "Overview", href: "/dashboard/admin" },
-  { label: "Users", href: "/admin/users" },
-  { label: "Projects", href: "/admin/projects" },
-  { label: "Audit Log", href: "/profile/admin/history" },
-  { label: "Settings", href: "/profile/admin/settings" },
-];
+import { useTexts } from "@/lib/i18n/provider";
 
 export default function AdminSettingsPage() {
+  const t = useTexts();
+  const sidebarItems = useAdminNavItems();
+
   return (
     <AppShell sidebarItems={sidebarItems} user={{ name: "Admin", email: "admin@cms.app" }}>
-      <PageHeader title="Platform settings" description="Configure platform-wide settings." />
+      <PageHeader title={t.dash.adminSettings.title} description={t.dash.adminSettings.description} />
       <div className="space-y-6 max-w-2xl">
         <Card>
-          <CardHeader><CardTitle className="text-base">Email</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="text-base">{t.dash.adminSettings.emailTitle}</CardTitle></CardHeader>
           <CardContent>
-            <CardDescription>SMTP configuration for transactional emails. Configure with your email provider.</CardDescription>
+            <CardDescription>{t.dash.adminSettings.emailDescription}</CardDescription>
           </CardContent>
         </Card>
         <Card>
-          <CardHeader><CardTitle className="text-base">AI Provider</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="text-base">{t.dash.adminSettings.aiTitle}</CardTitle></CardHeader>
           <CardContent>
-            <CardDescription>Select the production AI provider for website generation. Currently set to Ollama (local).</CardDescription>
+            <CardDescription>{t.dash.adminSettings.aiDescription}</CardDescription>
           </CardContent>
         </Card>
       </div>

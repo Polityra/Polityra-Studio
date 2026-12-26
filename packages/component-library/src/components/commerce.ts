@@ -1,4 +1,5 @@
 import { defineComponent, f } from "../fields";
+import { icon } from "../icons";
 import { arr, cx, esc, imgSrc, pick } from "../util";
 import { btn, header, headerProps, isDark, muted, section, sectionProps, stars } from "./_shared";
 
@@ -141,6 +142,135 @@ export const commerceComponents = [
       return section(
         p,
         `${header(p, ctx, isDark(p))}<div class="${cx("grid grid-cols-2 gap-4", n <= 3 ? "md:grid-cols-3" : "md:grid-cols-4")}">${tiles}</div>`,
+      );
+    },
+  }),
+
+  defineComponent({
+    type: "gift-card",
+    label: "Gift card",
+    category: "commerce",
+    level: "section",
+    description: "Gift card showcase with amount options and a buy button.",
+    aiHint: "2-4 amount options. Great for shops and services that sell vouchers.",
+    props: {
+      ...sectionProps("surface"),
+      ...headerProps({ eyebrow: "Gift cards", heading: "The gift of choice", sub: "Digital gift cards, delivered instantly by email." }),
+      amounts: f.strs("Amounts", ["$25", "$50", "$100"], { max: 4, maxItem: 12 }),
+      ctaLabel: f.text("Button label", "Buy gift card", { max: 30 }),
+      ctaHref: f.url("Button link", "#"),
+      image: f.image("Image", "placeholder:Gift card", { optional: true }),
+    },
+    render: (p, ctx) => {
+      const amounts = arr<string>(p.amounts);
+      const chips = amounts
+        .map((a, i) => `<span class="rounded-full border border-line bg-bg px-4 py-1.5 text-sm font-semibold text-fg" ${ctx.e(`amounts.${i}`)}>${esc(a)}</span>`)
+        .join("");
+      const img = p.image ? `<img src="${esc(imgSrc(p.image, 700, 450))}" alt="" class="w-full rounded-theme object-cover shadow-xl sm:w-72">` : "";
+      return section(
+        p,
+        `<div class="flex flex-col items-center gap-8 sm:flex-row sm:justify-between">${img ? `<div>${img}</div>` : ""}<div class="max-w-xl text-center sm:text-left"><h2 class="font-heading text-3xl font-bold tracking-tight" ${ctx.e("heading")}>${esc(p.heading)}</h2>${p.subheading ? `<p class="mt-3 text-muted" ${ctx.e("subheading")}>${esc(p.subheading)}</p>` : ""}<div class="mt-6 flex flex-wrap justify-center gap-3 sm:justify-start">${chips}</div><div class="mt-8">${btn(ctx, p.ctaLabel, p.ctaHref, "primary", false, "ctaLabel", "md")}</div></div></div>`,
+      );
+    },
+  }),
+
+  defineComponent({
+    type: "product-bundle",
+    label: "Product bundle",
+    category: "commerce",
+    level: "section",
+    description: "Bundle deal: several products grouped with a combined price and savings badge.",
+    aiHint: "2-4 items. Show the bundle price and the saving.",
+    props: {
+      ...sectionProps(),
+      ...headerProps({ eyebrow: "Bundles", heading: "Get the full set", sub: "" }),
+      bundlePrice: f.text("Bundle price", "$99", { max: 20 }),
+      saving: f.text("Saving", "Save 25%", { max: 20, optional: true }),
+      items: f.list(
+        "Items",
+        { name: f.text("Name", "Product", { max: 50 }), price: f.text("Price", "$39", { max: 20 }), image: f.image("Image", "placeholder:Product", { optional: true }) },
+        [
+          { name: "Classic tee", price: "$29", image: "placeholder:Classic tee" },
+          { name: "Canvas tote", price: "$24", image: "placeholder:Canvas tote" },
+          { name: "Wool beanie", price: "$19", image: "placeholder:Wool beanie" },
+        ],
+        { min: 2, max: 4 },
+      ),
+      ctaLabel: f.text("Button label", "Buy bundle", { max: 30 }),
+      ctaHref: f.url("Button link", "#"),
+    },
+    render: (p, ctx) => {
+      const items = arr<any>(p.items);
+      const thumbs = items
+        .map(
+          (it, i) =>
+            `<div class="text-center">${it.image ? `<img src="${esc(imgSrc(it.image, 300, 300))}" alt="" class="mx-auto mb-2 h-24 w-24 rounded-theme object-cover">` : ""}<p class="text-sm font-medium" ${ctx.e(`items.${i}.name`)}>${esc(it.name)}</p><p class="text-sm text-muted line-through" ${ctx.e(`items.${i}.price`)}>${esc(it.price)}</p></div>`,
+        )
+        .join("");
+      const cols = items.length >= 4 ? "sm:grid-cols-4" : items.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2";
+      return section(
+        p,
+        `${header(p, ctx, isDark(p))}<div class="mx-auto max-w-3xl rounded-theme border border-line bg-surface p-8 text-fg shadow-sm"><div class="grid grid-cols-2 gap-6 ${cols}">${thumbs}</div><div class="mt-8 flex flex-col items-center justify-between gap-4 border-t border-line pt-6 sm:flex-row"><div class="text-center sm:text-left"><p class="flex items-baseline gap-2"><span class="font-heading text-3xl font-bold" ${ctx.e("bundlePrice")}>${esc(p.bundlePrice)}</span>${p.saving ? `<span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800" ${ctx.e("saving")}>${esc(p.saving)}</span>` : ""}</p></div>${btn(ctx, p.ctaLabel, p.ctaHref, "primary", false, "ctaLabel", "md")}</div></div>`,
+      );
+    },
+  }),
+
+  defineComponent({
+    type: "product-testimonials",
+    label: "Product reviews",
+    category: "commerce",
+    level: "section",
+    description: "Customer product reviews with star ratings.",
+    aiHint: "2-4 reviews. rating is 0-5.",
+    props: {
+      ...sectionProps("surface"),
+      ...headerProps({ eyebrow: "Reviews", heading: "What customers say", sub: "" }),
+      items: f.list(
+        "Reviews",
+        {
+          name: f.text("Name", "Jane D.", { max: 50 }),
+          rating: f.num("Rating (0-5)", 5, 0, 5),
+          quote: f.area("Review", "Great quality, fast shipping.", { max: 300 }),
+          product: f.text("Product", "", { max: 50, optional: true }),
+        },
+        [
+          { name: "Jane D.", rating: 5, quote: "Great quality and it arrived two days early. Will order again.", product: "Everyday hoodie" },
+          { name: "Sam K.", rating: 4, quote: "Exactly as described. The color is even nicer in person.", product: "Classic tee" },
+          { name: "Priya M.", rating: 5, quote: "Bought it as a gift and ended up ordering one for myself too.", product: "Canvas tote" },
+        ],
+        { min: 1, max: 6 },
+      ),
+    },
+    render: (p, ctx) => {
+      const cards = arr<any>(p.items)
+        .map(
+          (it, i) =>
+            `<figure class="flex flex-col justify-between rounded-theme border border-line bg-bg p-6 text-fg shadow-sm">${stars(it.rating, "h-4 w-4")}<blockquote class="mt-3 leading-relaxed" ${ctx.e(`items.${i}.quote`)}>“${esc(it.quote)}”</blockquote><figcaption class="mt-4 text-sm"><span class="font-semibold" ${ctx.e(`items.${i}.name`)}>${esc(it.name)}</span>${it.product ? `<span class="text-muted" ${ctx.e(`items.${i}.product`)}> — ${esc(it.product)}</span>` : ""}</figcaption></figure>`,
+        )
+        .join("");
+      const cols = arr(p.items).length >= 3 ? "md:grid-cols-3" : arr(p.items).length === 2 ? "md:grid-cols-2" : "";
+      return section(p, `${header(p, ctx, isDark(p))}<div class="grid grid-cols-1 gap-6 ${cols}">${cards}</div>`);
+    },
+  }),
+
+  defineComponent({
+    type: "shipping-bar",
+    label: "Shipping bar",
+    category: "commerce",
+    level: "section",
+    description: "Thin trust bar with shipping/returns/payments reassurances.",
+    aiHint: "3-4 short items separated by dots. Place right under the navbar or above the footer.",
+    props: {
+      ...sectionProps("surface", "sm"),
+      items: f.strs("Items", ["Free shipping over $50", "30-day returns", "Secure checkout"], { max: 4, maxItem: 60 }),
+    },
+    render: (p, ctx) => {
+      const items = arr<string>(p.items);
+      return section(
+        p,
+        `<div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-sm font-medium text-fg">${items
+          .map((t, i) => `<span class="flex items-center gap-2">${icon("truck", "h-4 w-4 text-primary")}<span ${ctx.e(`items.${i}`)}>${esc(t)}</span></span>`)
+          .join("")}</div>`,
       );
     },
   }),

@@ -1,5 +1,4 @@
 /* eslint-disable react-hooks/refs */
-/* eslint-disable react/no-unescaped-entities */
 /* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
@@ -31,6 +30,10 @@ import DocumentEditor from "@/components/editor/document-editor";
 import { cn } from "@/lib/utils/cn";
 import { SourceView } from "@/components/editor/source-view";
 import { PromptComposer } from "@/components/marketing/prompt-composer";
+import { useLocale, useTexts } from "@/lib/i18n/provider";
+import { localizedHref } from "@/lib/i18n/routes";
+import { LanguageSwitcher } from "@/components/marketing/language-switcher";
+import { format } from "@/lib/i18n/texts";
 type ProjectVersion = {
   id: number;
   version_number: number;
@@ -63,22 +66,21 @@ type GithubRepository = {
 /** Sentinel value in the repository picker that means "create a new repository". */
 const NEW_REPOSITORY_OPTION = "__create-new__";
 
-const editorTabs: { id: EditorTab; label: string }[] = [
-  { id: "design", label: "Design" },
-  { id: "preview", label: "Preview" },
-  { id: "code", label: "Code" },
-  { id: "review", label: "Review" },
-  { id: "history", label: "History" },
+const editorTabs: EditorTab[] = [
+  "design",
+  "preview",
+  "code",
+  "review",
+  "history",
 ];
 
 const viewportOptions: {
   id: Viewport;
   icon: typeof Monitor;
-  label: string;
 }[] = [
-  { id: "desktop", icon: Monitor, label: "Desktop" },
-  { id: "tablet", icon: Tablet, label: "Tablet" },
-  { id: "mobile", icon: Smartphone, label: "Mobile" },
+  { id: "desktop", icon: Monitor },
+  { id: "tablet", icon: Tablet },
+  { id: "mobile", icon: Smartphone },
 ];
 
 export default function EditorPage({
@@ -86,6 +88,8 @@ export default function EditorPage({
 }: {
   params: Promise<{ projectId: string }>;
 }) {
+  const t = useTexts();
+  const locale = useLocale();
   const [projectSlug, setProjectSlug] = useState("");
   const [projectId, setProjectId] = useState<number | null>(null);
   const [projectName, setProjectName] = useState("");
@@ -166,14 +170,14 @@ export default function EditorPage({
   useEffect(() => {
     const status = new URLSearchParams(window.location.search).get("github");
     if (status === "not-configured") {
-      setGithubError("GitHub export is not configured. Set GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET for the web app.");
+      setGithubError(t.dash.editor.githubNotConfigured);
     } else if (status === "connection-failed") {
-      setGithubError("GitHub connection failed. Try connecting again.");
+      setGithubError(t.dash.editor.githubConnectionFailed);
     } else if (status === "connected") {
       setGithubError(null);
     }
     if (status) window.history.replaceState({}, "", window.location.pathname);
-  }, []);
+  }, [t]);
 
 
   useEffect(() => {
@@ -410,9 +414,7 @@ export default function EditorPage({
 
       const saved = await saveDocumentBeforeGenerate.current();
       if (!saved) {
-        throw new Error(
-          "Your latest editor changes could not be saved. Resolve the save error before generating.",
-        );
+        throw new Error(t.dash.editor.saveBeforeGenerate);
       }
 
       const response = await fetch("/api/generate", {
@@ -550,7 +552,7 @@ export default function EditorPage({
     setReviewError(null);
     try {
       if (!(await saveDocumentBeforeGenerate.current())) {
-        throw new Error("Save or discard your pending editor changes before reviewing.");
+        throw new Error(t.dash.editor.reviewSaveFirst);
       }
       const response = await fetch(
         `/api/documents/${encodeURIComponent(projectSlug)}/export`,
@@ -572,13 +574,13 @@ export default function EditorPage({
         const parsed = new DOMParser().parseFromString(html, "text/html");
         const issues: string[] = [];
         const images = parsed.querySelectorAll("img");
-        if (parsed.querySelector("parsererror")) issues.push("HTML could not be parsed.");
-        if (!parsed.title.trim()) issues.push("Page title is missing.");
-        if (!parsed.body.querySelector("main")) issues.push("Main page content is missing.");
+        if (parsed.querySelector("parsererror")) issues.push(t.dash.editor.issueParserError);
+        if (!parsed.title.trim()) issues.push(t.dash.editor.issueTitleMissing);
+        if (!parsed.body.querySelector("main")) issues.push(t.dash.editor.issueMainMissing);
 
         for (const image of images) {
-          if (!image.hasAttribute("alt")) issues.push("An image is missing its alt attribute.");
-          if (!image.getAttribute("src")) issues.push("An image has no source.");
+          if (!image.hasAttribute("alt")) issues.push(t.dash.editor.issueImageAlt);
+          if (!image.getAttribute("src")) issues.push(t.dash.editor.issueImageSrc);
         }
 
         for (const link of parsed.querySelectorAll('a[href^="/"]')) {
@@ -589,7 +591,9 @@ export default function EditorPage({
             ? "index.html"
             : `${targetUrl.pathname.replace(/^\/|\/$/g, "")}/index.html`;
           if (!exportedPaths.has(targetFile)) {
-            issues.push(`Link target "${targetUrl.pathname}" has no exported page.`);
+            issues.push(
+              format(t.dash.editor.issueBrokenLink, { path: targetUrl.pathname }),
+            );
           }
         }
 
@@ -611,11 +615,11 @@ export default function EditorPage({
     setGithubCommitUrl(null);
     try {
       if (!(await saveDocumentBeforeGenerate.current())) {
-        throw new Error("Save or discard your pending editor changes before exporting.");
+        throw new Error(t.dash.editor.exportSaveFirst);
       }
       const creatingNew = selectedRepository === NEW_REPOSITORY_OPTION;
       if (creatingNew && !newRepoName.trim()) {
-        setGithubError("Enter a name for the new repository.");
+        setGithubError(t.dash.editor.repoNameRequired);
         setExportingToGithub(false);
         return;
       }
@@ -650,25 +654,25 @@ export default function EditorPage({
       <header className="flex shrink-0 flex-wrap items-center gap-3 px-3 pt-3 sm:px-5">
         <div className="flex min-w-0 flex-1 items-center gap-2">
           <Link
-            href="/projects"
-            aria-label="Back to projects"
-            title="Back to projects"
+            href={localizedHref("/projects", locale)}
+            aria-label={t.dash.editor.backToProjects}
+            title={t.dash.editor.backToProjects}
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-muted transition-colors hover:text-ink"
           >
             <ArrowLeft className="h-4 w-4" />
           </Link>
           <h1 className="truncate text-sm font-semibold tracking-tight text-ink" title={projectName}>
-            {projectName || "Loading project…"}
+            {projectName || t.dash.editor.loadingProject}
           </h1>
           {projectVersion && <span className="shrink-0 text-xs text-muted">v{projectVersion}</span>}
         </div>
 
         <nav
-          aria-label="Editor views"
+          aria-label={t.dash.editor.viewsAria}
           className="order-last flex w-full justify-center overflow-x-auto md:order-none md:w-auto"
         >
           <div className="flex items-center gap-1 rounded-full border border-line bg-surface p-1">
-            {editorTabs.map(({ id, label }) => (
+            {editorTabs.map((id) => (
               <button
                 key={id}
                 type="button"
@@ -679,22 +683,23 @@ export default function EditorPage({
                   activeTab === id ? "bg-ink text-white" : "text-muted hover:text-ink",
                 )}
               >
-                {label}
+                {t.dash.editor.tabs[id]}
               </button>
             ))}
           </div>
         </nav>
 
         <div className="flex flex-1 items-center justify-end gap-2">
+          <LanguageSwitcher />
           {(activeTab === "design" || activeTab === "preview") && (
             <div className="hidden items-center rounded-full border border-line bg-surface p-1 sm:flex">
-              {viewportOptions.map(({ id, icon: Icon, label }) => (
+              {viewportOptions.map(({ id, icon: Icon }) => (
                 <button
                   key={id}
                   type="button"
                   onClick={() => setViewport(id)}
-                  title={label}
-                  aria-label={label}
+                  title={t.dash.editor.viewports[id]}
+                  aria-label={t.dash.editor.viewports[id]}
                   aria-pressed={viewport === id}
                   className={cn(
                     "flex h-7 w-8 items-center justify-center rounded-full transition-colors",
@@ -713,7 +718,7 @@ export default function EditorPage({
               rel="noopener noreferrer"
               className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-ink px-4 text-xs font-medium text-white transition-colors hover:bg-ink/85"
             >
-              Live site
+              {t.dash.editor.liveSite}
               <ExternalLink className="h-3 w-3" />
             </a>
           )}
@@ -755,7 +760,7 @@ export default function EditorPage({
                           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                         </span>
                         <p className="line-clamp-4 text-sm leading-6 text-ink">
-                          {initialPrompt.current || "Building your project"}
+                          {initialPrompt.current || t.dash.editor.buildingProject}
                         </p>
                       </div>
                       <div aria-hidden="true" className="mt-4 grid grid-cols-3 gap-2">
@@ -768,13 +773,13 @@ export default function EditorPage({
                           </div>
                         ))}
                       </div>
-                      <p className="mt-4 text-center text-xs text-muted">This usually takes a minute or two.</p>
+                      <p className="mt-4 text-center text-xs text-muted">{t.dash.editor.takesTime}</p>
                     </div>
                   </div>
                 ) : previewLoading ? (
                   <div role="status" className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
                     <LoaderCircle className="h-6 w-6 animate-spin text-cobalt" />
-                    <p className="text-sm font-medium text-ink">Loading preview</p>
+                    <p className="text-sm font-medium text-ink">{t.dash.editor.loadingPreview}</p>
                   </div>
                 ) : previewError ? (
                   <div className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center">
@@ -782,14 +787,16 @@ export default function EditorPage({
                     <p className="max-w-lg text-sm leading-6 text-muted">{previewError}</p>
                     <Button variant="outline" onClick={() => void loadPreview()} className="h-9 gap-2 rounded-full px-4 text-xs">
                       <RotateCcw className="h-3.5 w-3.5" />
-                      Try again
+                      {t.dash.common.tryAgain}
                     </Button>
                   </div>
                 ) : (
                   <iframe
                     key={`${projectVersion ?? "current"}-${previewHtml.length}`}
                     ref={previewFrameRef}
-                    title={`${projectName || "Generated"} website preview`}
+                    title={format(t.dash.editor.previewTitle, {
+                      name: projectName || t.dash.editor.generatedFallback,
+                    })}
                     srcDoc={previewHtml}
                     sandbox="allow-scripts allow-forms allow-popups"
                     referrerPolicy="no-referrer"
@@ -817,9 +824,9 @@ export default function EditorPage({
                   <ShieldCheck className="h-[18px] w-[18px] text-cobalt" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-2xl font-semibold tracking-[-0.03em] text-ink">Code review</h2>
+                  <h2 className="text-2xl font-semibold tracking-[-0.03em] text-ink">{t.dash.editor.reviewTitle}</h2>
                   <p className="mt-1 text-xs leading-5 text-muted">
-                    Check every exported page for document structure, page titles, image accessibility, and broken internal routes.
+                    {t.dash.editor.reviewDescription}
                   </p>
                 </div>
                 <Button
@@ -829,7 +836,7 @@ export default function EditorPage({
                   className="h-9 gap-2 rounded-full bg-cobalt px-4 text-xs text-white hover:bg-cobalt-600"
                 >
                   {reviewing ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <ShieldCheck className="h-3.5 w-3.5" />}
-                  {reviewing ? "Reviewing…" : "Run review"}
+                  {reviewing ? t.dash.editor.reviewing : t.dash.editor.runReview}
                 </Button>
               </div>
 
@@ -849,7 +856,9 @@ export default function EditorPage({
                           <CheckCircle2 className="h-4 w-4 text-ok" />
                         )}
                         <span className="min-w-0 flex-1 truncate font-mono text-xs text-ink">{file.path}</span>
-                        <span className="text-[10px] text-muted">{file.passed} checks passed</span>
+                        <span className="text-[10px] text-muted">
+                          {format(t.dash.editor.checksPassed, { count: String(file.passed) })}
+                        </span>
                       </div>
                       {file.issues.length > 0 && (
                         <ul className="mt-3 space-y-1 pl-6 text-[11px] text-warn">
@@ -862,7 +871,7 @@ export default function EditorPage({
               )}
               {!reviewFiles && !reviewError && !reviewing && (
                 <p className="rounded-3xl border border-dashed border-line-strong bg-surface p-8 text-center text-xs text-muted">
-                  Run a review to check the latest saved version of your site.
+                  {t.dash.editor.reviewEmpty}
                 </p>
               )}
 
@@ -870,10 +879,9 @@ export default function EditorPage({
                 <div className="flex flex-wrap items-start gap-3">
                   <GitBranch className="mt-0.5 h-5 w-5 text-ink" />
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-sm font-semibold text-ink">Export to your GitHub repository</h3>
+                    <h3 className="text-sm font-semibold text-ink">{t.dash.editor.exportTitle}</h3>
                     <p className="mt-1 text-xs leading-5 text-muted">
-                      Push the generated project files (source code, pages and styles) as a single
-                      commit — to a repository you own or a brand-new one created for you.
+                      {t.dash.editor.exportDescription}
                     </p>
                   </div>
                   {!githubConnected ? (
@@ -882,32 +890,32 @@ export default function EditorPage({
                       variant="outline"
                       className="h-9 gap-2 rounded-full px-4 text-xs"
                     >
-                      <a href={`/api/github/connect?returnTo=${encodeURIComponent(projectId ? `/editor/${projectId}` : "/projects")}`}>
+                      <a href={`/api/github/connect?returnTo=${encodeURIComponent(localizedHref(projectId ? `/editor/${projectId}` : "/projects", locale))}`}>
                         <GitBranch className="h-3.5 w-3.5" />
-                        Connect GitHub
+                        {t.dash.editor.connectGithub}
                       </a>
                     </Button>
                   ) : (
                     <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
                       <select
-                        aria-label="GitHub repository"
+                        aria-label={t.dash.editor.githubAria}
                         value={selectedRepository}
                         onChange={(event) => setSelectedRepository(event.target.value)}
                         className="h-9 min-w-48 rounded-full border border-line-strong bg-surface px-3 text-xs text-ink"
                       >
                         <option value={NEW_REPOSITORY_OPTION}>
-                          Create new repository…
+                          {t.dash.editor.createNewRepo}
                         </option>
                         {githubRepositories.map((repo) => (
                           <option key={repo.fullName} value={repo.fullName}>
-                            {repo.fullName}{repo.private ? " (private)" : ""}
+                            {repo.fullName}{repo.private ? ` (${t.dash.editor.private})` : ""}
                           </option>
                         ))}
                       </select>
                       {selectedRepository === NEW_REPOSITORY_OPTION && (
                         <>
                           <input
-                            aria-label="New repository name"
+                            aria-label={t.dash.editor.newRepoNameAria}
                             value={newRepoName}
                             onChange={(event) => setNewRepoName(event.target.value)}
                             placeholder="repository-name"
@@ -921,7 +929,7 @@ export default function EditorPage({
                               onChange={(event) => setNewRepoPrivate(event.target.checked)}
                               className="h-3.5 w-3.5 rounded border-line-strong"
                             />
-                            Private
+                            {t.dash.editor.private}
                           </label>
                         </>
                       )}
@@ -936,16 +944,13 @@ export default function EditorPage({
                         className="h-9 gap-2 rounded-full bg-cobalt px-4 text-xs text-white hover:bg-cobalt-600"
                       >
                         {exportingToGithub && <LoaderCircle className="h-3.5 w-3.5 animate-spin" />}
-                        {exportingToGithub ? "Exporting…" : "Export"}
+                        {exportingToGithub ? t.dash.editor.exporting : t.dash.editor.export}
                       </Button>
                     </div>
                   )}
                 </div>
                 {githubConnected && githubRepositories.length === 0 && (
-                  <p className="mt-3 text-[11px] text-muted">
-                    No owned repositories with write access were found yet. Use "Create new
-                    repository…" above to generate one straight from Polityra Studio.
-                  </p>
+                  <p className="mt-3 text-[11px] text-muted">{t.dash.editor.noReposHint}</p>
                 )}
                 {githubError && <p role="alert" className="mt-3 text-xs text-danger">{githubError}</p>}
                 {githubCommitUrl && (
@@ -959,7 +964,7 @@ export default function EditorPage({
                       className="ml-auto inline-flex items-center gap-1.5 text-xs text-ok hover:underline"
                     >
                       <Check className="h-4 w-4" aria-hidden="true" />
-                      Exported, view commit
+                      {t.dash.editor.exported}
                     </a>
                   </div>
                 )}
@@ -977,10 +982,10 @@ export default function EditorPage({
 
                 <div>
                   <h2 className="text-2xl font-semibold tracking-[-0.03em] text-ink">
-                    Version history
+                    {t.dash.editor.versionHistory}
                   </h2>
                   <p className="mt-1 text-xs leading-5 text-muted">
-                    Review previous generations of your website.
+                    {t.dash.editor.versionHistoryDescription}
                   </p>
                 </div>
 
@@ -988,8 +993,9 @@ export default function EditorPage({
                   variant="outline"
                   className="ml-auto text-muted"
                 >
-                  {versions.length}{" "}
-                  {versions.length === 1 ? "version" : "versions"}
+                  {versions.length === 1
+                    ? format(t.dash.editor.versionsOne, { count: String(versions.length) })
+                    : format(t.dash.editor.versionsMany, { count: String(versions.length) })}
                 </Badge>
               </div>
 
@@ -1009,10 +1015,10 @@ export default function EditorPage({
                   </div>
 
                   <h3 className="text-sm font-medium text-ink">
-                    No versions yet
+                    {t.dash.editor.noVersionsTitle}
                   </h3>
                   <p className="mt-2 max-w-xs text-xs leading-5 text-muted">
-                    Your saved website generations will appear here.
+                    {t.dash.editor.noVersionsDescription}
                   </p>
                 </div>
               ) : (
@@ -1034,18 +1040,20 @@ export default function EditorPage({
                       >
                         <div className="flex shrink-0 items-center gap-2 text-sm font-medium text-ink">
                           <History className="h-4 w-4" aria-hidden="true" />
-                          Version {version.version_number}
+                          {format(t.dash.editor.versionNumber, {
+                            number: String(version.version_number),
+                          })}
                         </div>
 
                         <div className="min-w-0 flex-1">
                           <p className="break-words text-[13px] font-medium leading-5 text-ink">
-                            {version.source_prompt || "Website version"}
+                            {version.source_prompt || t.dash.editor.websiteVersionFallback}
                           </p>
 
                           <p className="mt-1.5 text-[11px] text-muted">
                             {version.created_at
-                              ? new Date(version.created_at).toLocaleString()
-                              : "Date unavailable"}
+                              ? new Date(version.created_at).toLocaleString(locale)
+                              : t.dash.common.dateUnavailable}
                           </p>
                         </div>
 
@@ -1055,7 +1063,7 @@ export default function EditorPage({
                               {version.status}
                             </Badge>
                           )}
-                          {isCurrent && <span className="text-xs font-medium text-ink">Current</span>}
+                          {isCurrent && <span className="text-xs font-medium text-ink">{t.dash.editor.current}</span>}
                           {!isCurrent && isReady && (
                             <Button
                               type="button"
@@ -1068,8 +1076,8 @@ export default function EditorPage({
                               className="h-8 rounded-full px-3.5 text-[11px]"
                             >
                               {restoringVersion === version.version_number
-                                ? "Restoring…"
-                                : "Restore"}
+                                ? t.dash.editor.restoring
+                                : t.dash.editor.restore}
                             </Button>
                           )}
                         </div>
@@ -1091,10 +1099,10 @@ export default function EditorPage({
                   {lastChange}
                 </p>
                 <p className="w-fit rounded-2xl rounded-bl-md bg-surface px-3.5 py-2 text-ink ring-1 ring-line">
-                  Done. Saved as a new version.
+                  {t.dash.editor.done}
                 </p>
               </div>
-              <button type="button" onClick={() => setLastChange("")} aria-label="Dismiss" className="rounded-full p-1.5 text-muted hover:text-ink">
+              <button type="button" onClick={() => setLastChange("")} aria-label={t.dash.editor.dismiss} className="rounded-full p-1.5 text-muted hover:text-ink">
                 <X className="h-3.5 w-3.5" />
               </button>
             </div>
@@ -1102,7 +1110,7 @@ export default function EditorPage({
           <div className="hero-prompt mx-auto w-full max-w-[720px]">
             <PromptComposer
               id="ai-prompt"
-              placeholder="Describe the changes you want…"
+              placeholder={t.dash.editor.promptPlaceholder}
               value={prompt}
               onValueChange={(next) => {
                 setPrompt(next);
@@ -1110,10 +1118,10 @@ export default function EditorPage({
               }}
               onSubmit={() => void handleGenerate()}
               busy={generating}
-              busyMessage={initialBuild ? "Building your project from the prompt…" : "Generating your new version…"}
+              busyMessage={initialBuild ? t.dash.editor.buildingPrompt : t.dash.editor.generatingVersion}
               errorMessage={generateError}
               disabled={!projectSlug}
-              submitLabel="Generate"
+              submitLabel={t.dash.editor.generate}
             />
           </div>
         </footer>

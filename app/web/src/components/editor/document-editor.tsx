@@ -41,6 +41,8 @@ import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";
+import { useTexts } from "@/lib/i18n/provider";
+import { format } from "@/lib/i18n/texts";
 
 type DocumentResponse = {
   data?: {
@@ -73,6 +75,7 @@ export default function DocumentEditor({
   onRegisterSaveHandler,
   viewport = "desktop",
 }: Props) {
+  const t = useTexts();
   const [document, setDocument] = useState<PageDocument | null>(null);
   const [pagePath, setPagePath] = useState("/");
   const [canvasHtml, setCanvasHtml] = useState("");
@@ -169,7 +172,7 @@ export default function DocumentEditor({
 
           if (!response.ok) {
             throw new Error(
-              result.error?.message ?? "Could not save your document.",
+              result.error?.message ?? t.dash.editorCanvas.saveFailed,
             );
           }
 
@@ -192,7 +195,7 @@ export default function DocumentEditor({
           setSaveError(
             error instanceof Error
               ? error.message
-              : "Could not save your document.",
+              : t.dash.editorCanvas.saveFailed,
           );
           return false;
         } finally {
@@ -210,7 +213,7 @@ export default function DocumentEditor({
       if (saved && pendingRef.current) return saveDocumentRef.current();
       return saved;
     };
-  }, [onVersionChange, slug]);
+  }, [onVersionChange, slug, t]);
 
   useEffect(() => {
     onRegisterSaveHandler(() => saveDocumentRef.current());
@@ -426,7 +429,7 @@ export default function DocumentEditor({
     return (
       <div className="flex h-full items-center justify-center gap-3 text-sm text-muted">
         <LoaderCircle className="h-4 w-4 animate-spin text-cobalt" />
-        Loading editable document…
+        {t.dash.editorCanvas.loadingDocument}
       </div>
     );
   }
@@ -437,14 +440,13 @@ export default function DocumentEditor({
         <div className="max-w-lg rounded-2xl border border-line bg-surface p-6 shadow-panel">
           <div className="flex items-center gap-2 text-sm font-medium text-ink">
             <CircleAlert className="h-4 w-4 text-warn" />
-            Visual editor unavailable
+            {t.dash.editorCanvas.unavailable}
           </div>
           <p className="mt-3 text-sm leading-6 text-muted">
-            {loadError || "This project does not have an editable document yet."}
+            {loadError || t.dash.editorCanvas.noDocument}
           </p>
           <p className="mt-2 text-xs leading-5 text-muted">
-            Describe a site in the box below, then open Design again.
-            Older HTML-only project versions cannot be edited with components.
+            {t.dash.editorCanvas.noDocumentHint}
           </p>
         </div>
       </div>
@@ -468,12 +470,12 @@ export default function DocumentEditor({
           )}
         >
           {paletteOpen ? <X className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
-          {paletteOpen ? "Close" : "Add"}
+          {paletteOpen ? t.dash.editorCanvas.close : t.dash.editorCanvas.add}
         </Button>
 
         <div className="relative">
           <select
-            aria-label="Page"
+            aria-label={t.dash.editorCanvas.pageAria}
             value={pagePath}
             onChange={(event) => {
               setSelectedId(null);
@@ -500,12 +502,16 @@ export default function DocumentEditor({
             ) : (
               <Check className="h-3.5 w-3.5 text-ok" />
             )}
-            {saveState === "saving" ? "Saving…" : saveState === "error" ? "Not saved" : "Saved"}
+            {saveState === "saving"
+              ? t.dash.editorCanvas.saving
+              : saveState === "error"
+                ? t.dash.editorCanvas.notSaved
+                : t.dash.editorCanvas.saved}
           </span>
-          <Button type="button" variant="ghost" size="sm" onClick={undo} disabled={!canUndo} aria-label="Undo" title="Undo" className={iconButton}>
+          <Button type="button" variant="ghost" size="sm" onClick={undo} disabled={!canUndo} aria-label={t.dash.editorCanvas.undo} title={t.dash.editorCanvas.undo} className={iconButton}>
             <Undo2 className="h-4 w-4" />
           </Button>
-          <Button type="button" variant="ghost" size="sm" onClick={redo} disabled={!canRedo} aria-label="Redo" title="Redo" className={iconButton}>
+          <Button type="button" variant="ghost" size="sm" onClick={redo} disabled={!canRedo} aria-label={t.dash.editorCanvas.redo} title={t.dash.editorCanvas.redo} className={iconButton}>
             <Redo2 className="h-4 w-4" />
           </Button>
           {/* Changes autosave, so this only appears if a save failed. */}
@@ -518,7 +524,7 @@ export default function DocumentEditor({
               className="h-8 gap-1.5 rounded-full bg-cobalt px-3 text-[11px] text-white hover:bg-cobalt-600"
             >
               <Save className="h-3.5 w-3.5" />
-              Retry save
+              {t.dash.editorCanvas.retrySave}
             </Button>
           )}
         </div>
@@ -533,7 +539,7 @@ export default function DocumentEditor({
             disabled={saveState === "saving"}
             className="shrink-0 underline underline-offset-2 disabled:opacity-50"
           >
-            Discard edits &amp; reload
+            {t.dash.editorCanvas.discardReload}
           </button>
         </div>
       )}
@@ -541,7 +547,7 @@ export default function DocumentEditor({
       <div className="relative flex min-h-0 flex-1 gap-3 p-3 sm:px-5">
         {paletteOpen && (
           <aside className="absolute inset-y-3 left-3 z-10 w-52 overflow-y-auto rounded-2xl border border-line bg-surface p-3 shadow-composer sm:left-5 lg:static lg:shrink-0 lg:shadow-panel">
-            <p className="mb-3 px-1 text-[11px] leading-4 text-muted">Click or drag onto the page.</p>
+            <p className="mb-3 px-1 text-[11px] leading-4 text-muted">{t.dash.editorCanvas.paletteHint}</p>
             {palette.map((group) => (
               <section key={group.category} className="mb-3">
                 <h3 className="mb-1 px-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted/70">
@@ -583,7 +589,9 @@ export default function DocumentEditor({
         <div className="flex min-w-0 flex-1 justify-center">
           <iframe
             ref={frameRef}
-            title={`${document.meta.title || "Website"} editor canvas`}
+            title={format(t.dash.editorCanvas.canvasTitle, {
+              title: document.meta.title || slug,
+            })}
             srcDoc={canvasHtml}
             sandbox="allow-scripts"
             className={cn(
@@ -600,7 +608,7 @@ export default function DocumentEditor({
               <h2 className="truncate text-sm font-semibold capitalize tracking-tight text-ink">
                 {selectedNode.type}
               </h2>
-              <Button type="button" variant="ghost" size="sm" onClick={() => setSelectedId(null)} aria-label="Close settings" className={iconButton}>
+              <Button type="button" variant="ghost" size="sm" onClick={() => setSelectedId(null)} aria-label={t.dash.editorCanvas.closeSettings} className={iconButton}>
                 <X className="h-4 w-4" />
               </Button>
             </div>
@@ -616,16 +624,16 @@ export default function DocumentEditor({
               ))}
               {selectedDefinition.resize && (
                 <div className="space-y-3 border-t border-line pt-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">Size</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">{t.dash.editorCanvas.size}</p>
                   {(["width", "height"] as const)
                     .filter((key) => selectedDefinition.resize?.[key])
                     .map((key) => (
                       <label key={key} className="block text-[11px] text-muted">
-                        {key === "width" ? "Width" : "Height"}
+                        {key === "width" ? t.dash.editorCanvas.width : t.dash.editorCanvas.height}
                         <input
                           type="text"
                           value={selectedNode.style?.[key] ?? ""}
-                          placeholder="Auto"
+                          placeholder={t.dash.editorCanvas.auto}
                           onChange={(event) =>
                             commit((root) => ({
                               root: setStyle(root, selectedNode.id, { [key]: event.target.value || null }),
@@ -656,6 +664,7 @@ function InspectorField({
   value: unknown;
   onChange: (value: unknown) => void;
 }) {
+  const t = useTexts();
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
   const id = `inspector-${name}`;
@@ -726,7 +735,7 @@ function InspectorField({
             onChange(event.target.value.split("\n").slice(0, field.max))
           }
           className={cn(inputClass, "py-2")}
-          placeholder="One item per line"
+          placeholder={t.dash.editor.listItemHint}
         />
       </div>
     );
@@ -758,7 +767,7 @@ function InspectorField({
               onClick={() => onChange(values.filter((_, itemIndex) => itemIndex !== index))}
               className="text-[10px] text-danger hover:text-danger/80 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              Remove item
+              {t.dash.editorCanvas.removeItem}
             </button>
           </div>
         ))}
@@ -768,7 +777,7 @@ function InspectorField({
           onClick={() => onChange([...values, defaultListItem(field.item)])}
           className="text-[10px] text-cobalt hover:text-cobalt-700 disabled:opacity-40"
         >
-          Add item
+          {t.dash.editorCanvas.addItem}
         </button>
       </div>
     );
@@ -807,7 +816,7 @@ function InspectorField({
         />
         <label className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-line-strong px-3 py-2 text-[11px] text-ink/80 transition hover:border-cobalt/40 hover:bg-cobalt-50">
           <ImagePlus className="h-3.5 w-3.5" />
-          {uploading ? "Reading image…" : "Choose image from computer"}
+          {uploading ? t.dash.editorCanvas.readingImage : t.dash.editorCanvas.chooseImage}
           <input
             type="file"
             accept="image/png,image/jpeg,image/webp,image/gif"
@@ -819,25 +828,25 @@ function InspectorField({
               setUploadError(null);
               if (!file) return;
               if (file.size > 1_000_000) {
-                setUploadError("Choose an image smaller than 1 MB.");
+                setUploadError(t.dash.editorCanvas.imageTooBigFile);
                 return;
               }
               if (!["image/png", "image/jpeg", "image/webp", "image/gif"].includes(file.type)) {
-                setUploadError("Use a PNG, JPEG, WebP, or GIF image.");
+                setUploadError(t.dash.editorCanvas.imageType);
                 return;
               }
               setUploading(true);
               const reader = new FileReader();
               reader.onload = () => {
                 if (typeof reader.result !== "string" || reader.result.length > 1_500_000) {
-                  setUploadError("This image is too large to store in the document.");
+                  setUploadError(t.dash.editorCanvas.imageTooLarge);
                 } else {
                   onChange(reader.result);
                 }
                 setUploading(false);
               };
               reader.onerror = () => {
-                setUploadError("Could not read this image file.");
+                setUploadError(t.dash.editorCanvas.imageReadFailed);
                 setUploading(false);
               };
               reader.readAsDataURL(file);
@@ -847,7 +856,7 @@ function InspectorField({
         {typeof value === "string" && value.startsWith("data:image/") && (
           <Image
             src={value}
-            alt="Selected image preview"
+            alt={t.dash.editorCanvas.imagePreviewAlt}
             width={448}
             height={112}
             unoptimized
@@ -856,7 +865,7 @@ function InspectorField({
         )}
         {uploadError && <p role="alert" className="text-[10px] text-danger">{uploadError}</p>}
         <p className="text-[10px] leading-4 text-muted">
-          Uploaded images are stored with this project (max 1 MB each).
+          {t.dash.editorCanvas.imageStorageNote}
         </p>
       </div>
     );

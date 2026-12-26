@@ -144,4 +144,100 @@ export const mediaComponents = [
       return `<div class="${cx("flex w-full flex-col items-center justify-center gap-3 rounded-theme border border-line bg-surface p-6 text-center text-fg", h)}"><span class="text-primary">${icon("map-pin", "h-8 w-8")}</span><p class="font-medium" ${ctx.e("address")}>${esc(p.address)}</p><a href="${esc(link)}" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-primary hover:underline">Open in maps</a></div>`;
     },
   }),
+
+  defineComponent({
+    type: "lightbox-gallery",
+    label: "Lightbox gallery",
+    category: "media",
+    level: "section",
+    description: "Image grid where each image opens full-size in a pure-CSS lightbox (no JavaScript).",
+    aiHint: "4-9 images. Clicking an image expands it; clicking the backdrop closes it.",
+    props: {
+      ...sectionProps(),
+      ...headerProps({ eyebrow: "Gallery", heading: "Click to expand", sub: "", optionalHeading: true }),
+      columns: f.select("Columns", Object.keys(G_COLS), "3"),
+      items: f.list(
+        "Images",
+        { src: f.image("Image", "placeholder:Photo"), alt: f.text("Alt text", "Gallery image", { max: 120 }) },
+        [1, 2, 3, 4, 5, 6].map((n) => ({ src: `placeholder:Photo ${n}`, alt: `Gallery image ${n}` })),
+        { min: 1, max: 12 },
+      ),
+    },
+    render: (p, ctx) => {
+      const items = arr<any>(p.items)
+        .map((it, i) => {
+          const src = esc(imgSrc(it.src, 800, 600));
+          return (
+            `<label class="group relative block cursor-zoom-in">` +
+            `<input type="checkbox" class="peer hidden">` +
+            `<img src="${src}" alt="${esc(it.alt)}" loading="lazy" class="aspect-square w-full rounded-theme object-cover transition group-hover:opacity-90">` +
+            `<span class="pointer-events-none fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-6 peer-checked:flex"><img src="${src}" alt="" class="max-h-full max-w-full rounded-theme object-contain"></span></label>`
+          );
+        })
+        .join("");
+      return section(p, `${header(p, ctx, isDark(p))}<div class="${cx("grid gap-4", pick(G_COLS, p.columns))}">${items}</div>`);
+    },
+  }),
+
+  defineComponent({
+    type: "video-grid",
+    label: "Video grid",
+    category: "media",
+    level: "section",
+    description: "Grid of embedded videos (YouTube/Vimeo/mp4) with titles.",
+    aiHint: "2-4 videos. Each item needs a video URL and a title.",
+    props: {
+      ...sectionProps(),
+      ...headerProps({ eyebrow: "Videos", heading: "Watch", sub: "", optionalHeading: true }),
+      columns: f.select("Columns", ["2", "3"], "2"),
+      items: f.list(
+        "Videos",
+        { url: f.url("Video URL", "https://www.youtube.com/watch?v=dQw4w9WgXcQ", { ai: "YouTube/Vimeo page URL or direct .mp4/.webm URL" }), title: f.text("Title", "Video", { max: 100 }) },
+        [
+          { url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", title: "Product tour" },
+          { url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", title: "Customer story" },
+        ],
+        { min: 1, max: 6 },
+      ),
+    },
+    render: (p, ctx) => {
+      const cols = p.columns === "3" ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2";
+      const items = arr<any>(p.items)
+        .map((it, i) => {
+          const v = videoEmbed(it.url);
+          const box = cx("aspect-video w-full overflow-hidden rounded-theme bg-slate-900");
+          const embed = !v
+            ? `<div class="${box} flex items-center justify-center text-sm text-slate-300">Unsupported video URL</div>`
+            : v.kind === "file"
+              ? `<div class="${box}"><video controls preload="metadata" class="h-full w-full" src="${esc(v.src)}" title="${esc(it.title)}"></video></div>`
+              : `<div class="${box}"><iframe src="${esc(v.src)}" title="${esc(it.title)}" loading="lazy" allowfullscreen referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups" class="h-full w-full border-0"></iframe></div>`;
+          return `<figure>${embed}${it.title ? `<figcaption class="mt-2 text-sm font-medium" ${ctx.e(`items.${i}.title`)}>${esc(it.title)}</figcaption>` : ""}</figure>`;
+        })
+        .join("");
+      return section(p, `${header(p, ctx, isDark(p))}<div class="${cx("grid gap-6", cols)}">${items}</div>`);
+    },
+  }),
+
+  defineComponent({
+    type: "image-compare",
+    label: "Image compare",
+    category: "media",
+    level: "block",
+    description: "Side-by-side before/after images with labels (pure CSS slider-free comparison).",
+    aiHint: "Two images: before and after. Labels are optional.",
+    props: {
+      before: f.image("Before image", "placeholder:Before"),
+      after: f.image("After image", "placeholder:After"),
+      beforeLabel: f.text("Before label", "Before", { max: 30, optional: true }),
+      afterLabel: f.text("After label", "After", { max: 30, optional: true }),
+      ratio: f.select("Aspect ratio", ["4/3", "3/2", "16/9"], "3/2"),
+    },
+    resize: { width: true },
+    render: (p, ctx) => {
+      const ratio = pick({ "4/3": "aspect-[4/3]", "3/2": "aspect-[3/2]", "16/9": "aspect-video" }, p.ratio);
+      const side = (src: unknown, alt: string, label: string, path: string) =>
+        `<figure class="relative"><img src="${esc(imgSrc(src, 900, 600))}" alt="${esc(alt)}" loading="lazy" class="${cx(ratio, "w-full rounded-theme object-cover")}">${label ? `<figcaption class="absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-white" ${ctx.e(path)}>${esc(label)}</figcaption>` : ""}</figure>`;
+      return `<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">${side(p.before, "Before", p.beforeLabel, "beforeLabel")}${side(p.after, "After", p.afterLabel, "afterLabel")}</div>`;
+    },
+  }),
 ];

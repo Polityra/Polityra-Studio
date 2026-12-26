@@ -12,6 +12,33 @@ import { BRIDGE_SCRIPT, EDITOR_CSS } from "./editor/bridge";
 
 export const TAILWIND_CDN = "https://cdn.tailwindcss.com/3.4.17";
 
+/**
+ * Effect animations used by library components (float, shine sweep, marquee,
+ * spin, pulse-glow...). Injected into every rendered page so previews and
+ * published sites animate identically.
+ */
+export const EFFECT_CSS = `
+@keyframes cms-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes cms-float-x{0%,100%{transform:translateX(0)}50%{transform:translateX(14px)}}
+@keyframes cms-shine{0%{left:-60%}60%,100%{left:130%}}
+@keyframes cms-spin{to{transform:rotate(360deg)}}
+@keyframes cms-spin-rev{to{transform:rotate(-360deg)}}
+@keyframes cms-marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes cms-pulse-glow{0%,100%{opacity:.5}50%{opacity:.95}}
+@keyframes cms-pulse-ring{0%{transform:scale(.9);opacity:.7}70%,100%{transform:scale(1.6);opacity:0}}
+.cms-float{animation:cms-float 7s ease-in-out infinite}
+.cms-float-slow{animation:cms-float 11s ease-in-out infinite}
+.cms-float-x{animation:cms-float-x 8s ease-in-out infinite}
+.cms-shine{animation:cms-shine 3.2s ease-in-out infinite}
+.cms-spin-slow{animation:cms-spin 26s linear infinite}
+.cms-spin-reverse{animation:cms-spin-rev 34s linear infinite}
+.cms-marquee-track{display:flex;width:max-content;animation:cms-marquee 32s linear infinite}
+.cms-marquee:hover .cms-marquee-track{animation-play-state:paused}
+.cms-pulse-glow{animation:cms-pulse-glow 4s ease-in-out infinite}
+.cms-pulse-ring{animation:cms-pulse-ring 2.4s cubic-bezier(0.4,0,0.6,1) infinite}
+@media (prefers-reduced-motion:reduce){.cms-float,.cms-float-slow,.cms-float-x,.cms-shine,.cms-spin-slow,.cms-spin-reverse,.cms-marquee-track,.cms-pulse-glow,.cms-pulse-ring{animation:none}}
+`;
+
 export interface RenderOptions {
   mode?: RenderMode;
   /** "cdn" injects the Tailwind Play CDN (fast previews). "none" expects `css` (compiled Tailwind) or an external stylesheet. */
@@ -165,7 +192,9 @@ export function renderPage(doc: PageDocument, pagePath: string, opts: RenderOpti
     (fonts ? `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${esc(fonts)}">` : "") +
     `<style id="cms-theme">${themeCss(doc.theme)}</style>` +
     tw +
-    `<style>html{scroll-behavior:smooth}summary::-webkit-details-marker{display:none}</style>` +
+    `<style>html{scroll-behavior:smooth}summary::-webkit-details-marker{display:none}` +
+    EFFECT_CSS +
+    `</style>` +
     (mode === "edit" ? `<style>${EDITOR_CSS}</style>` : "") +
     `</head><body class="bg-bg font-body text-fg antialiased"${mode === "edit" ? " data-cms-edit" : ""}>` +
     `<main id="cms-root">${body}</main>` +

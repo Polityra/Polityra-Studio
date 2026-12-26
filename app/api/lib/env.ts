@@ -123,7 +123,7 @@ export const config = {
   // available). No workflow code changes are needed.
   aiProvider: (process.env.AI_PROVIDER ?? "ollama") as AiProviderName,
   ollamaBaseUrl: process.env.OLLAMA_BASE_URL ?? "http://127.0.0.1:11434",
-  ollamaModel: process.env.OLLAMA_MODEL ?? "qwen3:14b",
+  ollamaModel: process.env.OLLAMA_MODEL ?? "qwen4:35b-a3b-nvfp4",
   groqApiKey: process.env.GROQ_API_KEY ?? "",
   groqModel: process.env.GROQ_MODEL ?? "openai/gpt-oss-120b",
   anthropicApiKey: process.env.ANTHROPIC_API_KEY ?? "",

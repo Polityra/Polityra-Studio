@@ -14,20 +14,15 @@ import {
   X,
 } from "lucide-react";
 
-import { AppShell, type NavItem } from "@/components/layout/app-shell";
+import { AppShell } from "@/components/layout/app-shell";
+import { useCustomerNavItems } from "@/components/layout/use-nav-items";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { EmptyPanel, GLASS_PILL, PageFrame, PANEL } from "@/components/layout/page-hero";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-
-const sidebarItems: NavItem[] = [
-  { label: "Dashboard", href: "/dashboard/customer" },
-  { label: "Projects", href: "/projects" },
-  { label: "Deployments", href: "/deployments" },
-  { label: "Domains", href: "/domains" },
-  { label: "Settings", href: "/profile/customer/settings" },
-];
+import { useLocale, useTexts } from "@/lib/i18n/provider";
+import { format } from "@/lib/i18n/texts";
 
 type Project = {
   id: string | number;
@@ -70,31 +65,26 @@ const STATUS_META = {
   building: {
     icon: Loader2,
     variant: "warning" as const,
-    label: "Building",
   },
   succeeded: {
     icon: CheckCircle2,
     variant: "success" as const,
-    label: "Succeeded",
   },
   failed: {
     icon: AlertCircle,
     variant: "destructive" as const,
-    label: "Failed",
   },
   cancelled: {
     icon: Clock,
     variant: "secondary" as const,
-    label: "Cancelled",
   },
   queued: {
     icon: Clock,
     variant: "secondary" as const,
-    label: "Queued",
   },
 };
 
-async function fetchJson<T>(url: string): Promise<T> {
+async function fetchJson<T>(url: string, requestFailed: string): Promise<T> {
   const response = await fetch(url, {
     method: "GET",
     credentials: "include",
@@ -110,7 +100,7 @@ async function fetchJson<T>(url: string): Promise<T> {
     const message =
       body?.error?.message ||
       body?.message ||
-      `Request failed (${response.status}).`;
+      `${requestFailed} (${response.status}).`;
 
     throw new Error(message);
   }
@@ -199,14 +189,18 @@ function normalizeStatus(status?: string): string {
   return aliases[value] ?? value;
 }
 
-function getDeploymentDate(deployment: Deployment): string {
+function getDeploymentDate(
+  deployment: Deployment,
+  locale: string,
+  dateUnavailable: string,
+): string {
   const value =
     deployment.createdAt ??
     deployment.created_at ??
     deployment.updatedAt ??
     deployment.updated_at;
 
-  if (!value) return "Date unavailable";
+  if (!value) return dateUnavailable;
 
   const date = new Date(value);
 
@@ -214,20 +208,23 @@ function getDeploymentDate(deployment: Deployment): string {
     return value;
   }
 
-  return new Intl.DateTimeFormat(undefined, {
+  return new Intl.DateTimeFormat(locale, {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(date);
 }
 
-function getDeploymentVersion(deployment: Deployment): string {
+function getDeploymentVersion(
+  deployment: Deployment,
+  deploymentIdTemplate: string,
+): string {
   const version =
     deployment.version ??
     deployment.versionNumber ??
     deployment.version_number;
 
   if (version == null) {
-    return `Deployment ${deployment.id}`;
+    return format(deploymentIdTemplate, { id: deployment.id });
   }
 
   const value = String(version);
@@ -249,6 +246,10 @@ function getDeploymentLog(deployment: Deployment): string | null {
 }
 
 export default function DeploymentsPage() {
+  const t = useTexts();
+  const locale = useLocale();
+  const sidebarItems = useCustomerNavItems();
+
   const [deployments, setDeployments] = useState<Deployment[]>([]);
   const [user, setUser] = useState<User>({});
   const [filter, setFilter] = useState<Filter>("all");
@@ -262,11 +263,17 @@ export default function DeploymentsPage() {
 
     try {
       // Get the authenticated user's projects first.
-      const projectsResponse = await fetchJson<unknown>("/api/projects");
+      const projectsResponse = await fetchJson<unknown>(
+        "/api/projects",
+        t.dash.common.requestFailed,
+      );
       const projects = extractRows<Project>(projectsResponse);
 
       // Fetch the authenticated user's account details.
-      const userResponse = await fetchJson<unknown>("/api/auth/me");
+      const userResponse = await fetchJson<unknown>(
+        "/api/auth/me",
+        t.dash.common.requestFailed,
+      );
       setUser(extractUser(userResponse));
 
       if (projects.length === 0) {
@@ -282,6 +289,7 @@ export default function DeploymentsPage() {
               `/api/deployments?projectId=${encodeURIComponent(
                 String(project.id),
               )}`,
+              t.dash.common.requestFailed,
             );
 
             return extractRows<Deployment>(response).map((deployment) => ({
@@ -295,7 +303,7 @@ export default function DeploymentsPage() {
                 deployment.project_name ??
                 project.name ??
                 project.slug ??
-                `Project ${project.id}`,
+                format(t.dash.deployments.projectId, { id: project.id }),
             }));
           } catch (err) {
             // A failed request should not hide successful deployments
@@ -339,12 +347,12 @@ export default function DeploymentsPage() {
       setError(
         err instanceof Error
           ? err.message
-          : "Unable to load deployments.",
+          : t.dash.deployments.loadUnexpected,
       );
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     void loadDeployments();
@@ -360,7 +368,7 @@ export default function DeploymentsPage() {
         filter === "all" || status === filter;
 
       const searchableText = [
-        getDeploymentVersion(deployment),
+        getDeploymentVersion(deployment, t.dash.deployments.deploymentId),
         deployment.id,
         deployment.projectName,
         deployment.target,
@@ -373,12 +381,12 @@ export default function DeploymentsPage() {
 
       return matchesFilter && (!query || searchableText.includes(query));
     });
-  }, [deployments, filter, search]);
+  }, [deployments, filter, search, t]);
 
 
   
   const displayName =
-    user.displayName || user.email || "Account";
+    user.displayName || user.email || t.dash.common.account;
 
   return (
     <AppShell
@@ -389,11 +397,20 @@ export default function DeploymentsPage() {
       }}
       fullBleed
     >
+      <div className="relative isolate min-h-screen w-full overflow-hidden">
+      <div aria-hidden="true" className="ovelora-hero absolute inset-0 -z-10">
+        <span className="ovelora-wash" />
+        <span className="ovelora-mountain ovelora-mountain-left" />
+        <span className="ovelora-mountain ovelora-mountain-right" />
+        <span className="ovelora-valley" />
+      </div>
+      <div className="pt-20 sm:pt-24 lg:pt-28">
+
       <PageFrame
-        eyebrow="Build history"
+        eyebrow={t.dash.deployments.eyebrow}
         icon={Rocket}
-        title="Deployments"
-        description="View build and deployment history for your projects."
+        title={t.dash.deployments.title}
+        description={t.dash.deployments.description}
         actions={
           <Button
             variant="outline"
@@ -403,7 +420,7 @@ export default function DeploymentsPage() {
             className={`gap-2 px-4 ${GLASS_PILL}`}
           >
             <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
-            Refresh
+            {t.dash.deployments.refresh}
           </Button>
         }
       >
@@ -412,8 +429,8 @@ export default function DeploymentsPage() {
           <div className="relative w-full sm:max-w-sm">
             <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
             <Input
-              aria-label="Search deployments"
-              placeholder="Search deployments..."
+              aria-label={t.dash.deployments.searchAria}
+              placeholder={t.dash.deployments.searchPlaceholder}
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               // 16px text on phones stops iOS from zooming in on focus.
@@ -423,7 +440,7 @@ export default function DeploymentsPage() {
               <button
                 type="button"
                 onClick={() => setSearch("")}
-                aria-label="Clear search"
+                aria-label={t.dash.deployments.clearSearch}
                 className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-muted hover:text-ink sm:h-7 sm:w-7"
               >
                 <X className="h-4 w-4" />
@@ -440,7 +457,7 @@ export default function DeploymentsPage() {
                   value={value}
                   className="h-10 min-w-0 justify-center rounded-full px-1 text-[13px] capitalize data-[state=active]:bg-ink data-[state=active]:text-white sm:h-8 sm:px-3.5"
                 >
-                  {value}
+                  {t.dash.deployments.filters[value]}
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -452,7 +469,7 @@ export default function DeploymentsPage() {
             role="alert"
             className="flex flex-col gap-3 rounded-3xl bg-danger-soft p-6 text-sm text-danger"
           >
-            <p className="font-medium">Could not load deployments</p>
+            <p className="font-medium">{t.dash.deployments.loadFailed}</p>
             <p>{error}</p>
 
             <div>
@@ -463,7 +480,7 @@ export default function DeploymentsPage() {
                 onClick={() => void loadDeployments()}
                 disabled={loading}
               >
-                Try again
+                {t.dash.common.tryAgain}
               </Button>
             </div>
           </div>
@@ -472,7 +489,7 @@ export default function DeploymentsPage() {
         {loading && deployments.length === 0 ? (
           <div className={`${PANEL} flex items-center justify-center gap-3 p-16 text-sm text-muted`}>
             <Loader2 className="h-5 w-5 animate-spin" />
-            Loading deployments...
+            {t.dash.deployments.loading}
           </div>
         ) : filtered.length === 0 ? (
           error ? null : (
@@ -488,6 +505,11 @@ export default function DeploymentsPage() {
               const meta =
                 STATUS_META[status as keyof typeof STATUS_META] ??
                 STATUS_META.queued;
+
+              const statusLabels = t.dash.deployments.status;
+              const statusLabel =
+                statusLabels[status as keyof typeof statusLabels] ??
+                statusLabels.queued;
 
               const IconComponent = meta.icon;
               const url = getDeploymentUrl(deployment);
@@ -519,20 +541,27 @@ export default function DeploymentsPage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-sm font-medium text-ink">
-                          {getDeploymentVersion(deployment)}
+                          {getDeploymentVersion(
+                            deployment,
+                            t.dash.deployments.deploymentId,
+                          )}
                         </span>
 
                         <Badge variant={meta.variant as never}>
-                          {meta.label}
+                          {statusLabel}
                         </Badge>
                       </div>
 
                       <p className="mt-1 truncate text-sm text-muted">
-                        {deployment.projectName || "Project"}
+                        {deployment.projectName || t.dash.deployments.projectFallback}
                       </p>
 
                       <p className="mt-1 text-xs text-muted">
-                        {getDeploymentDate(deployment)}
+                        {getDeploymentDate(
+                          deployment,
+                          locale,
+                          t.dash.common.dateUnavailable,
+                        )}
                         {deployment.target ? ` · ${deployment.target}` : ""}
                       </p>
                     </div>
@@ -561,16 +590,20 @@ export default function DeploymentsPage() {
         )}
       </div>
       </PageFrame>
+      </div>
+      </div>
     </AppShell>
   );
 }
 
 function EmptyState({ hasSearch }: { hasSearch: boolean }) {
+  const t = useTexts();
+
   return (
     <EmptyPanel
       icon={Rocket}
-      title={hasSearch ? "No matching deployments" : "No deployments yet"}
-      description={hasSearch ? "Try changing your search or status filter." : "Deploy a project to see its status here."}
+      title={hasSearch ? t.dash.deployments.noMatches : t.dash.deployments.emptyTitle}
+      description={hasSearch ? t.dash.deployments.noMatchesHint : t.dash.deployments.emptyDescription}
     />
   );
 }

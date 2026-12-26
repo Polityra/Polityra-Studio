@@ -83,17 +83,50 @@ export function buildOutlineCatalog(): string {
 
 const EXAMPLE = {
   version: 1,
-  meta: { title: "Maple Coffee", description: "Small-batch coffee roasters in Helsinki.", language: "en" },
-  theme: { preset: "amber", mode: "light", fontHeading: "Playfair Display", fontBody: "Inter", radius: "md" },
+  meta: { title: "Harbor & Pine", description: "Interior design studio in Portland.", language: "en" },
+  theme: { preset: "slate", mode: "light", fontHeading: "Playfair Display", fontBody: "Inter", radius: "md" },
+  integrations: { contact: true },
   pages: [
     {
       path: "/",
-      title: "Maple Coffee — Small-batch roasters",
+      title: "Harbor & Pine — Interior design studio",
+      description: "Thoughtful interiors for homes and workplaces.",
       root: [
-        { type: "navbar", props: { brand: "Maple Coffee", links: [{ label: "Menu", href: "#menu" }, { label: "Visit", href: "#visit" }], ctaLabel: "Order online", ctaHref: "#visit" } },
-        { type: "hero", props: { variant: "split", heading: "Coffee roasted with care", subheading: "Single-origin beans, roasted weekly and served warm.", primaryLabel: "See the menu", primaryHref: "#menu", image: "placeholder:Latte art on a wooden table" } },
-        { type: "section", props: { bg: "surface", anchor: "visit" }, children: [{ type: "heading", props: { text: "Visit us", align: "center" } }, { type: "text", props: { text: "Mon–Sat 8:00–18:00 · Aleksis Kiven katu 5, Helsinki", align: "center" } }] },
-        { type: "footer", props: { brand: "Maple Coffee", copyright: "© 2026 Maple Coffee" } },
+        { type: "navbar", props: { brand: "Harbor & Pine", links: [{ label: "About", href: "/about" }, { label: "Services", href: "/services" }, { label: "Contact", href: "/contact" }], ctaLabel: "Book a consultation", ctaHref: "/contact" } },
+        { type: "hero", props: { variant: "split", heading: "Interiors that feel like you", subheading: "We design calm, functional spaces for homes and workplaces across the Pacific Northwest.", primaryLabel: "See our services", primaryHref: "/services", image: "placeholder:Sunlit living room with plants" } },
+        { type: "features", props: { variant: "cards", items: [{ icon: "sparkles", title: "Full-service design", text: "Concept, materials and furniture, handled end to end." }, { icon: "leaf", title: "Sustainable", text: "Durable, responsibly sourced materials first." }, { icon: "users", title: "Collaborative", text: "You approve every decision before we spend." }] } },
+        { type: "cta", props: { variant: "banner", heading: "Ready to rethink your space?", text: "Book a free 30-minute consultation.", primaryLabel: "Get in touch", primaryHref: "/contact" } },
+        { type: "footer", props: { brand: "Harbor & Pine", copyright: "© 2026 Harbor & Pine" } },
+      ],
+    },
+    {
+      path: "/about",
+      title: "About",
+      description: "The studio, the people and how we work.",
+      root: [
+        { type: "navbar", props: { brand: "Harbor & Pine", links: [{ label: "About", href: "/about" }, { label: "Services", href: "/services" }, { label: "Contact", href: "/contact" }], ctaLabel: "Book a consultation", ctaHref: "/contact" } },
+        { type: "section", props: { bg: "surface" }, children: [{ type: "heading", props: { text: "A small studio with a long memory for detail", align: "center" } }, { type: "text", props: { text: "Harbor & Pine was founded in 2016 ..." , align: "center" } }] },
+        { type: "footer", props: { brand: "Harbor & Pine", copyright: "© 2026 Harbor & Pine" } },
+      ],
+    },
+    {
+      path: "/services",
+      title: "Services",
+      description: "What we design and how engagements work.",
+      root: [
+        { type: "navbar", props: { brand: "Harbor & Pine", links: [{ label: "About", href: "/about" }, { label: "Services", href: "/services" }, { label: "Contact", href: "/contact" }], ctaLabel: "Book a consultation", ctaHref: "/contact" } },
+        { type: "features", props: { variant: "list", items: [{ icon: "home", title: "Residential", text: "Whole-home interiors from layout to styling." }, { icon: "briefcase", title: "Workplace", text: "Offices that balance focus and collaboration." }] } },
+        { type: "footer", props: { brand: "Harbor & Pine", copyright: "© 2026 Harbor & Pine" } },
+      ],
+    },
+    {
+      path: "/contact",
+      title: "Contact",
+      description: "Book a consultation or ask a question.",
+      root: [
+        { type: "navbar", props: { brand: "Harbor & Pine", links: [{ label: "About", href: "/about" }, { label: "Services", href: "/services" }, { label: "Contact", href: "/contact" }], ctaLabel: "Book a consultation", ctaHref: "/contact" } },
+        { type: "contact-form", props: { variant: "split", heading: "Book a consultation", subheading: "Tell us about your space and we will reply within one business day.", showPhone: true, showSubject: false, submitLabel: "Send message", email: "hello@harborandpine.example", phone: "+1 555 010 2030", address: "21 NW Harbor Way, Portland, OR" } },
+        { type: "footer", props: { brand: "Harbor & Pine", copyright: "© 2026 Harbor & Pine" } },
       ],
     },
   ],
@@ -118,11 +151,31 @@ export function buildSystemPrompt(opts: CatalogOptions = {}): string {
 - Select props must use exactly one of the listed values. Icons must be one of: ${ICON_NAMES.join(", ")} (social: ${SOCIAL_ICONS.join(", ")}).
 
 # Document shape
-{"version":1,"meta":{"title","description","language"},"theme":{"preset","mode","fontHeading","fontBody","radius"},"pages":[{"path":"/","title","description?","root":[ ...sections ]}]}
+{"version":1,"meta":{"title","description","language"},"theme":{"preset","mode","fontHeading","fontBody","radius"},"integrations":{"contact?":bool,"commerce?":bool},"pages":[{"path":"/","title","description?","root":[ ...sections ]}]}
 - theme.preset: ${presets}. theme.mode: ${THEME_OPTIONS.modes.join("|")}. fonts: ${THEME_OPTIONS.fonts.join(", ")}. radius: ${THEME_OPTIONS.radius.join("|")}.
 - Choose theme values that fit the brand. Colors come only from the preset (no custom hex).
-- Create one page unless the user asks for several (or clearly needs them). The first page path must be "/". Other paths are lowercase like "/about".
+- The first page path must be "/". Other paths are lowercase like "/about". See "# Building complete business websites" for how many pages to create.
 - Every page starts with a "navbar" and ends with a "footer" (same brand, links and footer on all pages). Multi-page navbars link to page paths.
+
+# Building complete business websites
+If the user asks for a business/company/brand/studio/shop website (or anything that is not explicitly a single landing page), build a COMPLETE multi-page site, typically 4-7 pages:
+- "/": home — hero, value proposition, features/services teaser, social proof, cta, footer.
+- "/about": the story, team, values or process.
+- "/services" (or "/menu", "/products"): what the business offers.
+- "/contact": contact-form section plus the business details (email, phone, address).
+- Optional when it fits the business: "/pricing", "/faq", "/team", "/shop", "/blog".
+Rules:
+- The SAME navbar and footer must appear on every page. Navbar links point to real page paths ("/about"), never "#" placeholders to other pages.
+- Keep copy specific and consistent: the same business name, voice and contact details everywhere.
+- A single landing page is only correct when the user explicitly asks for a landing page, a one-pager, or a single section.
+- Non-business sites (portfolios, events, apps) follow the page count the user asks for.
+
+# Integrations (server features)
+The document can enable server features via the optional "integrations" object. The scaffold turns these flags into real, working code:
+- {"contact": true}: contact-form, newsletter and custom "form" components POST to a working endpoint that sends email. Set contact:true whenever the site has ANY form (contact page, newsletter block, booking form). The site owner then configures their receiving email address themselves (CONTACT_TO_EMAIL in .env of the generated project) — the platform's mail service sends the messages.
+- {"commerce": true}: adds Stripe Checkout. Set commerce:true when the business sells products or services online (product-grid/product-detail sections, a shop). When commerce is on: the scaffold owns the "/cart", "/checkout/success", "/checkout/cancel" and "/withdrawal" routes — do NOT create pages with those paths; point the navbar CTA and product buttons to "/cart" (add items with "/cart?add=<product-id>"). Product prices you write ("$49") are parsed into the catalog the checkout uses.
+- Consumer-law rules for online shops: seller information (legal name, postal address, business ID, contact email) must be visible on the withdrawal page and in the footer/contact — but NEVER invent or fabricate these values; if the user has not provided them, leave the placeholders and tell the user to fill them in. The scaffold includes a "/withdrawal" page (Next.js: fill lib/seller.ts; Node: edit public/withdrawal/index.html) whose form emails the shop owner — remind the user to configure WITHDRAWAL_TO_EMAIL and the SMTP_* values.
+- Omit "integrations" (or use {}) when the site has no forms and no shop.
 
 # Design rules
 - Typical landing page: navbar, hero, 2-5 content sections, one social-proof section when it fits (testimonials/logos/stats), cta, footer. Usually 6-9 sections.
@@ -134,7 +187,7 @@ export function buildSystemPrompt(opts: CatalogOptions = {}): string {
 # Editing an existing site
 When the user message contains a current document, return the COMPLETE updated document. Keep every "id" and every part the user did not ask to change exactly as it is.
 
-# Example (shortened)
+# Example (shortened multi-page business site)
 ${JSON.stringify(EXAMPLE)}
 
 # Component catalog

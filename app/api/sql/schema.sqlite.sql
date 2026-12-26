@@ -383,3 +383,77 @@ FOR EACH ROW WHEN NEW.updated_at = OLD.updated_at
 BEGIN
   UPDATE support_tickets SET updated_at = strftime('%Y-%m-%d %H:%M:%f','now') WHERE id = NEW.id;
 END;
+
+-- 15. ABUSE / ILLEGAL CONTENT REPORTS (DSA Art. 16 intake)
+CREATE TABLE IF NOT EXISTS abuse_reports (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  reference_id TEXT NOT NULL,
+  target_url TEXT NOT NULL,
+  reason TEXT NOT NULL,
+  description TEXT NOT NULL,
+  reporter_name TEXT NULL,
+  reporter_email TEXT NULL,
+  status TEXT NOT NULL DEFAULT 'received',
+  urgency TEXT NOT NULL DEFAULT 'normal',
+  resolution TEXT NULL,
+  handled_by_user_id INTEGER NULL,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f','now')),
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f','now')),
+  CONSTRAINT uq_abuse_reports_reference UNIQUE (reference_id),
+  CONSTRAINT fk_abuse_reports_handler FOREIGN KEY (handled_by_user_id) REFERENCES users(id) ON DELETE SET NULL,
+  CONSTRAINT chk_abuse_reports_status CHECK (
+    status IN ('received','triage','investigating','action_taken','no_action','appealed','closed')
+  ),
+  CONSTRAINT chk_abuse_reports_urgency CHECK (urgency IN ('low','normal','high','urgent'))
+);
+CREATE INDEX IF NOT EXISTS idx_abuse_reports_status_time ON abuse_reports (status, created_at);
+
+CREATE TRIGGER IF NOT EXISTS trg_abuse_reports_updated_at
+AFTER UPDATE ON abuse_reports
+FOR EACH ROW WHEN NEW.updated_at = OLD.updated_at
+BEGIN
+  UPDATE abuse_reports SET updated_at = strftime('%Y-%m-%d %H:%M:%f','now') WHERE id = NEW.id;
+END;
+
+-- =========================================================
+-- 16. MERCHANT STRIPE ACCOUNTS + WEBHOOK IDEMPOTENCY
+--     (SQLite dialect; see schema.sql and the ADR for context)
+-- =========================================================
+
+CREATE TABLE IF NOT EXISTS merchant_stripe_accounts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  stripe_account_id TEXT NOT NULL,
+  charges_enabled INTEGER NOT NULL DEFAULT 0,
+  payouts_enabled INTEGER NOT NULL DEFAULT 0,
+  details_submitted INTEGER NOT NULL DEFAULT 0,
+  requirements_currently_due TEXT NULL,
+  requirements_eventually_due TEXT NULL,
+  requirements_disabled_reason TEXT NULL,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f','now')),
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f','now')),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_merchant_stripe_accounts_account ON merchant_stripe_accounts (stripe_account_id);
+CREATE INDEX IF NOT EXISTS idx_merchant_stripe_accounts_user ON merchant_stripe_accounts (user_id);
+
+CREATE TRIGGER IF NOT EXISTS trg_merchant_stripe_accounts_updated_at
+AFTER UPDATE ON merchant_stripe_accounts
+FOR EACH ROW WHEN NEW.updated_at = OLD.updated_at
+BEGIN
+  UPDATE merchant_stripe_accounts SET updated_at = strftime('%Y-%m-%d %H:%M:%f','now') WHERE id = NEW.id;
+END;
+
+CREATE TABLE IF NOT EXISTS stripe_webhook_events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  stripe_event_id TEXT NOT NULL,
+  event_type TEXT NOT NULL,
+  api_version TEXT NULL,
+  processing_status TEXT NOT NULL DEFAULT 'pending'
+    CHECK (processing_status IN ('pending','processed','failed','skipped')),
+  retry_count INTEGER NOT NULL DEFAULT 0,
+  received_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f','now')),
+  processed_at TEXT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_stripe_webhook_events_event ON stripe_webhook_events (stripe_event_id);
+CREATE INDEX IF NOT EXISTS idx_stripe_webhook_events_status ON stripe_webhook_events (processing_status, received_at);

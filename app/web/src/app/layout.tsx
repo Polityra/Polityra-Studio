@@ -1,68 +1,46 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { siteKeywords, siteUrl } from "@/lib/seo";
+import { Sora, Geist_Mono } from "next/font/google";
+import { LocaleProvider } from "@/lib/i18n/provider";
+import { getLocale } from "@/lib/i18n/server";
+import { getDictionary } from "@/lib/i18n/texts";
+import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const sora = Sora({
+  variable: "--font-sora",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: {
-    default: "Polityra Studio — Open-source AI website builder",
-    template: "%s | Polityra Studio",
-  },
-  description:
-    "Polityra Studio is an open-source, AI-powered website builder — a Lovable alternative you can own. Turn an idea into a real, editable website or application, and keep control of the source code under Apache-2.0.",
-  keywords: [...siteKeywords],
-  applicationName: "Polityra Studio",
-  authors: [{ name: "Polityra", url: "https://github.com/Polityra" }],
-  creator: "Polityra",
-  publisher: "Polityra",
-  category: "technology",
-  icons: {
-    icon: [{ url: "/logo.png", type: "image/svg+xml" }],
-    shortcut: "/logo.png",
-    apple: "/logo.png",
-  },
-  openGraph: {
-    type: "website",
-    siteName: "Polityra Studio",
-    url: "/",
-    title: "Polityra Studio — Open-source AI website builder",
-    description:
-      "An open-source Lovable alternative: build real, editable websites with AI and own the source code.",
-    images: [
-      {
-        url: "/images/banner.png",
-        width: 3428,
-        height: 946,
-        alt: "Polityra Studio",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  title: { default: "Polityra Studio", template: "%s" },
 };
 
+/**
+ * The locale is request-bound (cookie + Accept-Language), so every route in
+ * this app renders per-request. Allow these routes to render dynamically
+ * instead of insisting on instant/static prerenders.
+ */
+export const instant = false;
 
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const locale = await getLocale();
+  const texts = getDictionary(locale);
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-screen flex flex-col">{children}</body>
+    <html lang={locale} data-scroll-behavior="smooth" className={`${sora.variable} ${geistMono.variable}`}>
+      <body>
+        <LocaleProvider locale={locale} texts={texts}>
+          <main>{children}</main>
+        </LocaleProvider>
+      </body>
     </html>
   );
 }

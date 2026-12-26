@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
 import { request, ApiError } from "@/lib/api/proxy";
 
 export async function GET() {

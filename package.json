@@ -7,8 +7,10 @@
     "app/web",
     "packages/component-library"
   ],
-  "scripts": {
-    "dev": "turbo run dev --filter=api --filter=web --env-mode=loose"
+    "scripts": {
+    "dev": "turbo run dev --filter=api --filter=web --env-mode=loose",
+    "build": "turbo run build --filter=api --filter=web --env-mode=loose",
+    "start": "turbo run start --filter=api --filter=web --env-mode=loose"
   },
   "devDependencies": {
     "turbo": "^2.11.11"

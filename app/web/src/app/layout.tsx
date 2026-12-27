@@ -6,6 +6,10 @@ import { getDictionary } from "@/lib/i18n/texts";
 import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
+
+import { ConsoleWarning } from "@/components/other/ConsoleWarning";
+
+
 const sora = Sora({
   variable: "--font-sora",
   subsets: ["latin"],
@@ -37,6 +41,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang={locale} data-scroll-behavior="smooth" className={`${sora.variable} ${geistMono.variable}`}>
       <body>
+        <ConsoleWarning />
         <LocaleProvider locale={locale} texts={texts}>
           <main>{children}</main>
         </LocaleProvider>

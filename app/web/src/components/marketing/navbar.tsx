@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -11,16 +11,17 @@ import { LanguageSwitcher } from "@/components/marketing/language-switcher";
 import { useLocale, useTexts } from "@/lib/i18n/provider";
 import { localizedHref } from "@/lib/i18n/routes";
 import { cn } from "@/lib/utils/cn";
+import type { AuthStatus } from "@/lib/auth/server";
 
-type AuthStatus = "loading" | "authenticated" | "guest";
 
-export function Navbar() {
+
+export function Navbar({ initialAuthStatus }: { initialAuthStatus: AuthStatus }) {
   const t = useTexts();
   const locale = useLocale();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [authStatus, setAuthStatus] = useState<AuthStatus>("loading");
+  const [authStatus, setAuthStatus] = useState<AuthStatus>(initialAuthStatus);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -30,7 +31,14 @@ export function Navbar() {
   }, []);
 
   // Re-check on navigation so the navbar updates after login or logout.
+  // The server already resolved the status for the initial page load, so the
+  // check on mount is skipped unless SSR fell back to "loading".
+  const skipInitialCheck = useRef(initialAuthStatus !== "loading");
   useEffect(() => {
+    if (skipInitialCheck.current) {
+      skipInitialCheck.current = false;
+      return;
+    }
     const controller = new AbortController();
 
     async function checkSession() {

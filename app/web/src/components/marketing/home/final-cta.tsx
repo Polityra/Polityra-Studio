@@ -4,6 +4,8 @@ import { PromptComposer } from "@/components/marketing/prompt-composer";
 import { Container } from "@/components/marketing/primitives";
 import { getLocale, getTexts } from "@/lib/i18n/server";
 import { localizedHref } from "@/lib/i18n/routes";
+import { TypingPlaceholder } from "@/components/marketing/typing-placeholder";
+
 
 export async function FinalCta() {
   const t = await getTexts();

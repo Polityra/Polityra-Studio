@@ -18,6 +18,7 @@ import { TypingPlaceholder } from "@/components/marketing/typing-placeholder";
 import { useLocale, useTexts } from "@/lib/i18n/provider";
 import { localizedHref } from "@/lib/i18n/routes";
 import { format } from "@/lib/i18n/texts";
+import { useDashboardUser } from "@/components/dashboard/user-provider";
 
 /** Sentinel for the 401 error, kept untranslated until it reaches the UI. */
 const SESSION_EXPIRED = "__SESSION_EXPIRED__";
@@ -90,7 +91,8 @@ function getDisplayName(user: DashboardUser, fallback: string): string {
 }
 
 export default function CustomerDashboardPage() {
-  const [user, setUser] = React.useState<DashboardUser | null>(null);
+  const initialUser = useDashboardUser();
+  const [user, setUser] = React.useState<DashboardUser | null>(initialUser);
   const [error, setError] = React.useState<string | null>(null);
 
   const router = useRouter();

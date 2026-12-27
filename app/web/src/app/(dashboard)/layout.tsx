@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import { verifyDashboardSession } from "./actions";
 import { connection } from "next/server";
+import { DashboardUserProvider } from "@/components/dashboard/user-provider";
+import { verifyDashboardSession } from "./actions";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -13,7 +14,16 @@ export default async function DashboardLayout({
   children: ReactNode;
 }) {
   await connection();
-  await verifyDashboardSession();
+  const user = await verifyDashboardSession();
 
-  return <>{children}</>;
+  // Send only what the UI needs to the browser
+  const { name, displayName, full_name, fullName, email, role } = user;
+
+  return (
+    <DashboardUserProvider
+      user={{ name, displayName, full_name, fullName, email, role }}
+    >
+      {children}
+    </DashboardUserProvider>
+  );
 }

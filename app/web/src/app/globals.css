@@ -274,19 +274,35 @@ body {
   animation: ovelora-breathe 9s ease-in-out infinite alternate;
 }
 
-.ovelora-hero::after {
-  content: "";
+.ovelora-scroll,
+.ovelora-rise {
   position: absolute;
-  inset-inline: -10%;
-  bottom: -12%;
-  height: 28%;
-  filter: blur(40px);
-  background: radial-gradient(
-    ellipse 60% 100% at 50% 100%,
-    rgb(110 70 255 / 0.4),
-    transparent 100%
-  );
+  inset: 0;
 }
+
+.ovelora-scroll {
+  will-change: transform;
+}
+
+.ovelora-rise {
+  animation: ovelora-rise 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ovelora-rise {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ovelora-rise {
+    animation: none;
+  }
+}
+
 
 /* Hero animations */
 @keyframes ovelora-flow-left {

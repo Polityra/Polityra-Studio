@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container, Eyebrow } from "./primitives";
+import { getTexts } from "@/lib/i18n/server";
+import { format } from "@/lib/i18n/texts";
 
 export interface LegalSection {
   title: string;
@@ -9,7 +11,7 @@ export interface LegalSection {
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-export function LegalDocument({
+export async function LegalDocument({
   eyebrow,
   title,
   updated,
@@ -24,13 +26,15 @@ export function LegalDocument({
   sections: LegalSection[];
   footerLink: { href: string; label: string };
 }) {
+  const t = await getTexts();
+
   return (
     <>
       <Container className="pb-24 pt-16 sm:pt-24">
         <div className="grid gap-12 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-20">
           <aside className="hidden lg:block">
-            <nav aria-label="On this page" className="sticky top-24">
-              <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted">On this page</p>
+            <nav aria-label={t.legal.onThisPage} className="sticky top-24">
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted">{t.legal.onThisPage}</p>
               <ul className="mt-4 space-y-2.5 border-l border-line">
                 {sections.map((s) => (
                   <li key={s.title}>
@@ -49,7 +53,7 @@ export function LegalDocument({
           <article className="max-w-[44rem]">
             <Eyebrow>{eyebrow}</Eyebrow>
             <h1 className="mt-3 text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">{title}</h1>
-            <p className="mt-3 text-sm text-muted">Last updated: {updated}</p>
+            <p className="mt-3 text-sm text-muted">{format(t.legal.lastUpdated, { updated })}</p>
             <p className="mt-8 rounded-2xl bg-lime-soft px-5 py-4 text-[15px] leading-7 text-ink">{intro}</p>
 
             <div className="mt-12 space-y-12">

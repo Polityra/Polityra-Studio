@@ -140,11 +140,14 @@ OLLAMA_MODEL=REPLACE_WITH_A_MODEL_INSTALLED_IN_OLLAMA
 # ANTHROPIC_API_KEY=
 # ANTHROPIC_MODEL=
 
-# Ollama is primary when AI_PROVIDER=ollama. Groq is used only if Ollama is
-# unavailable; this must be a Groq API key, not an Anthropic/Claude API key.
-GROQ_API_KEY=REPLACE_WITH_A_GROQ_API_KEY
-GROQ_MODEL=openai/gpt-oss-120b
+# Failed AI requests are resent (with backoff) until the provider answers, so
+# Ollama is the only fallback needed. Groq is optional and no longer used
+# automatically; keep the key only if you wire Groq in manually.
+# GROQ_API_KEY=
+# GROQ_MODEL=openai/gpt-oss-120b
 # GROQ_MAX_TOKENS=8192
+# Resend limit for failed AI requests (0 = keep resending until success).
+# AI_PROVIDER_RETRY_MAX=0
 
 # Configure this only when implementing application-level encryption.
 # Use the exact format and length required by the encryption implementation.
@@ -160,9 +163,9 @@ limits. Unsafe browser requests are checked against the configured
 origins; server-to-server requests without browser origin headers remain
 supported.
 
-`GROQ_API_KEY` is optional when Ollama is the primary provider, but required to
-use its fallback. Keep it in the API server's environment or deployment
-secrets; never expose it through a `NEXT_PUBLIC_` variable or commit it.
+`GROQ_API_KEY` is optional and no longer triggers an automatic fallback. Keep
+any provider keys in the API server's environment or deployment secrets; never
+expose them through a `NEXT_PUBLIC_` variable or commit them.
 
 Add `api/.env.example` containing placeholder values only. Ensure `.env` is ignored by Git.
 
@@ -516,14 +519,17 @@ Requirements:
 - Handle malformed or incomplete model output.
 - Support cancellation where practical.
 - Normalize errors before returning them to the frontend.
-- Avoid unlimited automatic retries.
+- Resend transient AI failures with backoff so jobs survive busy models and
+  offline periods (bounded only when `AI_PROVIDER_RETRY_MAX` is set).
 - Treat all model output as untrusted.
 
-When `AI_PROVIDER=ollama`, a connection failure, timeout, missing Ollama model,
-rate limit, or server error triggers the configured Groq fallback. Configure
-`GROQ_API_KEY` and optionally `GROQ_MODEL` / `GROQ_MAX_TOKENS` in the API
-environment. Job records are updated to identify Groq when it handles a
-generation. The Claude/Anthropic API key is not valid for Groq.
+When `AI_PROVIDER=ollama`, a connection failure, timeout, rate limit, or server
+error does not end the job: the workflow backs off (5s, doubling up to 60s) and
+resends the same request until Ollama answers, so generation still finishes
+after a busy model or a lost internet connection. Only permanent errors (for
+example a model that is not installed, HTTP 404) fail the job immediately. Set
+`AI_PROVIDER_RETRY_MAX` to a positive number to cap the resends instead of
+retrying forever.
 
 ### Production: Anthropic Claude
 

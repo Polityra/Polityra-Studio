@@ -38,7 +38,7 @@ export function ProductLoop({ className }: { className?: string }) {
         "w-full rounded-[24px] border border-line bg-surface/90 p-5 text-left shadow-panel backdrop-blur sm:p-6",
         className,
       )}
-      aria-label="How Polityra Studio works"
+      aria-label={t.hero.loopAria}
     >
       {/* Step pills */}
       <ol className="flex flex-wrap items-center gap-2">

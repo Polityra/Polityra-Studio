@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/marketing/primitives";
-import { getLocale } from "@/lib/i18n/server";
+import { getLocale, getTexts } from "@/lib/i18n/server";
 import { localizedHref } from "@/lib/i18n/routes";
 
 export async function ProductionNotice({
@@ -12,10 +12,11 @@ export async function ProductionNotice({
   linkLabel: string;
 }) {
   const locale = await getLocale();
+  const t = await getTexts();
 
   return (
     <aside
-      aria-label="Project notice"
+      aria-label={t.productionNotice.aria}
       className="border-b border-line"
     >
       <Container className="flex flex-col items-center justify-center gap-1 py-2 text-center sm:flex-row sm:gap-2">

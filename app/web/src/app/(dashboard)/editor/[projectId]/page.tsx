@@ -19,7 +19,6 @@ import {
   LoaderCircle,
   AlertCircle,
   Clock3,
-  Sparkles,
   Check,
   X,
 } from "lucide-react";
@@ -29,6 +28,7 @@ import { Badge } from "@/components/ui/badge";
 import DocumentEditor from "@/components/editor/document-editor";
 import { cn } from "@/lib/utils/cn";
 import { SourceView } from "@/components/editor/source-view";
+import { GenerationOverlay } from "@/components/editor/generation-overlay";
 import { PromptComposer } from "@/components/marketing/prompt-composer";
 import { useLocale, useTexts } from "@/lib/i18n/provider";
 import { localizedHref } from "@/lib/i18n/routes";
@@ -123,6 +123,7 @@ export default function EditorPage({
   const [newRepoName, setNewRepoName] = useState("");
   const [newRepoPrivate, setNewRepoPrivate] = useState(true);
   const [initialBuild, setInitialBuild] = useState(false);
+  const [generationStartedAt, setGenerationStartedAt] = useState<number | null>(null);
   const previewFrameRef = useRef<HTMLIFrameElement>(null);
   const initialPromptLoaded = useRef(false);
   const initialPrompt = useRef("");
@@ -306,6 +307,7 @@ export default function EditorPage({
     const jobId = new URLSearchParams(window.location.search).get("job");
     if (!jobId || !/^\d+$/.test(jobId)) return;
     autoJobStarted.current = true;
+    setGenerationStartedAt(Date.now());
 
     let cancelled = false;
     setInitialBuild(true);
@@ -314,22 +316,38 @@ export default function EditorPage({
 
     (async () => {
       try {
-        for (let attempt = 0; attempt < 150; attempt++) {
+        // The workflow resends failed AI requests until the model answers, so
+        // a job can legitimately run for a long time. Poll for up to 30
+        // minutes and ride through transient status-check failures (rate
+        // limits, brief network drops) instead of aborting on the first one.
+        let statusFailures = 0;
+        for (let attempt = 0; attempt < 900; attempt++) {
           await new Promise((resolve) => setTimeout(resolve, 2000));
           if (cancelled) return;
 
-          const statusResponse = await fetch(
-            `/api/generate?jobId=${encodeURIComponent(jobId)}`,
-            { credentials: "include", cache: "no-store" },
-          );
-          const statusResult = await statusResponse.json();
-          if (!statusResponse.ok) {
-            throw new Error(
-              statusResult.error?.message ?? "Could not check generation status.",
+          let job: { status?: string; error_message?: string } | undefined;
+          try {
+            const statusResponse = await fetch(
+              `/api/generate?jobId=${encodeURIComponent(jobId)}`,
+              { credentials: "include", cache: "no-store" },
             );
+            const statusResult = await statusResponse.json().catch(() => null);
+            if (!statusResponse.ok) {
+              throw new Error(
+                statusResult?.error?.message ?? "Could not check generation status.",
+              );
+            }
+            job = statusResult?.data;
+          } catch (statusError) {
+            statusFailures += 1;
+            if (statusFailures >= 15) throw statusError;
+            console.warn(
+              "[Editor] Generation status check failed; retrying.",
+              statusError,
+            );
+            continue;
           }
-
-          const job = statusResult.data;
+          statusFailures = 0;
 
           if (job?.status === "succeeded") {
             await loadPreview();
@@ -342,7 +360,7 @@ export default function EditorPage({
             throw new Error(job.error_message ?? "Generation failed. Please try again.");
           }
 
-          if (!["queued", "running"].includes(job?.status)) {
+          if (!["queued", "running"].includes(job?.status ?? "")) {
             throw new Error(`Unexpected generation status: ${String(job?.status)}`);
           }
         }
@@ -361,6 +379,7 @@ export default function EditorPage({
         if (!cancelled) {
           setInitialBuild(false);
           setGenerating(false);
+          setGenerationStartedAt(null);
           window.history.replaceState({}, "", window.location.pathname);
         }
       }
@@ -404,6 +423,8 @@ export default function EditorPage({
     setGenerating(true);
     setGenerateError("");
     setLastChange("");
+    setGenerationStartedAt(Date.now());
+    setActiveTab("preview");
 
     try {
       const slug = projectSlug;
@@ -441,29 +462,44 @@ export default function EditorPage({
         throw new Error("The server did not return a generation job ID.");
       }
 
-      setActiveTab("preview");
-
-      for (let attempt = 0; attempt < 150; attempt++) {
+      // The workflow resends failed AI requests until the model answers, so a
+      // job can legitimately run for a long time. Poll for up to 30 minutes
+      // and ride through transient status-check failures (rate limits, brief
+      // network drops) instead of aborting on the first one.
+      let statusFailures = 0;
+      for (let attempt = 0; attempt < 900; attempt++) {
         await new Promise((resolve) => setTimeout(resolve, 2000));
 
-        const statusResponse = await fetch(
-          `/api/generate?jobId=${encodeURIComponent(String(jobId))}`,
-          {
-            credentials: "include",
-            cache: "no-store",
-          },
-        );
-
-        const statusResult = await statusResponse.json();
-
-        if (!statusResponse.ok) {
-          throw new Error(
-            statusResult.error?.message ??
-              "Could not check generation status.",
+        let job: { status?: string; error_message?: string } | undefined;
+        try {
+          const statusResponse = await fetch(
+            `/api/generate?jobId=${encodeURIComponent(String(jobId))}`,
+            {
+              credentials: "include",
+              cache: "no-store",
+            },
           );
-        }
 
-        const job = statusResult.data;
+          const statusResult = await statusResponse.json().catch(() => null);
+
+          if (!statusResponse.ok) {
+            throw new Error(
+              statusResult?.error?.message ??
+                "Could not check generation status.",
+            );
+          }
+
+          job = statusResult?.data;
+        } catch (statusError) {
+          statusFailures += 1;
+          if (statusFailures >= 15) throw statusError;
+          console.warn(
+            "[Editor] Generation status check failed; retrying.",
+            statusError,
+          );
+          continue;
+        }
+        statusFailures = 0;
 
         if (job?.status === "succeeded") {
           setLastChange(prompt.trim());
@@ -480,7 +516,7 @@ export default function EditorPage({
           );
         }
 
-        if (!["queued", "running"].includes(job?.status)) {
+        if (!["queued", "running"].includes(job?.status ?? "")) {
           throw new Error(
             `Unexpected generation status: ${String(job?.status)}`,
           );
@@ -497,6 +533,7 @@ export default function EditorPage({
       );
     } finally {
       setGenerating(false);
+      setGenerationStartedAt(null);
     }
   }
 
@@ -752,30 +789,12 @@ export default function EditorPage({
                   viewport === "mobile" ? "w-[375px]" : viewport === "tablet" ? "w-[768px]" : "w-full",
                 )}
               >
-                {initialBuild ? (
-                  <div role="status" className="flex h-full items-center justify-center overflow-auto bg-canvas p-6">
-                    <div className="w-full max-w-xl">
-                      <div className="flex items-start gap-3">
-                        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cobalt text-white">
-                          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                        </span>
-                        <p className="line-clamp-4 text-sm leading-6 text-ink">
-                          {initialPrompt.current || t.dash.editor.buildingProject}
-                        </p>
-                      </div>
-                      <div aria-hidden="true" className="mt-4 grid grid-cols-3 gap-2">
-                        {[0, 1, 2].map((page) => (
-                          <div key={page} className="animate-pulse rounded-lg border border-line bg-surface p-3">
-                            <div className="h-1.5 w-8 rounded-full bg-cobalt/70" />
-                            <div className="mt-2 h-1.5 w-full rounded-full bg-line" />
-                            <div className="mt-1.5 h-1.5 w-2/3 rounded-full bg-line" />
-                            <div className="mt-6 h-1.5 w-1/2 rounded-full bg-line" />
-                          </div>
-                        ))}
-                      </div>
-                      <p className="mt-4 text-center text-xs text-muted">{t.dash.editor.takesTime}</p>
-                    </div>
-                  </div>
+                {initialBuild || generating ? (
+                  <GenerationOverlay
+                    task={initialBuild ? "new-project" : "changes"}
+                    prompt={initialBuild ? initialPrompt.current : prompt}
+                    startedAt={generationStartedAt}
+                  />
                 ) : previewLoading ? (
                   <div role="status" className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
                     <LoaderCircle className="h-6 w-6 animate-spin text-cobalt" />

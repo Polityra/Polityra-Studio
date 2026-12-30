@@ -1,13 +1,12 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
+import { PanelLeft } from "lucide-react";
 
 import { cn } from "@/lib/utils/cn";
 import { useTexts } from "@/lib/i18n/provider";
-import { canonicalPath } from "@/lib/i18n/routes";
 import { Button } from "@/components/ui/button";
 import { LanguageSwitcher } from "@/components/marketing/language-switcher";
 import { SidebarNav } from "./sidebar-nav";
@@ -23,32 +22,10 @@ interface AppShellProps {
   children: React.ReactNode;
 }
 
-/** Finds the label of the nav item that best matches the current route.
- *  The pathname may carry a localized slug (/projektit), so it is compared
- *  in canonical English space (/projects). */
-function getPageTitle(
-  items: NavItemType[],
-  pathname: string,
-  fallback: string,
-) {
-  const match = [...items]
-    .sort((a, b) => b.href.length - a.href.length)
-    .find(
-      (item) => pathname === item.href || pathname.startsWith(`${item.href}/`),
-    );
-
-  return match?.label ?? fallback;
-}
-
 export function AppShell({ sidebarItems, user, fullBleed = false, children }: AppShellProps) {
   const pathname = usePathname();
   const t = useTexts();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-
-  const pageTitle = useMemo(
-    () => getPageTitle(sidebarItems, canonicalPath(pathname), t.dash.nav.workspace),
-    [sidebarItems, pathname, t],
-  );
 
   // Close the drawer whenever the route changes.
   useEffect(() => {
@@ -95,8 +72,8 @@ export function AppShell({ sidebarItems, user, fullBleed = false, children }: Ap
       />
 
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
-        {/* Top bar: menu button on mobile, page title everywhere */}
-        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-3 border-b border-line bg-canvas/85 px-4 backdrop-blur-xl sm:px-6 lg:hidden">
+        {/* Mobile top bar: sidebar toggle and language */}
+        <header className="relative z-30 flex h-14 shrink-0 items-center gap-3 bg-white px-4 sm:px-6 lg:hidden">
           <Button
             type="button"
             variant="ghost"
@@ -106,17 +83,8 @@ export function AppShell({ sidebarItems, user, fullBleed = false, children }: Ap
             onClick={() => setMobileNavOpen(true)}
             className="-ml-2 text-muted hover:text-ink lg:hidden"
           >
-            <Menu className="h-5 w-5" />
+            <PanelLeft className="h-4 w-4" aria-hidden="true" />
           </Button>
-
-          <div className="min-w-0">
-            <p className="hidden text-[10px] font-semibold uppercase tracking-[0.18em] text-muted/70 lg:block">
-              Polityra Studio
-            </p>
-            <h1 className="truncate text-sm font-semibold tracking-tight text-ink lg:mt-0.5 lg:text-[15px]">
-              {pageTitle}
-            </h1>
-          </div>
 
           <div className="ml-auto shrink-0">
             <LanguageSwitcher />

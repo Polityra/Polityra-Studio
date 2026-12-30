@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { EmptyPanel, PageFrame, PANEL } from "@/components/layout/page-hero";
 import { useSessionUser } from "@/lib/use-session-user";
 import { useLocale, useTexts } from "@/lib/i18n/provider";
+import { format } from "@/lib/i18n/texts";
 
 type ActivityType =
   | "generation"
@@ -238,15 +239,15 @@ export default function CustomerHistoryPage() {
                   <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface/80 px-5 py-4 shadow-panel sm:flex-row sm:items-center sm:justify-between">
                     {/* Results counter */}
                     <p className="text-sm text-muted">
-                      Showing{" "}
+                      {t.dash.customerHistory.pagination.showing}{" "}
                       <span className="font-semibold text-ink">
                         {startItem}–{endItem}
                       </span>{" "}
-                      of{" "}
+                      {t.dash.customerHistory.pagination.of}{" "}
                       <span className="font-semibold text-ink">
                         {activity.length}
                       </span>{" "}
-                      activities
+                      {t.dash.customerHistory.pagination.activities}
                     </p>
 
                     {/* Navigation */}
@@ -255,11 +256,11 @@ export default function CustomerHistoryPage() {
                         type="button"
                         onClick={() => changePage(currentPage - 1)}
                         disabled={currentPage === 1}
-                        aria-label="Previous page"
+                        aria-label={t.dash.customerHistory.pagination.previousPage}
                         className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-canvas disabled:pointer-events-none disabled:opacity-40"
                       >
                         <ChevronLeft className="h-4 w-4" />
-                        Previous
+                        {t.dash.customerHistory.pagination.previous}
                       </button>
 
                       <div className="flex items-center gap-1">
@@ -271,7 +272,7 @@ export default function CustomerHistoryPage() {
                             key={page}
                             type="button"
                             onClick={() => changePage(page)}
-                            aria-label={`Go to page ${page}`}
+                            aria-label={format(t.dash.customerHistory.pagination.goToPage, { page })}
                             aria-current={
                               currentPage === page ? "page" : undefined
                             }
@@ -290,10 +291,10 @@ export default function CustomerHistoryPage() {
                         type="button"
                         onClick={() => changePage(currentPage + 1)}
                         disabled={currentPage === totalPages}
-                        aria-label="Next page"
+                        aria-label={t.dash.customerHistory.pagination.nextPage}
                         className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-canvas disabled:pointer-events-none disabled:opacity-40"
                       >
-                        Next
+                        {t.dash.customerHistory.pagination.next}
                         <ChevronRight className="h-4 w-4" />
                       </button>
                     </div>

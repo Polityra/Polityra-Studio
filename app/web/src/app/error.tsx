@@ -16,7 +16,7 @@ export default function Error({
   retry: () => void;
 }) {
   const locale = useLocale();
-  const { errors } = useTexts();
+  const { errors, common } = useTexts();
 
   useEffect(() => {
     console.error(error);
@@ -56,7 +56,7 @@ export default function Error({
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-danger/15 bg-danger-soft/70 px-4 py-2">
             <span className="h-1.5 w-1.5 rounded-full bg-danger" />
             <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-danger">
-              Unexpected error
+              {errors.error.badge}
             </span>
           </div>
 
@@ -102,7 +102,7 @@ export default function Error({
             </span>
             <span className="text-ink/20">/</span>
             <span className="text-[10px] font-medium tracking-wide text-ink/40">
-              Back to creating.
+              {common.backToCreating}
             </span>
           </div>
         </div>

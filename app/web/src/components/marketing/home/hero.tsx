@@ -5,6 +5,7 @@ import { getTexts } from "@/lib/i18n/server";
 import { HeroBackground } from "@/components/marketing/hero-background";
 import { HeroSection } from "@/components/marketing/hero-section";
 
+
 export async function Hero() {
   const t = await getTexts();
 

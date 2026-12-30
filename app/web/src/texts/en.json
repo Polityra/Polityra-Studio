@@ -38,6 +38,7 @@
     ]
   },
   "hero": {
+    "loopAria": "How Polityra Studio works",
     "title": "Build something extraordinary.",
     "subtitle": "Describe what you want and Polityra Studio builds a real, editable website or app. Host it with us, or run it on your own server.",
     "placeholder": "Ask Polityra Studio to create...",
@@ -341,6 +342,7 @@
     ]
   },
   "productionNotice": {
+    "aria": "Project notice",
     "banner": "Polityra Studio is the open-source AI website builder maintained by the Polityra organization.",
     "linkLabel": "Read more about the project"
   },
@@ -631,6 +633,8 @@
       ]
     },
     "own": {
+      "exported": "Exported",
+      "versions": ["Version 3 · current", "Version 2", "Version 1"],
       "eyebrow": "Ownership",
       "title": "Take the code and go.",
       "text": "Every project is plain source code. Download it, push it to GitHub or run it on infrastructure you control.",
@@ -1205,6 +1209,16 @@
       "loadFailed": "Failed to load activity history.",
       "emptyTitle": "No activity yet",
       "emptyDescription": "No activity has been recorded yet.",
+      "pagination": {
+        "showing": "Showing",
+        "of": "of",
+        "activities": "activities",
+        "previous": "Previous",
+        "next": "Next",
+        "previousPage": "Previous page",
+        "nextPage": "Next page",
+        "goToPage": "Go to page {page}"
+      },
       "types": {
         "generation": "Generation",
         "deployment": "Deployment",
@@ -1268,6 +1282,24 @@
       "liveSite": "Live site",
       "buildingProject": "Building your project",
       "takesTime": "This usually takes a minute or two.",
+      "generation": {
+        "newProjectTitle": "Building your new website",
+        "changesTitle": "Generating a new version",
+        "steps": {
+          "reading": "Reading your prompt",
+          "designing": "Designing pages and layout",
+          "coding": "Writing the code",
+          "polishing": "Polishing and saving the version"
+        },
+        "timeRemaining": "About {time} remaining",
+        "elapsed": "Elapsed {time}",
+        "longerThanUsual": "Taking longer than usual — still working on it",
+        "estimateNew": "Rough estimate: about 2–3 minutes for a full website.",
+        "estimateChanges": "Rough estimate: about a minute for a new version.",
+        "timeMinSec": "{min} min {sec} s",
+        "timeSec": "{sec} s",
+        "progressAria": "Generation progress"
+      },
       "loadingPreview": "Loading preview",
       "previewTitle": "{name} website preview",
       "generatedFallback": "Generated",
@@ -2167,12 +2199,14 @@
   },
   "errors": {
     "notFound": {
+      "badge": "Error 404",
       "title": "This page doesn't exist",
       "description": "The page you're looking for was moved, removed, or never existed. Double-check the address, or head back to somewhere familiar.",
       "backHome": "Back to home",
       "contact": "Contact us"
     },
     "error": {
+      "badge": "Unexpected error",
       "title": "Something went wrong",
       "description": "An unexpected error occurred while rendering this page. Try again — if the problem persists, get in touch.",
       "retry": "Try again",
@@ -2183,6 +2217,17 @@
       "description": "An unexpected error occurred in the app. Try again.",
       "retry": "Try again"
     }
+  },
+  "common": {
+    "backToCreating": "Back to creating."
+  },
+  "loading": {
+    "preparing": "Preparing your experience",
+    "builtWith": "Built with Polityra Studio"
+  },
+  "legal": {
+    "onThisPage": "On this page",
+    "lastUpdated": "Last updated: {updated}"
   },
   "publish": {
     "button": "Publish",

@@ -27,10 +27,57 @@ export interface AIProvider {
 }
 
 export class OllamaUnavailableError extends Error {
-  constructor(message: string, public readonly status?: number) {
+  constructor(
+    message: string,
+    public readonly status?: number,
+    /**
+     * False when resending the identical request can never succeed (for
+     * example the model is not installed), so the workflow should fail the
+     * job instead of retrying forever.
+     */
+    public readonly retryable = true,
+  ) {
     super(message);
     this.name = "OllamaUnavailableError";
   }
+}
+
+/**
+ * True when a provider error is worth resending the same request. Transient
+ * failures (connection drops, timeouts, a briefly busy model, empty answers)
+ * must never end a generation job on their own - the workflow backs off and
+ * resends until the provider answers.
+ */
+const TRANSIENT_NETWORK_CODES = new Set([
+  "ECONNREFUSED",
+  "ECONNRESET",
+  "ETIMEDOUT",
+  "ENOTFOUND",
+  "EAI_AGAIN",
+  "EPIPE",
+  "UND_ERR_SOCKET",
+  "UND_ERR_CONNECT_TIMEOUT",
+  "UND_ERR_HEADERS_TIMEOUT",
+  "UND_ERR_BODY_TIMEOUT",
+]);
+
+export function isTransientProviderError(error: unknown): boolean {
+  if (error instanceof OllamaUnavailableError) {
+    return error.retryable;
+  }
+  if (error instanceof Error) {
+    if (error.name === "TimeoutError" || error.name === "AbortError") {
+      return true;
+    }
+    const code = (error as { code?: unknown }).code;
+    if (typeof code === "string" && TRANSIENT_NETWORK_CODES.has(code)) {
+      return true;
+    }
+    return /empty response|timed out|fetch failed|network|socket|econnrefused|connection/i.test(
+      error.message,
+    );
+  }
+  return false;
 }
 
 function getPositiveInteger(
@@ -95,7 +142,17 @@ export class OllamaProvider implements AIProvider {
 
     if (!res.ok) {
       const text = await res.text().catch(() => "");
-      if (res.status === 404 || res.status === 408 || res.status === 429 || res.status >= 500) {
+      if (res.status === 404) {
+        // The model is not installed locally; resending the same request can
+        // never succeed, so this is a permanent configuration error.
+        throw new OllamaUnavailableError(
+          `Ollama does not have the model "${this.model}" (HTTP 404). ` +
+            `Install it with: ollama pull ${this.model}`,
+          res.status,
+          false,
+        );
+      }
+      if (res.status === 408 || res.status === 429 || res.status >= 500) {
         throw new OllamaUnavailableError(
           `Ollama is unavailable (HTTP ${res.status}).`,
           res.status,

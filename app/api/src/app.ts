@@ -88,18 +88,41 @@ app.use(
 app.use(requestIds);
 app.use(csrfProtection);
 
+// A JSON-shaped 429 body so API clients (and the web proxy) can parse the
+// rate-limit response like every other API error.
+const rateLimitMessage = {
+  error: {
+    code: "RATE_LIMITED",
+    message: "Too many requests. Please wait a moment and try again.",
+  },
+};
+
 // Global rate limiter
 app.use(rateLimit({
   windowMs: config.rateLimitWindowMs,
   max: config.rateLimitMax,
   standardHeaders: true,
   legacyHeaders: false,
+  message: rateLimitMessage,
 }));
-app.use("/api/generation", rateLimit({
+
+// Creating generation jobs is expensive, so it stays tightly limited. The
+// editor polls job status every 2 seconds while a generation runs, so GETs
+// get their own generous budget - otherwise one long generation would burn
+// the creation limit and kill its own status polling with a 429.
+app.post("/api/generation", rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 10,
   standardHeaders: true,
   legacyHeaders: false,
+  message: rateLimitMessage,
+}));
+app.get("/api/generation/:jobId", rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 600,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: rateLimitMessage,
 }));
 
 // Routes (order matters — health first, then auth, then protected)

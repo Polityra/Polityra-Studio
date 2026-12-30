@@ -90,10 +90,16 @@ export async function request<T = unknown>(
       ? (JSON.parse(rawBody) as ApiResponse<T>)
       : {};
   } catch {
+    // The backend (or a middleware such as the rate limiter) answered with a
+    // body that is not JSON. Map common statuses to actionable messages
+    // instead of hiding behind a generic error.
     body = {
       error: {
-        code: "INVALID_BACKEND_RESPONSE",
-        message: "The API backend returned an invalid response.",
+        code: res.status === 429 ? "RATE_LIMITED" : "INVALID_BACKEND_RESPONSE",
+        message:
+          res.status === 429
+            ? "Too many requests. Please wait a moment and try again."
+            : `The API backend returned an invalid response (HTTP ${res.status}).`,
       },
     };
   }

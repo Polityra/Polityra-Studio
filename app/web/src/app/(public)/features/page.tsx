@@ -164,11 +164,11 @@ export default async function FeaturesPage() {
             <GitBranch className="h-5 w-5" aria-hidden="true" />
             <span className="font-medium">your-org / your-site</span>
             <span className="ml-auto rounded-full bg-ok-soft px-2.5 py-0.5 text-xs font-medium text-ok">
-              Exported
+              {f.own.exported}
             </span>
           </div>
 
-          {["Version 3 · current", "Version 2", "Version 1"].map((v, i) => (
+          {f.own.versions.map((v, i) => (
             <div
               key={v}
               className={`flex items-center gap-3 rounded-xl border p-3.5 text-sm transition-colors ${

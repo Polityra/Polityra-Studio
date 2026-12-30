@@ -20,6 +20,7 @@ import {
   Zap,
   Loader2,
   Plus,
+  Rocket,
   PanelLeft,
 } from "lucide-react";
 import { useEffect, useState, useSyncExternalStore } from "react";
@@ -65,29 +66,19 @@ export function clearSidebarUserCache() {
   cachedUser = null;
 }
 
-/* Collapsed state, remembered across remounts and page reloads. */
-const COLLAPSED_KEY = "sidebar-collapsed";
+/*
+ * Collapsed state. Starts closed on every page load, and is remembered only
+ * while the tab stays loaded, so it survives navigation between pages.
+ */
 const collapsedListeners = new Set<() => void>();
-let collapsedCache: boolean | null = null;
+let collapsedCache = true;
 
 function getCollapsed() {
-  if (collapsedCache === null) {
-    try {
-      collapsedCache = localStorage.getItem(COLLAPSED_KEY) === "1";
-    } catch {
-      collapsedCache = false;
-    }
-  }
   return collapsedCache;
 }
 
 function toggleCollapsed() {
-  collapsedCache = !getCollapsed();
-  try {
-    localStorage.setItem(COLLAPSED_KEY, collapsedCache ? "1" : "0");
-  } catch {
-    // Storage unavailable: keep the state in memory only.
-  }
+  collapsedCache = !collapsedCache;
   collapsedListeners.forEach((listener) => listener());
 }
 
@@ -106,7 +97,7 @@ const SIDEBAR_ICONS: Record<string, React.ElementType> = {
   "/projects": FolderGit2,
   "/editor": Code,
   "/domains": Globe,
-  "/deployments": Database,
+  "/deployments": Rocket,
 
   "/settings": Settings,
   "/profile/customer/settings": Settings,
@@ -176,7 +167,7 @@ export function SidebarNav({
   const collapsed = useSyncExternalStore(
     subscribeCollapsed,
     getCollapsed,
-    () => false,
+    () => true,
   );
   const toggleLabel = collapsed
     ? t.dash.nav.openSidebar
@@ -264,10 +255,21 @@ export function SidebarNav({
           collapsed && "lg:justify-center lg:px-0",
         )}
       >
-        <div className={cn(collapsed && "lg:hidden")}>
+        <div className={cn("flex h-8 items-center", collapsed && "lg:hidden")}>
           <Logo href="/" markClassName="h-8 w-auto" />
         </div>
 
+        {/* Mobile: close the drawer */}
+        <button
+          type="button"
+          onClick={onNavigate}
+          aria-label={t.dash.nav.closeNavigation}
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-ink/[0.06] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt lg:hidden"
+        >
+          <PanelLeft className="h-4 w-4" aria-hidden="true" />
+        </button>
+
+        {/* Desktop: collapse or expand */}
         <button
           type="button"
           onClick={toggleCollapsed}
@@ -299,10 +301,10 @@ export function SidebarNav({
         <div className={cn("min-w-0 flex-1", collapsed && "lg:hidden")}>
           {resolvedUser ? (
             <>
-              <p className="truncate text-[13px] font-medium text-ink">
+              <p className="truncate text-xs font-medium text-ink lg:text-[13px]">
                 {resolvedUser.name}
               </p>
-              <p className="mt-px truncate text-[11px] text-muted">
+              <p className="mt-px truncate text-[10px] text-muted lg:text-[11px]">
                 {resolvedUser.email}
               </p>
             </>
@@ -327,7 +329,7 @@ export function SidebarNav({
           onClick={onNavigate}
           aria-label={t.dash.nav.newProject}
           title={collapsed ? t.dash.nav.newProject : undefined}
-          className="flex h-9 w-full items-center justify-center gap-2 rounded-xl bg-cobalt text-[13px] font-medium text-white transition-colors hover:bg-cobalt-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
+          className="flex h-9 w-full items-center justify-center gap-2 rounded-xl bg-cobalt text-xs font-medium text-white transition-colors hover:bg-cobalt-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 lg:text-[13px]"
         >
           <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span className={cn("truncate", collapsed && "lg:hidden")}>
@@ -364,7 +366,7 @@ export function SidebarNav({
               aria-label={item.label}
               title={collapsed ? item.label : undefined}
               className={cn(
-                "flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium transition-colors duration-150",
+                "flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium lg:text-[13px] transition-colors duration-150",
                 collapsed && "lg:h-9 lg:justify-center lg:px-0",
                 isActive
                   ? "bg-ink/[0.06] text-ink"
@@ -406,7 +408,7 @@ export function SidebarNav({
             collapsed && "lg:hidden",
           )}
         >
-          <span className="text-[12px] font-medium text-muted">
+          <span className="text-[11px] font-medium text-muted lg:text-[12px]">
             {t.nav.languageLabel}
           </span>
           <LanguageSwitcher align="right" dropUp />
@@ -423,10 +425,10 @@ export function SidebarNav({
           )}
         >
           <div className={cn("min-w-0 flex-1", collapsed && "lg:hidden")}>
-            <p className="text-[13px] font-semibold text-ink">
+            <p className="text-xs font-semibold text-ink lg:text-[13px]">
               {t.dash.nav.upgradeToPlan}
             </p>
-            <p className="mt-0.5 text-[11px] text-muted">
+            <p className="mt-0.5 text-[10px] text-muted lg:text-[11px]">
               {t.dash.nav.unlockFeatures}
             </p>
           </div>
@@ -462,7 +464,7 @@ export function SidebarNav({
             />
 
             <div className={cn("min-w-0 flex-1", collapsed && "lg:hidden")}>
-              <p className="truncate text-[12px] font-medium text-ink">
+              <p className="truncate text-[11px] font-medium text-ink lg:text-[12px]">
                 {resolvedUser?.name ?? t.dash.nav.loadingAccount}
               </p>
               <p className="truncate text-[10px] text-muted">

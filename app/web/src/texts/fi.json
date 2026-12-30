@@ -38,8 +38,9 @@
     ]
   },
   "hero": {
+    "loopAria": "Miten Polityra Studio toimii",
     "title": "Rakenna jotain ainutlaatuista.",
-    "subtitle": "Kerro mitä haluat rakentaa, niin Polityra Studio rakentaa siitä todellisen ja muokattavan verkkosivuston tai sovelluksen. Julkaise se meidän palvelullamme tai omaan palvelimeesi.",
+    "subtitle": "Kerro, mitä haluat rakentaa, niin Polityra Studio luo ideastasi toimivan ja muokattavan verkkosivuston tai sovelluksen. Julkaise se Polityra Studion palvelussa tai omalla palvelimellasi.",
     "placeholder": "Kerro, mitä haluat rakentaa...",
     "typingPrefix": "Luo esimerkiksi ",
     "typingPrompts": [
@@ -69,7 +70,7 @@
       },
       {
         "title": "Rakenna",
-        "text": "Polityra Studio luo todellista, luettavaa koodia."
+        "text": "Polityra Studio luo oikeaa ja selkeää lähdekoodia."
       },
       {
         "title": "Muokkaa",
@@ -77,7 +78,7 @@
       },
       {
         "title": "Julkaise",
-        "text": "Aliverkkotunnukseen tai omaan domainiisi."
+        "text": "Julkaise sivusto Polityra Studion aliverkkotunnuksessa tai omassa verkkotunnuksessasi."
       }
     ]
   },
@@ -95,7 +96,7 @@
     "generating": "Luodaan uutta versiota…",
     "welcomeBack": "Tervetuloa takaisin! Jatketaan ideasi toteuttamista.",
     "changesNewVersion": "Muutokset tallennetaan uutena versiona",
-    "aiDisclosure": "Tekoäly voi tehdä virheitä — arvostele tuotetut sivustot ja koodi ennen julkaisemista.",
+    "aiDisclosure": "Tekoäly voi tehdä virheitä — tarkista tekoälyn tuottamat sivustot ja koodi ennen julkaisemista.",
     "modes": {
       "nextjs": {
         "label": "Next.js",
@@ -169,7 +170,7 @@
     },
     "github": {
       "title": "Yhdistä GitHubiin",
-      "text": "Yhdistä GitHub-tilisi ja vie projektisi suoraan omaan tietovarastoosi."
+      "text": "Yhdistä GitHub-tilisi ja vie projektisi suoraan omaan GitHub-tietovarastoosi."
     },
     "deploy": {
       "title": "Julkaise omalla verkkotunnuksella",
@@ -240,7 +241,7 @@
             "href": "/changelog"
           },
           {
-            "label": "Tila",
+            "label": "Palvelun tila",
             "href": "/status"
           }
         ]
@@ -341,6 +342,7 @@
     ]
   },
   "productionNotice": {
+    "aria": "Projekti-ilmoitus",
     "banner": "Polityra Studio on Polityran ylläpitämä avoimen lähdekoodin projekti.",
     "linkLabel": "Tietoa projektista"
   },
@@ -360,14 +362,14 @@
       "Projektia kehitetään aktiivisesti. Julkaiseminen, omat verkkotunnukset ja laskutus ovat käytössä, ja uusia työkaluja tulee säännöllisesti — seuraa muutoslokia."
     ],
     "offeringsTitle": "Mitä tarjoamme",
-    "offeringsText": "Neljä tapaa työskennellä kanssamme — rakennatko itse tai annathan sen meille.",
+    "offeringsText": "Neljä tapaa työskennellä kanssamme – voit rakentaa itse tai antaa työn meidän tehtäväksemme.",
     "offerings": [
       {
         "title": "Tekoälyalusta",
         "text": "Polityra Studion rakentaja: kerro sivustostasi, anna oman tekoälypalvelusi sen toteuttaa, muokkaa tulosta editorissa ja julkaise omalle verkkotunnuksellesi tai Polityra Studion aliverkkotunnukselle.",
         "bullets": [
-          "Kehotekstillä toimivaksi sivustoksi",
-          "Visuaalinen editori ja versionhistoria",
+          "Luo sivusto tekstikehotteen avulla",
+          "Visuaalinen editori ja versiohistoria",
           "Polityra Studion aliverkkotunnus tai oma verkkotunnus",
           "Stripe-maksut ja yhteydenottolomakkeet"
         ]
@@ -383,8 +385,8 @@
         ]
       },
       {
-        "title": "Pilvipalvelin",
-        "text": "Pyörittäminen ja julkaisu hoidetaan puolestasi — suorituskyky ja ylläpito mukaan lukien.",
+        "title": "Pilvipalvelut",
+        "text": "Huolehdimme palvelun ajamisesta ja julkaisusta sekä suorituskyvystä ja ylläpidosta.",
         "bullets": [
           "Hoidettu pyörittäminen ja julkaisu",
           "Verkkotunnusten ja SSL-asetukset",
@@ -394,12 +396,12 @@
       },
       {
         "title": "Räätälöidyt yritysratkaisut",
-        "text": "Sovitetut digitaaliset järjestelmät, jotka helpottavat arjen työtä.",
+        "text": "Räätälöidyt digitaaliset järjestelmät, jotka helpottavat päivittäistä työtä.",
         "bullets": [
           "Räätälöidyt web-sovellukset",
           "Sisäiset työkalut ja hallintapaneelit",
-          "API:t ja integraatiot",
-          "Automaation työnkulut"
+          "API-rajapinnat ja integraatiot",
+          "Automatisoidut työnkulut"
         ]
       }
     ],
@@ -407,7 +409,7 @@
     "howSteps": [
       {
         "title": "Kerro",
-        "text": "Kirjoita mitä haluat — portfolio, verkkokauppa tai varaussivusto — tai valitse mallipohja."
+        "text": "Kerro, mitä haluat rakentaa – esimerkiksi portfolio, verkkokauppa tai ajanvaraussivusto – tai valitse mallipohja."
       },
       {
         "title": "Rakenna",
@@ -415,7 +417,7 @@
       },
       {
         "title": "Muokkaa",
-        "text": "Hio ulkoasua ja sisältöä. Jokainen muutos versiodaan, ja niihin on mahdollista palata."
+        "text": "Viimeistele ulkoasu ja sisältö. Jokaisesta muutoksesta tallentuu uusi versio, johon voit palata myöhemmin."
       },
       {
         "title": "Julkaise",
@@ -449,7 +451,7 @@
       "Pyöritä koko alusta itse omalla tietokannallasi ja tallennustilallasi."
     ],
     "openCtaDocs": "Lue dokumentaatio",
-    "openCtaHosting": "Omassa pyörittäminen -opas",
+    "openCtaHosting": "Omatoimisen ylläpidon opas",
     "openCtaProviders": "Tekoälypalvelut",
     "ctaTitle": "Kiinnostuitko projektista?",
     "ctaText": "Tutustu lähdekoodiin, seuraa kehitystä ja katso, mitä olemme rakentamassa.",
@@ -459,25 +461,25 @@
   },
   "report": {
     "seo": {
-      "title": "Raportoi sisällöstä tai kaupan | Polityra Studio",
+      "title": "Ilmoita sopimattomasta sisällöstä tai huijauksesta | Polityra Studio",
       "description": "Raportoi laittomasta sisällöstä, tekijänoikeusrikkomuksesta tai huijauskaupasta sivustolla, joka on rakennettu Polityra Studialla. Käsittelemme jokaisen raportin."
     },
     "eyebrow": "Luottamus ja turvallisuus",
-    "title": "Raportoi sisällöstä tai kaupan",
-    "description": "Löysitkö laitonta sisältöä, tekijänoikeuksien loukkausta tai huijauskauppaa sivustolla, joka on rakennettu Polityra Studialla? Kerro havainnoistasi, ja käymme raportin läpi ja ryhdymme toimenpiteisiin kun on tarvetta.",
+    "title": "Ilmoita sopimattomasta sisällöstä tai huijauksesta",
+    "description": "Löysitkö laittoman sisällön, tekijänoikeuksia loukkaavaa materiaalia tai huijaavan verkkokaupan sivustolta, joka on rakennettu Polityra Studiolla? Kerro havainnoistasi. Käymme ilmoituksen läpi ja ryhdymme tarvittaviin toimenpiteisiin.",
     "note": "Raportit käsitellään saapumisjärjestyksessä. Jos jätät yhteystietosi, voimme vastata sinulle sähköpostilla, kun tarvitsemme lisätietoja.",
-    "privacyNote": "Käytämme raportissasi antamiasi tietoja vain raportin tutkiseen ja toimenpiteisiin. Tietosuojaseloste kertoo, kuinka kauan raportteja säilytetään.",
+    "privacyNote": "Käytämme raportissasi antamiasi tietoja vain raportin tutkimiseen ja tarvittaviin toimenpiteisiin. Tietosuojaseloste kertoo, kuinka kauan raportteja säilytetään.",
     "form": {
       "targetUrl": "Missä ongelma on?",
       "targetUrlPlaceholder": "https://esimerkki.fi/sivu",
-      "targetUrlHint": "Sivun, kaupan tai ilmon koko webosoite.",
+      "targetUrlHint": "Sivun tai verkkokaupan täydellinen verkko-osoite.",
       "reason": "Syy",
       "reasonPlaceholder": "Valitse syy",
       "reasons": {
         "illegal_content": "Laiton sisältö",
         "ip_infringement": "Tekijänoikeusrikkomus",
         "fraud_scam": "Petos tai huijaus",
-        "defamation_hate": "Kunnianloukkaus tai viapuhe",
+        "defamation_hate": "Kunnianloukkaus tai vihapuhe",
         "privacy_violation": "Tietosuojan loukkaus",
         "other": "Muu syy"
       },
@@ -495,7 +497,7 @@
       "errors": {
         "targetUrl": "Syötä kelvollinen http- tai https-osoite.",
         "description": "Kuvaile ongelma, {min}–{max} merkkiä.",
-        "email": "Tuo sähköpostiosoite ei näytä kelvolliselta.",
+        "email": "Antamasi sähköpostiosoite ei vaikuta kelvolliselta.",
         "server": "Raporttia ei voitu vahvistaa. Tarkista kentät ja yritä uudelleen.",
         "rateLimit": "Liian monta raporttia saman verkon kautta. Yritä myöhemmin uudelleen.",
         "network": "Raporttia ei voitu lähettää. Yritä uudelleen."
@@ -509,17 +511,17 @@
     },
     "eyebrow": "Yhteystiedot",
     "title": "Ota yhteyttä kehittäjiin.",
-    "description": "Olemme pieni tiimi ja lugemme kaiken. Läheta meille sähköpostitse tai käytä julkisia kanavia — ongelmaraportit ja ideat ovat nopeimpia GitHub-issuejen kautta.",
+    "description": "Olemme pieni tiimi ja luemme kaikki viestit. Lähetä meille sähköpostia tai käytä julkisia kanaviamme. Ongelmaraportit ja ideat tavoittavat meidät nopeimmin GitHub-issueiden kautta.",
     "channels": [
       {
-        "title": "Läheta meille sähköpostia",
+        "title": "Lähetä meille sähköpostia",
         "text": "Tilien, laskutuksen ja muiden yksityiskohtien asioissa kirjoita meille, ja vastaamme muutaman päivän kuluessa.",
         "label": "security@ovelora.com",
         "href": "mailto:security@ovelora.com"
       },
       {
         "title": "Kysymyksiä, bugeja ja ideoita",
-        "text": "Avaa issue Polityra Studion projeektiin. Se on nopein tapa tavoittaa ylläpitäjät ja yhteisö.",
+        "text": "Avaa issue Polityra Studion projektissa. Se on nopein tapa tavoittaa ylläpitäjät ja yhteisö.",
         "label": "Avaa issue-tracker",
         "href": "https://github.com/Polityra"
       },
@@ -631,6 +633,8 @@
       ]
     },
     "own": {
+      "exported": "Vitu",
+      "versions": ["Versio 3 · nykyinen", "Versio 2", "Versio 1"],
       "eyebrow": "Projektisi",
       "title": "Koodi kuuluu sinulle.",
       "text": "Projektisi ei jää Polityra Studion sisälle. Saat käyttöösi koko lähdekoodin, jonka voit ladata omalle koneellesi, viedä GitHubiin tai ottaa käyttöön omalla palvelimellasi.",
@@ -666,8 +670,8 @@
       "description": "Polityra Studion hinnoittelu: aloita ilmaiseksi ja päivitä Pro-pakettiin julkaisemista, omia verkkotunnuksia ja raskaampaa tekoälykäyttöä varten."
     },
     "eyebrow": "Hinnoittelu",
-    "title": "Aloita ilmaiseksi. Päivitä julkistuessasi.",
-    "description": "Polityra Studialla rakentaminen on maksutonta. Pro tuo julkaisun, omat verkkotunnukset ja enemmän tekoälyllä luontikertaa — peruuta milloin tahansa.",
+    "title": "Aloita ilmaiseksi. Päivitä Pro-pakettiin, kun haluat julkaista.",
+    "description": "Polityra Studiolla rakentaminen on maksutonta. Pro-paketti sisältää julkaisuominaisuudet, omat verkkotunnukset ja enemmän tekoälyn luontikertoja. Voit peruuttaa tilauksen milloin tahansa.",
     "plans": [
       {
         "name": "Free-paketti",
@@ -688,7 +692,7 @@
         "name": "Pro-paketti",
         "price": "$19",
         "period": "kuukaudessa",
-        "description": "Oikeiden sivustojen julkaisemiseen ja kasvattamiseen.",
+        "description": "Verkkosivustojen julkaisemiseen ja kehittämiseen.",
         "highlight": true,
         "ctaLabel": "Luo tili",
         "ctaHref": "/signup",
@@ -705,7 +709,7 @@
     "compare": [
       {
         "label": "Lähdekoodi",
-        "value": "Avoin, Apache-2.0"
+        "value": "Avoin lähdekoodi, Apache 2.0 -lisenssi"
       },
       {
         "label": "Omatoiminen ylläpito",
@@ -717,14 +721,14 @@
       },
       {
         "label": "Maksut",
-        "value": "Stripe hoitaa"
+        "value": "Stripe käsittelee maksut"
       },
       {
         "label": "Projektit",
-        "value": "Vie raakakoodina"
+        "value": "Vie lähdekoodi"
       }
     ],
-    "footnote": "Polityra Studion ajaminen lähdekoodista on aina maksutonta — yllä olevat paketit koskevat vain jaettua palvelua.",
+    "footnote": "Polityra Studion ajaminen lähdekoodista on aina maksutonta — yllä olevat paketit koskevat vain Polityra Studion ylläpitämää palvelua.",
     "footnoteLink": "Lue UKK"
   },
   "terms": {
@@ -735,7 +739,7 @@
     "eyebrow": "Käyttöehdot",
     "title": "Käyttöehdot",
     "updated": "26.12.2026",
-    "intro": "Nämä ehdot koskevat Polityra Studion ylläpitämää julkista palvelua. Palvelun taustalla oleva ohjelmisto on avointa Apache-2.0-lisenssillä; jos ajat sen itse, toimit oman asennuksesi ylläpitäjänä omilla ehdoillasi.",
+    "intro": "Nämä ehdot koskevat Polityra Studion ylläpitämää julkista palvelua. Palvelun taustalla oleva ohjelmisto on julkaistu Apache 2.0 -lisenssillä. Jos ylläpidät ohjelmistoa itse, vastaat omasta asennuksestasi ja sen käytöstä.",
     "sections": [
       {
         "title": "Avoimen lähdekoodin lisenssi",
@@ -746,14 +750,14 @@
       {
         "title": "Palvelun käyttö",
         "paragraphs": [
-          "Luomalla tilin hyväksyt nämä ehdot. Julkaiseminen, omat verkkotunnukset ja maksut edellyttävät vahvistettua tiliä ja saattavat edellyttää ulkoisten palveluiden, kuten Stripedin, yhdistämistä.",
+          "Luomalla tilin hyväksyt nämä ehdot. Julkaiseminen, omat verkkotunnukset ja maksut edellyttävät vahvistettua tiliä ja saattavat edellyttää ulkoisten palveluiden, kuten Stripen, yhdistämistä.",
           "Jos ajat ohjelmiston itse, olet vastuussa oman asennuksesi pyörittämisestä sekä sovellettavien lakien ja ulkoisten palveluiden ehtojen noudattamisesta."
         ]
       },
       {
-        "title": "Projektisi ja generoitu sisältö",
+        "title": "Projektisi ja tekoälyn tuottama sisältö",
         "paragraphs": [
-          "Olet vastuussa antamistasi kehotteista, lähdemateriaalista ja muusta sisällöstä sekä siitä, että arvioit generoidun tuotoksen ennen sen julkaisemista tai käyttöä. Varmista, että sinulla on käyttösi kannalta tarvittavat oikeudet ja luvat.",
+          "Olet vastuussa antamistasi kehotteista, lähdemateriaalista ja muusta sisällöstä sekä siitä, että arvioit tekoälyn tuottaman tuotoksen ennen sen julkaisemista tai käyttöä. Varmista, että sinulla on käyttösi kannalta tarvittavat oikeudet ja luvat.",
           "Tekoälypalvelut, hosting ja muut integraatiot on määritellyt Polityra Studio, ja niillä on omat ehtonsa."
         ]
       },
@@ -780,15 +784,15 @@
       {
         "title": "Raportointi ja moderaatio",
         "paragraphs": [
-          "Kuka tahansa voi raportoida laitonta sisältöä tai kauppaa julkisen raporttilomakkeemme kautta. Raportit käsitellään saapumisjärjestyksessä, ja toimenpiteet kuten sisällön poisto, ominaisuuksien rajoittaminen tai tilien sulkeminen seurataan viitteenumerolla.",
-          "Moderaatio noudattaa julkisiamme periaatteita: välttämättömyys, oikeasuhteisuus ja mahdollisimman kevyet keinot. Kiireelliset raportit käsitellään ensin."
+          "Kuka tahansa voi ilmoittaa laittomasta sisällöstä tai huijaavasta verkkokaupasta julkisen raporttilomakkeemme kautta. Raportit käsitellään saapumisjärjestyksessä. Mahdolliset toimenpiteet, kuten sisällön poistaminen, ominaisuuksien rajoittaminen tai tilin sulkeminen, kirjataan viitenumeron yhteyteen.",
+          "Moderointi noudattaa julkisia periaatteitamme: välttämättömyys, oikeasuhteisuus ja mahdollisimman kevyet keinot. Kiireelliset raportit käsitellään ensin."
         ]
       },
       {
-        "title": "Ilmaisut ja valitukset",
+        "title": "Ilmoitukset ja valitukset",
         "paragraphs": [
           "Kun sisältö tai tili rajoitetaan, asianomainen henkilö saa perustelun, jossa kerrotaan mitä tehtiin, miksi ja mihin oikeus- tai sopimusperusteeseen nojauduttiin.",
-          "Rajoitusten piiriin kuuluneet käyttäjät voivat valittaa päätöksestä raportti- ja yhteystietosivuilla mainittujen kanavien kautta. Valitukset käsitellään ihmisen toimesta, ja päätös kerrotaan kirjallisesti."
+          "Rajoitusten piiriin kuuluneet käyttäjät voivat valittaa päätöksestä raportti- ja yhteystietosivuilla mainittujen kanavien kautta. Ihminen käsittelee valitukset, ja päätös kerrotaan kirjallisesti."
         ]
       }
     ],
@@ -805,20 +809,20 @@
     "eyebrow": "Tietosuoja",
     "title": "Tietosuojaseloste",
     "updated": "26.12.2026",
-    "intro": "Tämä seloste koskee Polityra Studion ylläpitämää julkista palvelua. Se kertoo, mitä palvelu käsittelee ja miten meihin saa yhteyden. Jos ajat avoimen ohjelmiston itse, omaat oman asennuksesi ja sen käytännöt.",
+    "intro": "Tämä seloste koskee Polityra Studion ylläpitämää julkista palvelua. Selosteessa kerrotaan, mitä tietoja palvelu käsittelee ja miten voit ottaa meihin yhteyttä. Jos ylläpidät avoimen lähdekoodin ohjelmistoa itse, vastaat oman asennuksesi tietosuojakäytännöistä.",
     "sections": [
       {
         "title": "Selosteen piiri",
         "paragraphs": [
           "Polityra Studio on ylläpidetty palvelu: me pyöritämme sovellusta, tietokantaa ja sen tarvitsemaa infrastruktuuria.",
-          "Jos ajat Polityra Studion itse, asennuksesi tietoja ei käsitellä meidän puolelltamme; sinun asennuksesi määrittelee omat käytäntönsä."
+          "Jos ajat Polityra Studion itse, asennuksesi tietoja ei käsitellä meidän puoleltamme; sinun asennuksesi määrittelee omat käytäntönsä."
         ]
       },
       {
         "title": "Sovelluksen käsittelemät tiedot",
         "paragraphs": [
-          "Riippuen käytettävistä ominaisuuksista sovellus käsittelee tilitietoja, projektitietoja, kehotteita, generoituja tiedostoja ja palvelun pyörittämiseen tarvittavia teknisiä tietoja.",
-          "Tekoälykehotteet lähetetään projektille määritetylle tekoälypalvelulle. Lue kyseisen palvelun ehdot ja tietokäytännöt ennen kuin lisät kehotteeseen henkilötietoja tai luottamuksellista aineistoa."
+          "Riippuen käytettävistä ominaisuuksista sovellus käsittelee tilitietoja, projektitietoja, kehotteita, tekoälyn tuottamaja tiedostoja ja palvelun pyörittämiseen tarvittavia teknisiä tietoja.",
+          "Tekoälykehotteet lähetetään projektille määritetylle tekoälypalvelulle. Lue kyseisen palvelun ehdot ja tietokäytännöt ennen kuin lisäät kehotteeseen henkilötietoja tai luottamuksellista aineistoa."
         ]
       },
       {
@@ -846,13 +850,13 @@
       {
         "title": "Asettamamme evästeet",
         "paragraphs": [
-          "Polityra Studion ylläpidetty palvelu käyttää istuntoevästeitä pitämään sinut kirjautuneena ja muistaa kieliasetuksesi. Emme aseta mainos- tai kolmannen osapuolen seurantaeästeitä."
+          "Polityra Studion ylläpidetty palvelu käyttää istuntoevästeitä pitämään sinut kirjautuneena ja muistaa kieliasetuksesi. Emme aseta mainos- tai kolmannen osapuolen seurantaevästeitä."
         ]
       },
       {
         "title": "Omatoiminen ylläpito",
         "paragraphs": [
-          "Jos ajat Polityra Studion itse, evästeet riippuvat omasta kokoonpanostasi ja käynnistämistäsi integraatioista."
+          "Jos ajat Polityra Studion itse, evästeet riippuvat omasta kokoonpanostasi ja käyttöönotetuista integraatioista."
         ]
       },
       {
@@ -888,7 +892,7 @@
     },
     "signup": {
       "title": "Aloita idea.",
-      "description": "Luo tili ja muunna ensimmäinen kehotteesi projektiksi.",
+      "description": "Luo tili ja muunna ensimmäinen pyyntösi projektiksi.",
       "name": "Nimi",
       "namePlaceholder": "Nimesi",
       "confirmPassword": "Vahvista salasana",
@@ -995,7 +999,7 @@
       "searchPlaceholder": "Etsi projekteja...",
       "refreshAria": "Päivitä projektit",
       "gridView": "Ruudukkonäkymä",
-      "listView": "Listanäkymä",
+      "listView": "Luettelonäkymä",
       "loading": "Ladataan projektejasi...",
       "loadFailed": "Projekteja ei voitu ladata",
       "loadFailedStatus": "Projekteja ei voitu ladata ({status}).",
@@ -1039,8 +1043,8 @@
         "cancelled": "Peruttu",
         "queued": "Jonotetaan"
       },
-      "loadFailed": "Julkaisut-lataus epäonnistui",
-      "loadUnexpected": "Julkaisut-latausta ei voitu suorittaa.",
+      "loadFailed": "Julkaisujen lataaminen epäonnistui",
+      "loadUnexpected": "Julkaisuja ei voitu ladata.",
       "loading": "Ladataan julkaisut...",
       "emptyTitle": "Ei julkaisuja vielä",
       "emptyDescription": "Julkaise projekti nähdäksesi sen tilan täällä.",
@@ -1055,7 +1059,7 @@
       "title": "Verkkotunnukset",
       "description": "Hallinnoi Polityra Studion aliverkkotunnuksia ja yhdistä projekteihisi omia verkkotunnuksia.",
       "refresh": "Päivitä",
-      "requestFailed": "Verkkotunnus-pyyntöä ei voitu suorittaa",
+      "requestFailed": "Verkkotunnuspyyntöä ei voitu suorittaa",
       "connectTitle": "Yhdistä mukautettu verkkotunnus",
       "connectDescription": "Lisää verkkotunnus ja yhdistä se yhteen projekteistasi.",
       "needsProject": "Sinun on luotava projekti ennen oman verkkotunnuksen yhdistämistä.",
@@ -1072,7 +1076,7 @@
       "platformEmptyDescription": "Projekteillesi ei ehkä ole vielä määritetty Polityra Studion aliverkkotunnusta.",
       "platformBadge": "Alusta",
       "customTitle": "Mukautetut verkkotunnukset",
-      "connectedOne": "{count} kytketty verkkotunnus.",
+      "connectedOne": "{count} yhdistetty verkkotunnus.",
       "connectedMany": "{count} verkkotunnusta yhdistetty.",
       "emptyTitle": "Et ole vielä yhdistänyt omia verkkotunnuksia",
       "emptyDescription": "Yhdistä verkkotunnus yllä aloittaaksesi.",
@@ -1080,14 +1084,14 @@
       "unknownProject": "Tuntematon projekti",
       "dnsConfigured": "DNS määritetty",
       "dnsPending": "DNS odottaa",
-      "openDomain": "Avaa {domain}",
+      "openDomain": "Avaa {verkkotunnus}",
       "loading": "Ladataan verkkotunnuksia…",
       "unnamed": "Nimetön verkkotunnus",
       "loadFailed": "Verkkotunnuksia ei voitu ladata.",
       "connectFailed": "Verkkotunnuksen yhdistäminen epäonnistui.",
       "createProjectFirst": "Luo projekti ennen verkkotunnuksen yhdistämistä.",
       "invalidDomain": "Anna kelvollinen verkkotunnus, esimerkiksi esimerkki.fi.",
-      "submitted": "Verkkotunnuksen {domain} tiedot lähetettiin. Seuraa alta vahvistuksen etenemistä.",
+      "submitted": "Verkkotunnuksen {verkkotunnus} tiedot lähetettiin. Seuraa alta vahvistuksen etenemistä.",
       "status": {
         "active": "Aktiivinen",
         "verified": "Varmistettu",
@@ -1097,7 +1101,7 @@
       },
       "tls": {
         "active": "TLS aktiivinen",
-        "provisioning": "Varustellaan",
+        "provisioning": "Otetaan käyttöön",
         "failed": "TLS epäonnistui",
         "inactive": "TLS ei käytössä"
       }
@@ -1127,7 +1131,7 @@
       "descriptionHeader": "Kuvaus",
       "amountHeader": "Määrä",
       "dateHeader": "Päivämäärä",
-      "statusHeader": "Tila",
+      "statusHeader": "Palvelun tila",
       "freePlan": "Free-paketti",
       "proPlanMonthly": "Pro-paketti - kuukausi",
       "succeeded": "Onnistui"
@@ -1141,7 +1145,7 @@
       "empty": "Käyttäjiä ei löytynyt.",
       "nameHeader": "Nimi",
       "emailHeader": "Sähköposti",
-      "roleStatusHeader": "Rooli / Tila",
+      "roleStatusHeader": "Rooli / Palvelun tila",
       "projectsHeader": "Projektit",
       "joinedHeader": "Liittynyt",
       "unnamed": "Nimetön käyttäjä"
@@ -1205,6 +1209,16 @@
       "loadFailed": "Toimintahistorian lataus epäonnistui.",
       "emptyTitle": "Ei toimintaa vielä",
       "emptyDescription": "Toimintaa ei ole vielä tallennettu.",
+      "pagination": {
+        "showing": "Näytetään",
+        "of": "/",
+        "activities": "tapahtumaa",
+        "previous": "Edellinen",
+        "next": "Seuraava",
+        "previousPage": "Edellinen sivu",
+        "nextPage": "Seuraava sivu",
+        "goToPage": "Siirry sivulle {page}"
+      },
       "types": {
         "generation": "Luonti",
         "deployment": "Julkaisu",
@@ -1268,6 +1282,24 @@
       "liveSite": "Julkaistu sivusto",
       "buildingProject": "Luodaan projektiasi",
       "takesTime": "Tässä kestää yleensä minuutti tai pari.",
+      "generation": {
+        "newProjectTitle": "Rakennetaan uutta sivustoa",
+        "changesTitle": "Luodaan uutta versiota",
+        "steps": {
+          "reading": "Luetaan kehotettasi",
+          "designing": "Suunnitellaan sivuja ja asettelua",
+          "coding": "Kirjoitetaan koodia",
+          "polishing": "Viimeistellään ja tallennetaan versio"
+        },
+        "timeRemaining": "Noin {time} jäljellä",
+        "elapsed": "Kulunut aika {time}",
+        "longerThanUsual": "Kestää odotettua pidempään — työ jatkuu",
+        "estimateNew": "Arvio: noin 2–3 minuuttia valmiille sivustolle.",
+        "estimateChanges": "Arvio: noin minuutti uudelle versiolle.",
+        "timeMinSec": "{min} min {sec} s",
+        "timeSec": "{sec} s",
+        "progressAria": "Luomisen edistyminen"
+      },
       "loadingPreview": "Ladataan esikatselua",
       "previewTitle": "{name} verkkosivuston esikatselu",
       "generatedFallback": "Luotu",
@@ -1507,7 +1539,7 @@
         "version": "0.4.0",
         "date": "Lokakuu 2026",
         "title": "Versiohistoria editorissa",
-        "summary": "Jokainen generointi tallentuu palautettavana versiona rinnakkain muokkaustesi kanssa.",
+        "summary": "Jokainen luonti tallentuu palautettavana versiona rinnakkain muokkaustesi kanssa.",
         "changes": [
           {
             "type": "Uusi",
@@ -1590,10 +1622,10 @@
   },
   "status": {
     "seo": {
-      "title": "Tila | Polityra Studio",
+      "title": "Palvelun tila | Polityra Studio",
       "description": "Palveluiden tila Polityra Studion jaetussa palvelussa."
     },
-    "eyebrow": "Tila",
+    "eyebrow": "Palvelun tila",
     "title": "Kaikki palvelut toimivat.",
     "description": "Yleiskatsaus Polityra Studion palveluista, ylläpitäjien ajan tasalla pitämä.",
     "operational": "Toiminnassa",
@@ -1757,7 +1789,7 @@
       {
         "id": "versions",
         "title": "Versiot & historia",
-        "description": "Jokainen generointi ja tallennus muuttuu palautettavaksi versioksi.",
+        "description": "Jokainen luonti ja tallennus muuttuu palautettavaksi versioksi.",
         "bullets": [
           "Vertaa kehotteita nähdäksesi, mitä muuttui ja milloin.",
           "Palauta aiempi versio milloin tahansa.",
@@ -1781,7 +1813,7 @@
         "description": "Julkaise sivustosi Polityra Studion aliverkkotunnuksessa tai omassa verkkotunnuksessasi.",
         "bullets": [
           "Julkaise projektisi Polityra Studion aliverkkotunnuksessa yhdellä klikkauksella.",
-          "Tuo oma verkkotunnus — DNS varmennetaan automaattisesti.",
+          "Tuo oma verkkotunnus — DNS-tiedot vahvistetaan automaattisesti.",
           "TLS-varmenteet hankitaan puolestasi."
         ]
       },
@@ -1846,11 +1878,11 @@
   "selfHosting": {
     "seo": {
       "title": "Omatoiminen ylläpito | Polityra Studio",
-      "description": "Aja Polityra Studio-alusta omalla infrastruktuurillasi. Avoin lähdekoodi Apache-2.0-lisenssillä."
+      "description": "Aja Polityra Studio -alusta omalla infrastruktuurillasi. Avoin lähdekoodi Apache-2.0-lisenssillä."
     },
     "eyebrow": "Omatoiminen ylläpito",
     "title": "Ota Polityra Studio käyttöön omalla palvelimellasi.",
-    "description": "Saman alustan kuin täällä voit ajaa itse — lähdekoodista, Apache-2.0-lisenssillä.",
+    "description": "Voit ajaa saman alustan itse — lähdekoodista, Apache-2.0-lisenssillä.",
     "requirementsTitle": "Vaatimukset",
     "requirements": [
       "Node.js 20 tai uudempi ja npm.",
@@ -1862,7 +1894,7 @@
     "steps": [
       {
         "title": "Kloonaa tietovarasto",
-        "text": "Hae avoimen lähdekoodin Polityra Studio -lähdekoodi GitHubista.",
+        "text": "Hae avoimen lähdekoodin Polityra Studion lähdekoodi GitHubista.",
         "code": "git clone https://github.com/Polityra/polityra-studio.git\ncd polityra-studio"
       },
       {
@@ -1911,7 +1943,7 @@
       },
       {
         "name": "CORS_ORIGIN",
-        "description": "Sallitut selaimen originot, pilkuilla eroteltuna (esim. http://localhost:3000)."
+        "description": "Sallitut selaimen origin-osoitteet, pilkuilla eroteltuna (esim. http://localhost:3000)."
       },
       {
         "name": "NEXT_PUBLIC_SITE_URL",
@@ -1946,7 +1978,7 @@
         "bullets": [
           "Sinun ei tarvitse hallita erillisiä API-avaimia tai palvelutilejä.",
           "Soveltuu erityisen hyvin monimutkaisiin rakenteisiin ja useista tiedostoista koostuviin projekteihin.",
-          "Käyttö sisältyy Polityra Studio-pakettiisi."
+          "Käyttö sisältyy Polityra Studio -pakettiisi."
         ]
       },
       {
@@ -1956,7 +1988,7 @@
         "bullets": [
           "Sinun ei tarvitse hallita erillisiä API-avaimia tai palvelutilejä.",
           "Luo nopeasti verkkosivustojen luonnoksia ja yksinkertaisia sivuja.",
-          "Käyttö sisältyy Polityra Studio-pakettiisi."
+          "Käyttö sisältyy Polityra Studio -pakettiisi."
         ]
       },
       {
@@ -1970,9 +2002,9 @@
         ]
       },
       {
-        "name": "Oma rajapiste",
+        "name": "Oma rajapinta",
         "badge": "Tuo oma",
-        "description": "Mikä tahansa käyttämäsi OpenAI-yhteensopiva rajapinta.",
+        "description": "Voit käyttää mitä tahansa OpenAI-yhteensopivaa rajapintaa.",
         "bullets": [
           "Aseta perusosoite ja API-avain — siinä kaikki.",
           "Toimii yhdyskäytävien, välityspalveluiden ja yksityisten mallien kanssa.",
@@ -2013,7 +2045,7 @@
         "privacy": "Oma verkkosi"
       },
       {
-        "name": "Oma rajapiste",
+        "name": "Oma rajapinta",
         "runs": "Minne itse sijoitat",
         "cost": "Oma sopimuksesi",
         "privacy": "Oma infrastruktuurisi"
@@ -2043,7 +2075,7 @@
         "text": "API-avaimia tai tietokannan kirjautumistietoja ei koskaan lähetetä selaimeen. Käyttäjille toimitetaan vain luotu koodi."
       },
       {
-        "title": "Maksut Stripe-kautta",
+        "title": "Maksut Stripen kautta",
         "text": "Stripe käsittelee maksukorttitiedot. Polityra Studio ei näe eikä tallenna korttisi täydellisiä tietoja."
       }
     ],
@@ -2055,10 +2087,10 @@
       "Kuittaamme raportin ja pidämme sinut ajan tasalla korjauksen aikana."
     ],
     "scopeTitle": "Laajuus",
-    "scopeText": "Tämä sivu käsittelee Polityra Studion verkkoalustaa ja API:a. Polityra Studion avoimeen lähdekoodiin voi tutustua Polityra-organisaation GitHub-tietovarastoissa.",
+    "scopeText": "Tämä sivu käsittelee Polityra Studion verkkoalustaa ja API-rajapintaa. Polityra Studion avoimeen lähdekoodiin voi tutustua Polityra-organisaation GitHub-tietovarastoissa.",
     "disclosureTitle": "Julkaisukäytäntö",
     "disclosureText": "Suosimme koordinoitua julkaisua: anna meille kohtuullinen mahdollisuus korjata ongelma ennen julkistamista.",
-    "ctaText": "Kysymyksiä tietoturvasta, jotka eivät ole raporteja?",
+    "ctaText": "Kysymyksiä tietoturvasta, jotka eivät ole raportteja?",
     "ctaContact": "Ota yhteyttä"
   },
   "brand": {
@@ -2167,12 +2199,14 @@
   },
   "errors": {
     "notFound": {
+      "badge": "Virhe 404",
       "title": "Tämä sivu ei ole olemassa",
       "description": "Etsimääsi sivua ei löytynyt. Se on ehkä siirretty tai poistettu, tai osoitteessa on kirjoitusvirhe. Tarkista osoite tai palaa etusivulle.",
       "backHome": "Takaisin etusivulle",
       "contact": "Ota yhteyttä"
     },
     "error": {
+      "badge": "Odottamaton virhe",
       "title": "Jokin meni vikaan",
       "description": "Tämä sivu kohtasi odottamattoman virheen. Yritä uudelleen. Jos ongelma jatkuu, ota meihin yhteyttä.",
       "retry": "Yritä uudelleen",
@@ -2184,10 +2218,21 @@
       "retry": "Yritä uudelleen"
     }
   },
+  "common": {
+    "backToCreating": "Takaisin luomaan."
+  },
+  "loading": {
+    "preparing": "Valmistellaan kokemusta",
+    "builtWith": "Teitetty Polityra Studiolla"
+  },
+  "legal": {
+    "onThisPage": "Tällä sivulla",
+    "lastUpdated": "Päivitetty: {updated}"
+  },
   "publish": {
     "button": "Julkaise",
     "title": "Julkaise sivustosi",
-    "description": "Yhdistä tämä sivusto Polityra Studion alidomeeniin tai omaan domainiisi.",
+    "description": "Yhdistä tämä sivusto Polityra Studion aliverkkotunnukseen tai omaan verkkotunnukseesi.",
     "loading": "Tarkistetaan tiliäsi...",
     "checkFailed": "Tilin tarkistaminen epäonnistui. Yritä uudelleen.",
     "verificationTitle": "Vahvistus vaaditaan",
@@ -2200,27 +2245,27 @@
     "recheck": "Tarkista uudelleen",
     "readyTitle": "Tilisi on valmis",
     "readyDescription": "Valitse julkaisukohde: {name}.",
-    "tabPlatform": "Polityra Studion alidomeeni",
-    "tabCustom": "Oma domain",
-    "subdomainLabel": "Valitse alidomeeni",
+    "tabPlatform": "Polityra Studion aliverkkotunnus",
+    "tabCustom": "Oma verkkotunnus",
+    "subdomainLabel": "Valitse aliverkkotunnus",
     "subdomainPlaceholder": "yrityksesi",
     "subdomainChecking": "Tarkistetaan saatavuutta...",
     "subdomainAvailable": "{url} on varattavissa",
-    "subdomainTaken": "Tämä alidomeeni on jo varattu.",
+    "subdomainTaken": "Tämä aliverkkotunnus on jo varattu.",
     "subdomainInvalid": "Käytä 3-40 kirjainta, numeroita tai viivoja.",
-    "customDomainLabel": "Domain",
+    "customDomainLabel": "Verkkotunnus",
     "customDomainPlaceholder": "www.yrityksesi.fi",
-    "customDomainHint": "Domainin lisäämisen jälkeen viimeistelet DNS-varmistuksen domains-sivulla.",
-    "addDomain": "Lisää domain",
-    "addingDomain": "Lisätään domainia...",
-    "domainAdded": "Domain lisätty. Viimeistele DNS-asetukset domains-sivulla.",
-    "domainInvalid": "Syötä kelvollinen domain.",
+    "customDomainHint": "Verkkotunnusin lisäämisen jälkeen viimeistelet DNS-vahvistuksen verkkotunnuss-sivulla.",
+    "addDomain": "Lisää verkkotunnus",
+    "addingDomain": "Lisätään verkkotunnusia...",
+    "domainAdded": "Verkkotunnus lisätty. Viimeistele DNS-asetukset verkkotunnuss-sivulla.",
+    "domainInvalid": "Syötä kelvollinen verkkotunnus.",
     "publishNow": "Julkaise sivusto",
     "publishing": "Julkaistaan...",
     "publishedPlatform": "Julkaisu jonotettu. Sivusto näkyy {url} hetken kuluttua.",
-    "publishedCustom": "Domain tallennettu. Sivusto julkaistaan, kun DNS on varmistettu.",
+    "publishedCustom": "Verkkotunnus tallennettu. Sivusto julkaistaan, kun DNS on varmistettu.",
     "publishFailed": "Julkaisu epäonnistui. Yritä uudelleen.",
-    "viewDomains": "Hallinnoi domeineja",
+    "viewDomains": "Hallinnoi verkkotunnuksia",
     "close": "Sulje"
   }
 }

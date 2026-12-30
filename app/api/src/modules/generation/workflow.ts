@@ -22,9 +22,8 @@ import { config } from "../../../lib/env";
 import { recordAuditLog } from "../../../lib/audit-log";
 import {
   AnthropicProvider,
-  GroqProvider,
   OllamaProvider,
-  OllamaUnavailableError,
+  isTransientProviderError,
   type AIProvider,
 } from "../ai/providers/base";
 import {
@@ -45,9 +44,15 @@ function createProvider(): AIProvider {
     : new OllamaProvider(config.ollamaBaseUrl, config.ollamaModel);
 }
 
-function createGroqFallback(): AIProvider {
-  return new GroqProvider(config.groqApiKey, config.groqModel);
-}
+/**
+ * Backoff for resending a failed AI request: the delay doubles on every retry
+ * (capped). The resend loop keeps going until the provider answers, so a
+ * generation started while Ollama is busy or the network is down still
+ * finishes once the model is reachable again. Set AI_PROVIDER_RETRY_MAX to a
+ * positive number to give up after that many resends instead.
+ */
+const RETRY_BASE_DELAY_MS = 5_000;
+const RETRY_MAX_DELAY_MS = 60_000;
 
 async function setProgress(jobId: number, percent: number): Promise<void> {
   await getPool().query(`UPDATE generation_jobs SET progress_percent = ? WHERE id = ?`, [percent, jobId]);
@@ -102,10 +107,6 @@ export async function runGeneration(
   userId: number,
   prompt: string,
 ): Promise<void> {
-  let actualProvider: string = config.aiProvider;
-  let actualModel =
-    config.aiProvider === "anthropic" ? config.anthropicModel : config.ollamaModel;
-
   try {
     await getPool().query(
       `UPDATE generation_jobs
@@ -143,40 +144,40 @@ export async function runGeneration(
           history,
           jsonMode: true,
         } as const;
-        let out;
-        try {
-          out = await provider.generate(input);
-        } catch (error) {
-          if (
-            config.aiProvider !== "ollama" ||
-            !(error instanceof OllamaUnavailableError)
-          ) {
-            throw error;
-          }
-
-          if (!config.groqApiKey) {
-            throw new Error(
-              `${error.message} Configure GROQ_API_KEY to enable Groq fallback.`,
+        // Keep resending the request until the provider answers. Ollama runs
+        // on this machine, so a lost internet connection, a timeout, or a
+        // briefly unavailable model must never end the job by itself: back
+        // off and resend the same request until it succeeds. Only permanent
+        // errors (for example a model that is not installed) end the job.
+        let attempt = 0;
+        for (;;) {
+          attempt += 1;
+          try {
+            const out = await provider.generate(input);
+            if (typeof out?.text !== "string" || !out.text.trim()) {
+              throw new Error("The AI provider returned an empty response.");
+            }
+            return out.text;
+          } catch (error) {
+            const capped =
+              config.aiProviderRetryMax > 0 &&
+              attempt >= config.aiProviderRetryMax;
+            if (capped || !isTransientProviderError(error)) {
+              throw error;
+            }
+            const delayMs = Math.min(
+              RETRY_BASE_DELAY_MS * 2 ** (attempt - 1),
+              RETRY_MAX_DELAY_MS,
             );
+            console.warn("[Generation] AI provider attempt failed; resending.", {
+              jobId,
+              attempt,
+              retryInMs: delayMs,
+              error: error instanceof Error ? error.message : String(error),
+            });
+            await new Promise((resolve) => setTimeout(resolve, delayMs));
           }
-
-          actualProvider = "groq";
-          actualModel = config.groqModel;
-          await getPool().query(
-            "UPDATE generation_jobs SET provider = ?, model = ? WHERE id = ?",
-            [actualProvider, actualModel, jobId],
-          );
-          console.warn("[AI] Ollama unavailable; using configured Groq fallback.", {
-            jobId,
-            ollamaStatus: error.status ?? null,
-            fallbackModel: actualModel,
-          });
-          out = await createGroqFallback().generate(input);
         }
-        if (typeof out?.text !== "string" || !out.text.trim()) {
-          throw new Error("The AI provider returned an empty response.");
-        }
-        return out.text;
       },
     });
 
@@ -313,12 +314,6 @@ export async function runGeneration(
     console.error(`[Generation] Job ${jobId} failed:`, err);
 
     const code = err instanceof DocumentGenerationError ? err.code : "GENERATION_FAILED";
-    if (actualProvider === "groq") {
-      await getPool().query(
-        "UPDATE generation_jobs SET provider = ?, model = ? WHERE id = ?",
-        [actualProvider, actualModel, jobId],
-      );
-    }
     await recordAuditLog({
       actorUserId: userId,
       projectId,

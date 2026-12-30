@@ -129,6 +129,12 @@ export const config = {
   anthropicApiKey: process.env.ANTHROPIC_API_KEY ?? "",
   // Swap this (and AI_PROVIDER) when the bigger Claude model lands.
   anthropicModel: process.env.ANTHROPIC_MODEL ?? "claude-sonnet-4-20250514",
+  /**
+   * How many times to resend a failed AI request before failing the job.
+   * 0 (the default) means keep resending until the provider answers, so a
+   * generation still finishes when the model or the network comes back.
+   */
+  aiProviderRetryMax: Math.max(0, Number(process.env.AI_PROVIDER_RETRY_MAX ?? 0) || 0),
 
   // Free-tier OpenAI-compatible providers (check each provider's current model names).
   geminiApiKey: process.env.GEMINI_API_KEY ?? "",

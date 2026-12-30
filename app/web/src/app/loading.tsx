@@ -1,6 +1,9 @@
 import Image from "next/image";
+import { getTexts } from "@/lib/i18n/server";
 
-export default function Loading() {
+export default async function Loading() {
+  const t = await getTexts();
+
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-canvas">
 
@@ -35,7 +38,7 @@ export default function Loading() {
         </h1>
 
         <p className="mt-2 text-sm text-muted">
-          Preparing your experience
+          {t.loading.preparing}
         </p>
 
         {/* Loading indicator */}
@@ -45,7 +48,7 @@ export default function Loading() {
 
         {/* Footer */}
         <span className="mt-8 text-[10px] font-medium uppercase tracking-[0.22em] text-ink/35">
-          Built with Polityra Studio
+          {t.loading.builtWith}
         </span>
       </div>
 

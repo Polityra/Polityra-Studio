@@ -8,7 +8,7 @@ import { getDictionary } from "@/lib/i18n/texts";
 
 export default async function NotFound() {
   const locale = await getLocale();
-  const { errors } = getDictionary(locale);
+  const { errors, common } = getDictionary(locale);
 
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-canvas px-6 py-24">
@@ -46,7 +46,7 @@ export default async function NotFound() {
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cobalt-200/70 bg-cobalt-50/80 px-4 py-2">
             <span className="h-1.5 w-1.5 rounded-full bg-cobalt" />
             <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cobalt-700">
-              Error 404
+              {errors.notFound.badge}
             </span>
           </div>
 
@@ -94,7 +94,7 @@ export default async function NotFound() {
             </span>
             <span className="text-ink/20">/</span>
             <span className="text-[10px] font-medium tracking-wide text-ink/40">
-              Back to creating.
+              {common.backToCreating}
             </span>
           </div>
         </div>

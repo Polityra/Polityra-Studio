@@ -390,3 +390,42 @@ body {
     animation: none;
   }
 }
+
+/* Drifting orb background */
+.drift-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--color-surface);
+}
+
+.drift-orb {
+  position: absolute;
+  width: clamp(260px, 42vw, 560px);
+  aspect-ratio: 1;
+  border-radius: var(--radius-pill);
+  transform: translate(-50%, -50%);
+  will-change: translate;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--orb-color) 75%, transparent) 0%,
+    color-mix(in srgb, var(--orb-color) 35%, transparent) 40%,
+    transparent 70%
+  );
+}
+
+/* Colour and starting point of each orb */
+.drift-orb:nth-child(1) { --orb-color: var(--color-lavendless); left: 8%;  top: 90%; }
+.drift-orb:nth-child(2) { --orb-color: var(--color-bubblegum);  left: 92%; top: 85%; }
+.drift-orb:nth-child(3) { --orb-color: var(--color-grape);      left: 25%; top: 70%; }
+.drift-orb:nth-child(4) { --orb-color: var(--color-wisteria);   left: 50%; top: 95%; }
+.drift-orb:nth-child(5) { --orb-color: var(--color-cobalt);     left: 75%; top: 65%; }
+.drift-orb:nth-child(6) { --orb-color: var(--color-violet-glow); left: 60%; top: 30%; }
+
+@media (max-width: 640px) {
+  .drift-orb {
+    width: 240px;
+  }
+}

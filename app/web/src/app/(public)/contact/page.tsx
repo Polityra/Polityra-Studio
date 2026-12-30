@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Container, PageIntro } from "@/components/marketing/primitives";
 import { getLocale, getTexts } from "@/lib/i18n/server";
 import { localeAlternates } from "@/lib/seo";
+import { DriftBackground } from "@/components/marketing/Driftbackground";
 
 const CHANNEL_ICONS = [GitBranch, BookOpen, ShieldAlert] as const;
 
@@ -23,11 +24,7 @@ export default async function ContactPage() {
   return (
     <>
       <div className="relative isolate overflow-hidden">
-        <div aria-hidden="true" className="ovelora-hero absolute inset-0 -z-10">
-          <span className="ovelora-mountain ovelora-mountain-left" />
-          <span className="ovelora-mountain ovelora-mountain-right" />
-          <span className="ovelora-valley" />
-        </div>
+       <DriftBackground />
 
 
         <PageIntro eyebrow={c.eyebrow} title={c.title} description={c.description} />

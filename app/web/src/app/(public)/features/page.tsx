@@ -6,6 +6,7 @@ import { BrowserFrame, Container, Eyebrow, PageIntro } from "@/components/market
 import { getLocale, getTexts } from "@/lib/i18n/server";
 import { localizedHref } from "@/lib/i18n/routes";
 import { localeAlternates } from "@/lib/seo";
+import { DriftBackground } from "@/components/marketing/Driftbackground";
 
 function Block({
   id,
@@ -84,11 +85,7 @@ export default async function FeaturesPage() {
   return (
     <>
       <div className="relative isolate overflow-hidden">
-        <div aria-hidden="true" className="ovelora-hero absolute inset-0 -z-10">
-          <span className="ovelora-mountain ovelora-mountain-left" />
-          <span className="ovelora-mountain ovelora-mountain-right" />
-          <span className="ovelora-valley" />
-        </div>
+        <DriftBackground />
 
         <PageIntro eyebrow={f.eyebrow} title={f.title} description={f.description}>
           <div className="flex flex-wrap gap-3">

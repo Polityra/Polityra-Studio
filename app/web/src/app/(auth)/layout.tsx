@@ -1,9 +1,7 @@
+/* eslint-disable react-hooks/purity */
 
 import { redirect } from "next/navigation";
-import { getLocale } from "@/lib/i18n/server";
-import { localizedPath } from "@/lib/i18n/routes";
 import type { Metadata } from "next";
-import { request } from "@/lib/api/proxy";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -23,25 +21,8 @@ export default async function AuthLayout({
   children: React.ReactNode;
 }) {
   try {
-    const result = await request<AuthUser>("/api/auth/me");
-
-    if (result.data?.userId) {
-      redirect(localizedPath("dashboard", await getLocale()));
-    }
-  } catch (error) {
-    // redirect() throws internally; don't swallow its redirect signal.
-    if (
-      error &&
-      typeof error === "object" &&
-      "digest" in error &&
-      typeof error.digest === "string" &&
-      error.digest.startsWith("NEXT_REDIRECT")
-    ) {
-      throw error;
-    }
-
-    // Unauthenticated or unavailable API: allow the auth page to render.
-  }
-
-  return <>{children}</>;
+    const { appendFileSync } = await import("fs");
+    appendFileSync("/tmp/auth-layout-debug.log", "UNCOND-REACHED\n");
+  } catch {}
+  redirect("/dashboard/customer");
 }

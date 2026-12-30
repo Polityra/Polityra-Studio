@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Container, PageIntro } from "@/components/marketing/primitives";
 import { getLocale, getTexts } from "@/lib/i18n/server";
 import { localeAlternates } from "@/lib/seo";
+import { DriftBackground } from "@/components/marketing/Driftbackground";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTexts();
@@ -28,12 +29,7 @@ export default async function ChangelogPage() {
   return (
     <>
       <div className="relative isolate overflow-hidden">
-        <div aria-hidden="true" className="ovelora-hero absolute inset-0 -z-10">
-          <span className="ovelora-mountain ovelora-mountain-left" />
-          <span className="ovelora-mountain ovelora-mountain-right" />
-          <span className="ovelora-valley" />
-        </div>
-
+        <DriftBackground />
 
         <PageIntro eyebrow={p.eyebrow} title={p.title} description={p.description} />
       </div>

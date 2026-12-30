@@ -8,6 +8,7 @@ import { Container, Eyebrow, PageIntro } from "@/components/marketing/primitives
 import { getLocale, getTexts } from "@/lib/i18n/server";
 import { companies, getCompany } from "@/lib/companies";
 import { localeAlternates, pageMetadata } from "@/lib/seo";
+import { DriftBackground } from "@/components/marketing/Driftbackground";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -87,11 +88,7 @@ export default async function CompanyPage({ params }: Props) {
   return (
     <>
       <div className="relative isolate overflow-hidden">
-        <div aria-hidden="true" className="ovelora-hero absolute inset-0 -z-10">
-          <span className="ovelora-mountain ovelora-mountain-left" />
-          <span className="ovelora-mountain ovelora-mountain-right" />
-          <span className="ovelora-valley" />
-        </div>
+        <DriftBackground />
 
         <PageIntro
           eyebrow={c.eyebrow}

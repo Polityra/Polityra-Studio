@@ -5,6 +5,7 @@ import { localizedHref } from "@/lib/i18n/routes";
 import { localeAlternates } from "@/lib/seo";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { DriftBackground } from "@/components/marketing/Driftbackground";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTexts();
@@ -30,11 +31,7 @@ export default async function FAQPage() {
   return (
     <>
       <div className="relative isolate overflow-hidden">
-        <div aria-hidden="true" className="ovelora-hero absolute inset-0 -z-10">
-          <span className="ovelora-mountain ovelora-mountain-left" />
-          <span className="ovelora-mountain ovelora-mountain-right" />
-          <span className="ovelora-valley" />
-        </div>
+       <DriftBackground />
 
         <PageIntro eyebrow={f.eyebrow} title={f.title} description={f.description} />
       </div>

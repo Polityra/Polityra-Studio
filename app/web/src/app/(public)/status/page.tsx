@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
-
+import { DriftBackground } from "@/components/marketing/Driftbackground";
 import { Container, Eyebrow, PageIntro } from "@/components/marketing/primitives";
 import { getLocale, getTexts } from "@/lib/i18n/server";
 import { localeAlternates } from "@/lib/seo";
@@ -29,11 +29,7 @@ export default async function StatusPage() {
   return (
     <>
       <div className="relative isolate overflow-hidden">
-        <div aria-hidden="true" className="ovelora-hero absolute inset-0 -z-10">
-          <span className="ovelora-mountain ovelora-mountain-left" />
-          <span className="ovelora-mountain ovelora-mountain-right" />
-          <span className="ovelora-valley" />
-        </div>
+        <DriftBackground />
 
         <PageIntro eyebrow={p.eyebrow} title={p.title} description={p.description} />
       </div>

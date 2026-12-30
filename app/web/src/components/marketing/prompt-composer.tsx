@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/immutability */
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -85,6 +86,9 @@ export function PromptComposer({
   const error = errorMessage || ownError;
   const [restored, setRestored] = useState(false);
 
+  const hero = size === "hero";
+
+
   useEffect(() => {
     if (!restoreDraft) return;
     const draft = readDraft();
@@ -97,13 +101,32 @@ export function PromptComposer({
     }
   }, [restoreDraft]);
 
-  // Grow with content up to a ceiling.
   useEffect(() => {
     const el = textareaRef.current;
     if (!el) return;
-    el.style.height = "auto";
-    el.style.height = `${Math.min(el.scrollHeight, size === "hero" ? 220 : 160)}px`;
-  }, [prompt, size]);
+
+    const resizeTextarea = () => {
+      const isMobile = window.matchMedia("(max-width: 639px)").matches;
+
+      el.style.height = "auto";
+
+      const minHeight = hero ? (isMobile ? 140 : 84) : 60;
+      const maxHeight = hero ? (isMobile ? 240 : 220) : 160;
+
+      el.style.height = `${Math.max(
+        minHeight,
+        Math.min(el.scrollHeight, maxHeight),
+      )}px`;
+    };
+
+    resizeTextarea();
+
+    window.addEventListener("resize", resizeTextarea);
+
+    return () => {
+      window.removeEventListener("resize", resizeTextarea);
+    };
+  }, [prompt, size, hero]);
 
   const modeValue = (BUILD_MODES.find((m) => m.value === framework) ?? BUILD_MODES[0]).value;
   const modeLabel = t.composer.modes[modeValue].label;
@@ -181,7 +204,7 @@ export function PromptComposer({
     }
   }
 
-  const hero = size === "hero";
+
 
   return (
     <div className={cn("w-full", className)}>
@@ -206,7 +229,7 @@ export function PromptComposer({
           ref={textareaRef}
           id={id}
           value={prompt}
-          rows={hero ? 3 : 2}
+          rows={hero ? 5 : 2}
           maxLength={external ? undefined : MAX_LENGTH + 200}
           disabled={loading}
           placeholder={placeholder ?? t.composer.placeholder}
@@ -224,8 +247,12 @@ export function PromptComposer({
           }}
           className={cn(
             "block w-full resize-none bg-transparent text-ink placeholder:text-muted/70 focus:outline-none disabled:opacity-60",
-            hero ? "px-2 pt-1 text-[17px] leading-7" : "px-1.5 pt-0.5 text-[15px] leading-6",
+            hero
+              ? "px-2 pt-1 text-[17px] leading-7 min-h-[140px] sm:min-h-[84px]"
+              : "px-1.5 pt-0.5 text-[15px] leading-6",
           )}
+
+
         />
 
         <div className="mt-1 flex items-center justify-between gap-3">
